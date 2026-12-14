@@ -1,0 +1,492 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BUILDOS — Collaborative Architectural Technology</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="88a858289ff0b17f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#172A35',
+        'warm-ivory': '#EAE4D8',
+        'muted-bronze': '#B18B60',
+        'soft-stone': '#F7F6F2',
+        'charcoal': '#252B2E',
+        'white': '#FFFFFF',
+        'navy-90': '#D1E5F4',
+        'navy-20': '#20333E',
+        'navy-10': '#0A1E28',
+        'bronze-30': '#5E411C',
+        'bronze-40': '#785832',
+        'bronze-80': '#EABF90',
+        'bronze-95': '#FFEEDF',
+        'ivory-95': '#F6F0E4',
+        'success': '#2D5A43',
+        'on-success': '#FFFFFF',
+        'warning': '#785832',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#172A35',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#20333E',
+        'light-on-primary-container': '#EAE4D8',
+        'light-secondary': '#B18B60',
+        'light-on-secondary': '#172A35',
+        'light-secondary-container': '#FFEEDF',
+        'light-on-secondary-container': '#452B08',
+        'light-surface': '#F7F6F2',
+        'light-on-surface': '#172A35',
+        'light-surface-variant': '#EAE4D8',
+        'light-on-surface-variant': '#252B2E',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F6F2',
+        'light-surface-container': '#EAE4D8',
+        'light-surface-container-high': '#E3E2DF',
+        'light-surface-container-highest': '#CBC6BA',
+        'light-outline': '#5E5F5C',
+        'light-outline-variant': '#C7C7C3',
+        'light-inverse-surface': '#172A35',
+        'light-inverse-on-surface': '#F7F6F2',
+        'dark-primary': '#EAE4D8',
+        'dark-on-primary': '#172A35',
+        'dark-primary-container': '#20333E',
+        'dark-on-primary-container': '#EAE4D8',
+        'dark-secondary': '#CCA477',
+        'dark-on-secondary': '#2B1700',
+        'dark-secondary-container': '#5E411C',
+        'dark-on-secondary-container': '#FFEEDF',
+        'dark-surface': '#172A35',
+        'dark-on-surface': '#F7F6F2',
+        'dark-surface-variant': '#20333E',
+        'dark-on-surface-variant': '#EAE4D8',
+        'dark-surface-container-lowest': '#0A1E28',
+        'dark-surface-container-low': '#172A35',
+        'dark-surface-container': '#20333E',
+        'dark-surface-container-high': '#252B2E',
+        'dark-surface-container-highest': '#364955',
+        'dark-outline': '#8093A1',
+        'dark-outline-variant': '#364955',
+        'dark-inverse-surface': '#F7F6F2',
+        'dark-inverse-on-surface': '#172A35',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Alata"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Alata"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '400' }],
+        'label-md': ['11px', { lineHeight: '16px', letterSpacing: '1px', fontWeight: '400' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '1.2px', fontWeight: '400' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Playfair:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Minimal Editorial Navigation -->
+    <header class="sticky top-0 z-30 bg-light-primary text-light-on-primary border-b border-navy-20">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="#top" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-muted-bronze">
+          <span class="w-6 h-6 border border-muted-bronze flex items-center justify-center rounded-xs">
+            <span class="w-2.5 h-2.5 bg-muted-bronze block"></span>
+          </span>
+          <span class="font-display text-headline-sm tracking-widest uppercase text-white" data-design-text-token="headline-sm">BUILDOS</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#platform" class="font-label text-label-md uppercase text-warm-ivory hover:text-muted-bronze transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Platform</a>
+          <a href="#disciplines" class="font-label text-label-md uppercase text-warm-ivory hover:text-muted-bronze transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Disciplines</a>
+          <a href="#commissions" class="font-label text-label-md uppercase text-warm-ivory hover:text-muted-bronze transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Commissions</a>
+          <a href="#workspace-bridge" class="font-label text-label-md uppercase text-warm-ivory hover:text-muted-bronze transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Engineering</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md">
+          <a href="#brief" class="hidden sm:inline-flex items-center justify-center px-gutter-sm py-gutter-xs text-warm-ivory hover:text-bronze-80 underline-offset-4 hover:underline transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md uppercase" data-design-text-token="label-md">Request Brief</span>
+          </a>
+          <!-- COMPONENT: button-bronze -->
+          <button class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm bg-light-secondary text-light-on-secondary rounded-sm border border-light-secondary hover:bg-bronze-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-colors duration-state-change ease-state-change" data-component-id="button-bronze" data-component-type="button" data-component-variant="secondary" type="button">
+            <span class="font-label text-label-lg uppercase" data-design-text-token="label-lg">Open Workspace</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Cinematic Architectural Hero -->
+      <section class="relative bg-light-primary text-light-on-primary overflow-hidden">
+        <div class="relative min-h-[700px] lg:min-h-[780px] flex items-end">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDsu7Mrk8EQLgiTkyGQonreQi0Hd5XK1apX_lvbYeTZM5n6rpkT7YAXoAKvVRfZA86IodmCt0fDSRCFsdSW2TTJj9XxD-vxGttJ-qKdColylmH96jCKh_wI6FqqqAnVITgS-fYwaaLOo3hLEC1G3b5B25s_6g_o9yvz5OglC3kJxB6d85Wt3K4LABjDqXMR9HYj5KDGMJ_RWc_ayi44deUJFYeLafmo6jnjuw2qBTyFD2CMl9v76uL23UgLvwYt" alt="Cantilevered modern desert residence at twilight with infinity pool and warm interior light" class="absolute inset-0 w-full h-full object-cover object-center" data-stitch-original-src="cee24feee71ac839===../../images/hero_residence_twilight.jpg">
+          <div class="absolute inset-0 bg-gradient-to-t from-navy-10 via-deep-navy/75 to-deep-navy/35"></div>
+
+          <div class="relative z-10 w-full max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin py-section">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
+              <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="w-6 h-px bg-muted-bronze shrink-0" aria-hidden="true"></span>
+                  <span class="font-label text-label-md uppercase text-bronze-80" data-design-text-token="label-md">SHARED ARCHITECTURAL INTELLIGENCE</span>
+                </div>
+                <h1 class="font-display font-medium tracking-tight text-display-lg-mobile lg:text-display-lg text-white text-balance" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg">One Shared Building Model. Every Discipline Aligned.</h1>
+                <p class="font-body text-body-lg text-warm-ivory max-w-prose text-pretty" data-design-text-token="body-lg">
+                  BUILDOS unites architects, structural and MEP engineers, interior designers, construction teams, and clients inside a single authoritative spatial model—from schematic vision to site handover.
+                </p>
+                <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+                  <!-- COMPONENT: button-bronze -->
+                  <button class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm bg-light-secondary text-light-on-secondary rounded-sm border border-light-secondary hover:bg-bronze-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-colors duration-state-change ease-state-change" data-component-id="button-bronze" data-component-type="button" data-component-variant="secondary" type="button">
+                    <span class="font-label text-label-lg uppercase" data-design-text-token="label-lg">Explore Live Model</span>
+                  </button>
+                  <a href="#commissions" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-transparent text-white rounded-sm border border-warm-ivory/35 hover:border-bronze-80 hover:bg-navy-10/40 transition-colors duration-state-change ease-state-change">
+                    <span class="font-label text-label-lg uppercase" data-design-text-token="label-lg">View Commissions</span>
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+
+              <div class="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-warm-ivory/25 pt-gutter-md lg:pt-0 lg:pl-gutter-xl flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-bronze-80 uppercase tabular-nums" data-design-text-token="mono-sm">FEATURED MODEL · REV 04.2</span>
+                <p class="font-headline font-medium tracking-tight text-headline-sm text-white" data-design-text-token="headline-sm">Camelback Ridge Pavilion</p>
+                <p class="font-mono text-mono-sm text-warm-ivory/85 tabular-nums" data-design-text-token="mono-sm">14,820 SQ FT · 6 DISCIPLINES · 0 OPEN CLASHES</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Editorial Philosophy Section -->
+      <section id="platform" class="bg-light-surface py-section border-b border-light-outline-variant/80">
+        <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-5 h-px bg-bronze-40 shrink-0" aria-hidden="true"></span>
+                <span class="font-label text-label-md uppercase text-bronze-40" data-design-text-token="label-md">THE SINGLE SOURCE OF TRUTH</span>
+              </div>
+              <h2 class="font-headline font-medium tracking-tight text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+                Where Architectural Poetry Meets Engineering Rigor
+              </h2>
+            </div>
+            <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+              <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+                Luxury residential and civic architecture fails when drawings fragment across disconnected studios. BUILDOS replaces static PDF handoffs with a live, versioned building model where every structural beam, hydronic loop, and millwork joint updates in real time.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-lg pt-gutter-lg border-t border-light-outline-variant/80">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-display font-medium tracking-tight text-display-md text-light-on-surface tabular-nums" data-design-text-token="display-md">99.4%</span>
+                  <span class="font-label text-label-sm uppercase text-light-outline" data-design-text-token="label-sm">Pre-Construction Clash Resolution</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-display font-medium tracking-tight text-display-md text-light-on-surface tabular-nums" data-design-text-token="display-md">6</span>
+                  <span class="font-label text-label-sm uppercase text-light-outline" data-design-text-token="label-sm">Synchronized Project Disciplines</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-display font-medium tracking-tight text-display-md text-light-on-surface tabular-nums" data-design-text-token="display-md">1.2mm</span>
+                  <span class="font-label text-label-sm uppercase text-light-outline" data-design-text-token="label-sm">Tolerance Verification Precision</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Six-Discipline Coordination Matrix -->
+      <section id="disciplines" class="bg-light-surface-container-low py-section border-b border-light-outline-variant/80">
+        <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-5 h-px bg-bronze-40 shrink-0" aria-hidden="true"></span>
+                <span class="font-label text-label-md uppercase text-bronze-40" data-design-text-token="label-md">UNIFIED COORDINATION</span>
+              </div>
+              <h2 class="font-headline font-medium tracking-tight text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Every Discipline Inside One Model</h2>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-md text-pretty" data-design-text-token="body-md">
+              Role-specific toolsets backed by shared datum lines, material schedules, and instant revision sign-off.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- COMPONENT: card-interactive -->
+            <a href="#workspace-bridge" class="h-full bg-light-surface-container-lowest border border-light-outline-variant/75 rounded-xs p-gutter-xl flex flex-col justify-between gap-gutter-lg hover:border-muted-bronze hover:bg-light-surface-container-low/60 transition-colors duration-state-change ease-state-change" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-center justify-between pb-gutter-xs border-b border-light-outline-variant/50">
+                  <span class="font-mono text-mono-sm text-bronze-40 uppercase" data-design-text-token="mono-sm">01 · ARCHITECTURE</span>
+                  <span class="material-symbols-outlined text-[18px] text-light-on-surface">architecture</span>
+                </header>
+                <h3 class="font-headline font-medium tracking-tight text-headline-sm text-light-on-surface pt-gutter-xs" data-design-text-token="headline-sm">Architectural Envelope</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Cantilevered roof planes, curtain wall mullions, and site topography anchored to master survey coordinates.
+                </p>
+              </div>
+              <span class="font-label text-label-md uppercase text-light-on-surface inline-flex items-center gap-gutter-xs" data-design-text-token="label-md">
+                View Layer Spec <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </span>
+            </a>
+
+            <a href="#workspace-bridge" class="h-full bg-light-surface-container-lowest border border-light-outline-variant/75 rounded-xs p-gutter-xl flex flex-col justify-between gap-gutter-lg hover:border-muted-bronze hover:bg-light-surface-container-low/60 transition-colors duration-state-change ease-state-change" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-center justify-between pb-gutter-xs border-b border-light-outline-variant/50">
+                  <span class="font-mono text-mono-sm text-bronze-40 uppercase" data-design-text-token="mono-sm">02 · STRUCTURAL</span>
+                  <span class="material-symbols-outlined text-[18px] text-light-on-surface">foundation</span>
+                </header>
+                <h3 class="font-headline font-medium tracking-tight text-headline-sm text-light-on-surface pt-gutter-xs" data-design-text-token="headline-sm">Structural Engineering</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  ASTM A992 steel moment frames, post-tensioned slabs, and seismic lateral bracing verified against architectural clearances.
+                </p>
+              </div>
+              <span class="font-label text-label-md uppercase text-light-on-surface inline-flex items-center gap-gutter-xs" data-design-text-token="label-md">
+                View Layer Spec <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </span>
+            </a>
+
+            <a href="#workspace-bridge" class="h-full bg-light-surface-container-lowest border border-light-outline-variant/75 rounded-xs p-gutter-xl flex flex-col justify-between gap-gutter-lg hover:border-muted-bronze hover:bg-light-surface-container-low/60 transition-colors duration-state-change ease-state-change" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-center justify-between pb-gutter-xs border-b border-light-outline-variant/50">
+                  <span class="font-mono text-mono-sm text-bronze-40 uppercase" data-design-text-token="mono-sm">03 · ELECTRICAL</span>
+                  <span class="material-symbols-outlined text-[18px] text-light-on-surface">bolt</span>
+                </header>
+                <h3 class="font-headline font-medium tracking-tight text-headline-sm text-light-on-surface pt-gutter-xs" data-design-text-token="headline-sm">Electrical &amp; Lighting</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Concealed low-voltage architectural lighting, Lutron panel schedules, and solar microgrid load balancing.
+                </p>
+              </div>
+              <span class="font-label text-label-md uppercase text-light-on-surface inline-flex items-center gap-gutter-xs" data-design-text-token="label-md">
+                View Layer Spec <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </span>
+            </a>
+
+            <a href="#workspace-bridge" class="h-full bg-light-surface-container-lowest border border-light-outline-variant/75 rounded-xs p-gutter-xl flex flex-col justify-between gap-gutter-lg hover:border-muted-bronze hover:bg-light-surface-container-low/60 transition-colors duration-state-change ease-state-change" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-center justify-between pb-gutter-xs border-b border-light-outline-variant/50">
+                  <span class="font-mono text-mono-sm text-bronze-40 uppercase" data-design-text-token="mono-sm">04 · PLUMBING &amp; MEP</span>
+                  <span class="material-symbols-outlined text-[18px] text-light-on-surface">plumbing</span>
+                </header>
+                <h3 class="font-headline font-medium tracking-tight text-headline-sm text-light-on-surface pt-gutter-xs" data-design-text-token="headline-sm">Hydronics &amp; MEP</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Radiant floor loops, whisper-quiet linear air diffusers, and infinity-edge pool hydraulics routed clash-free.
+                </p>
+              </div>
+              <span class="font-label text-label-md uppercase text-light-on-surface inline-flex items-center gap-gutter-xs" data-design-text-token="label-md">
+                View Layer Spec <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </span>
+            </a>
+
+            <a href="#workspace-bridge" class="h-full bg-light-surface-container-lowest border border-light-outline-variant/75 rounded-xs p-gutter-xl flex flex-col justify-between gap-gutter-lg hover:border-muted-bronze hover:bg-light-surface-container-low/60 transition-colors duration-state-change ease-state-change" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-center justify-between pb-gutter-xs border-b border-light-outline-variant/50">
+                  <span class="font-mono text-mono-sm text-bronze-40 uppercase" data-design-text-token="mono-sm">05 · INTERIORS</span>
+                  <span class="material-symbols-outlined text-[18px] text-light-on-surface">chair</span>
+                </header>
+                <h3 class="font-headline font-medium tracking-tight text-headline-sm text-light-on-surface pt-gutter-xs" data-design-text-token="headline-sm">Interior Architecture</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Honed travertine slab bookmatching, custom bronze hardware schedules, and acoustic timber ceiling assemblies.
+                </p>
+              </div>
+              <span class="font-label text-label-md uppercase text-light-on-surface inline-flex items-center gap-gutter-xs" data-design-text-token="label-md">
+                View Layer Spec <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </span>
+            </a>
+
+            <a href="#workspace-bridge" class="h-full bg-light-surface-container-lowest border border-light-outline-variant/75 rounded-xs p-gutter-xl flex flex-col justify-between gap-gutter-lg hover:border-muted-bronze hover:bg-light-surface-container-low/60 transition-colors duration-state-change ease-state-change" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive">
+              <div class="flex flex-col gap-gutter-sm">
+                <header class="flex items-center justify-between pb-gutter-xs border-b border-light-outline-variant/50">
+                  <span class="font-mono text-mono-sm text-bronze-40 uppercase" data-design-text-token="mono-sm">06 · FIELD &amp; CLIENT</span>
+                  <span class="material-symbols-outlined text-[18px] text-light-on-surface">verified</span>
+                </header>
+                <h3 class="font-headline font-medium tracking-tight text-headline-sm text-light-on-surface pt-gutter-xs" data-design-text-token="headline-sm">Construction &amp; Client</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Site superintendents and property owners inspect live milestones, RFIs, and finish approvals in plain clarity.
+                </p>
+              </div>
+              <span class="font-label text-label-md uppercase text-light-on-surface inline-flex items-center gap-gutter-xs" data-design-text-token="label-md">
+                View Layer Spec <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Commissions Gallery -->
+      <section id="commissions" class="bg-light-surface py-section border-b border-light-outline-variant/80">
+        <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-5 h-px bg-bronze-40 shrink-0" aria-hidden="true"></span>
+              <span class="font-label text-label-md uppercase text-bronze-40" data-design-text-token="label-md">SELECTED COMMISSIONS</span>
+            </div>
+            <h2 class="font-headline font-medium tracking-tight text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Built on BUILDOS</h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-stretch">
+            <!-- COMPONENT: card-elevated -->
+            <article class="group h-full bg-light-surface-container-lowest border border-light-outline-variant/75 rounded-xs overflow-hidden flex flex-col" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated">
+              <div class="p-gutter-xs bg-light-surface-container-low border-b border-light-outline-variant/60">
+                <div class="h-80 overflow-hidden bg-light-primary">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDx7aamgvjfGtcJDf4r1UoV0789ZXdHIxvD5WJlQkq9VkUIX5inDEifrd4F6vki4PkPxXZW5z3nud9ogQfCExYZ-rRUgJLQOFB1adYBNTDNWRG8u5P1FMSQCMFqvg6SQrDr6JH11OKBy4GQeMuak1qfozX_dOo6n7zjeeArAUzu4ygHnPRx_5lZFga_nf9TvwyHhxpy4hivFmVcCc-SeqA-G3VNYdd63w1RLisyBVofATOXdsoYLF57dw" alt="Travertine and bronze courtyard pavilion at golden hour" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.015]" data-stitch-original-src="ded44047d1b1a69e===../../images/portfolio_pavilion.jpg">
+                </div>
+              </div>
+              <div class="p-gutter-xl flex-1 flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="font-label text-label-sm uppercase text-bronze-40" data-design-text-token="label-sm">PARADISE VALLEY, AZ</span>
+                    <span class="font-mono text-mono-sm text-light-outline tabular-nums" data-design-text-token="mono-sm">11,400 SQ FT · REV 07.1</span>
+                  </div>
+                  <h3 class="font-headline font-medium tracking-tight text-headline-md text-light-on-surface" data-design-text-token="headline-md">Silverleaf Travertine Courtyard</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Zero-clearance cantilevered steel fascia coordinated across 42 structural anchor points and concealed rainwater scuppers.
+                  </p>
+                </div>
+                <div class="pt-gutter-md border-t border-light-outline-variant/70 flex items-center justify-between">
+                  <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">18 DAYS SAVED IN COORDINATION</span>
+                  <span class="material-symbols-outlined text-[18px] text-light-on-surface">arrow_outward</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- COMPONENT: card-elevated -->
+            <article class="group h-full bg-light-surface-container-lowest border border-light-outline-variant/75 rounded-xs overflow-hidden flex flex-col" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated">
+              <div class="p-gutter-xs bg-light-surface-container-low border-b border-light-outline-variant/60">
+                <div class="h-80 overflow-hidden bg-light-primary">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAxva1h0XqCAlrq4kPeKgu9dTgHe4PiRhKOBh63XCO7vqM0HJQ271f22JuPhHcmdduW1aN5NpmkF-NVp3W0RHe3TW_z1shqXWDD92aCUk4KuyWZXmMgdXvdICZNs1ds1hnMW5t_lOh0yXJ16dT9mON32xIY4wZE1ip31Wb-zKd5iCSjxuBNJqoG9k3szNwNIXs2f4qsMK8FvabOLKTEC03ArjEmfF8_J0_E-94Vsdwiu4aJfb2wiJ-b6g" alt="Minimalist limestone fireplace and warm timber ceiling interior" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.015]" data-stitch-original-src="21e80bc8e88ff2e9===../../images/portfolio_interior.jpg">
+                </div>
+              </div>
+              <div class="p-gutter-xl flex-1 flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="font-label text-label-sm uppercase text-bronze-40" data-design-text-token="label-sm">ASPEN, CO</span>
+                    <span class="font-mono text-mono-sm text-light-outline tabular-nums" data-design-text-token="mono-sm">9,650 SQ FT · REV 05.4</span>
+                  </div>
+                  <h3 class="font-headline font-medium tracking-tight text-headline-md text-light-on-surface" data-design-text-token="headline-md">Red Mountain Limestone Residence</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Integrated radiant snow-melt, acoustic timber soffits, and monolithic stone hearth detailing verified in one shared model.
+                  </p>
+                </div>
+                <div class="pt-gutter-md border-t border-light-outline-variant/70 flex items-center justify-between">
+                  <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">100% MILLWORK SIGN-OFF</span>
+                  <span class="material-symbols-outlined text-[18px] text-light-on-surface">arrow_outward</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bridge to Engineering Workspace -->
+      <section id="workspace-bridge" class="bg-light-surface-variant py-section">
+        <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-5 h-px bg-bronze-30 shrink-0" aria-hidden="true"></span>
+                <span class="font-label text-label-md uppercase text-bronze-30" data-design-text-token="label-md">THE ENGINEERING WORKSPACE</span>
+              </div>
+              <h2 class="font-headline font-medium tracking-tight text-headline-lg-mobile lg:text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">
+                Precision Control Without Visual Noise
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Step from the client presentation gallery straight into the live BIM coordination environment. Inspect clash clearances, toggle discipline layers, and approve revision sets with millimeter accountability.
+              </p>
+              <div class="pt-gutter-sm">
+                <!-- COMPONENT: button-primary -->
+                <button class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary rounded-sm border border-light-primary hover:bg-navy-20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-muted-bronze transition-colors duration-state-change ease-state-change" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button">
+                  <span class="font-label text-label-lg uppercase" data-design-text-token="label-lg">Launch Application Workspace</span>
+                </button>
+              </div>
+            </div>
+            <div class="lg:col-span-7">
+              <div class="border border-light-outline-variant/80 bg-light-surface-container-lowest p-gutter-sm rounded-xs">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBEAippVofTrxUYzhrSxOwT4sYoEDfFPYbdO8IeTUBakhfF8j8k-TS499QZey2aiimabwFZU4-_AqHTsj00f7lwUC9p-j7cJhQTs614Laj7pOYQiWjJnQuIsfuUD-NiyYzj-Odpe-2u0yipj5D-X_Qmmv84Od7d_mb1D2JA4RL-lTUHUFaNQDs0dpmTohgtX6d34eehrwTPuKvuU1SdlTwP1f_n6TSuN6IL0BzHU-nT6bAZc1toLnL-5-4Rpa17" alt="BUILDOS live 3D BIM coordination viewport with architectural and structural layers" class="w-full h-96 object-cover" data-stitch-original-src="bf689874a49d2dcd===../../images/workspace_bim_viewport.jpg">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Editorial Deep Navy Footer -->
+    <footer id="brief" class="bg-light-primary text-light-on-primary border-t border-navy-20">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin py-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-display text-headline-sm tracking-widest uppercase text-white" data-design-text-token="headline-sm">BUILDOS</span>
+          <p class="font-body text-body-sm text-warm-ivory" data-design-text-token="body-sm">
+            Collaborative Building Design Platform · Architecture, Engineering &amp; Construction
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-xl">
+          <span class="font-mono text-mono-sm text-bronze-80" data-design-text-token="mono-sm">MASTER DESIGN SYSTEM v1.0</span>
+          <span class="font-body text-body-sm text-warm-ivory" data-design-text-token="body-sm">Scottsdale · Zurich · New York</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+
+</body></html>

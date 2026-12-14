@@ -1,0 +1,632 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BUILDOS — Create New Project</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="88a858289ff0b17f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#172A35',
+        'warm-ivory': '#EAE4D8',
+        'muted-bronze': '#B18B60',
+        'soft-stone': '#F7F6F2',
+        'charcoal': '#252B2E',
+        'white': '#FFFFFF',
+        'navy-90': '#D1E5F4',
+        'navy-20': '#20333E',
+        'navy-10': '#0A1E28',
+        'bronze-30': '#5E411C',
+        'bronze-40': '#785832',
+        'bronze-80': '#EABF90',
+        'bronze-95': '#FFEEDF',
+        'ivory-95': '#F6F0E4',
+        'success': '#2D5A43',
+        'on-success': '#FFFFFF',
+        'warning': '#785832',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#172A35',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#20333E',
+        'light-on-primary-container': '#EAE4D8',
+        'light-secondary': '#B18B60',
+        'light-on-secondary': '#172A35',
+        'light-secondary-container': '#FFEEDF',
+        'light-on-secondary-container': '#452B08',
+        'light-surface': '#F7F6F2',
+        'light-on-surface': '#172A35',
+        'light-surface-variant': '#EAE4D8',
+        'light-on-surface-variant': '#252B2E',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F6F2',
+        'light-surface-container': '#EAE4D8',
+        'light-surface-container-high': '#E3E2DF',
+        'light-surface-container-highest': '#CBC6BA',
+        'light-outline': '#5E5F5C',
+        'light-outline-variant': '#C7C7C3',
+        'light-inverse-surface': '#172A35',
+        'light-inverse-on-surface': '#F7F6F2',
+        'dark-primary': '#EAE4D8',
+        'dark-on-primary': '#172A35',
+        'dark-primary-container': '#20333E',
+        'dark-on-primary-container': '#EAE4D8',
+        'dark-secondary': '#CCA477',
+        'dark-on-secondary': '#2B1700',
+        'dark-secondary-container': '#5E411C',
+        'dark-on-secondary-container': '#FFEEDF',
+        'dark-surface': '#172A35',
+        'dark-on-surface': '#F7F6F2',
+        'dark-surface-variant': '#20333E',
+        'dark-on-surface-variant': '#EAE4D8',
+        'dark-surface-container-lowest': '#0A1E28',
+        'dark-surface-container-low': '#172A35',
+        'dark-surface-container': '#20333E',
+        'dark-surface-container-high': '#252B2E',
+        'dark-surface-container-highest': '#364955',
+        'dark-outline': '#8093A1',
+        'dark-outline-variant': '#364955',
+        'dark-inverse-surface': '#F7F6F2',
+        'dark-inverse-on-surface': '#172A35',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Alata"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Alata"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '400' }],
+        'label-md': ['11px', { lineHeight: '16px', letterSpacing: '1px', fontWeight: '400' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '1.2px', fontWeight: '400' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Playfair:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface-variant text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Focused Task Flow Header -->
+    <header class="bg-light-primary text-light-on-primary border-b border-navy-20 h-16 px-gutter-lg lg:px-page-margin flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../dashboard/BuildOSDashboard.html" class="inline-flex items-center gap-gutter-xs text-warm-ivory hover:text-white transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span class="font-label text-label-md uppercase" data-design-text-token="label-md">Dashboard</span>
+        </a>
+        <span class="text-navy-20" aria-hidden="true">|</span>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-5 h-5 border border-muted-bronze flex items-center justify-center rounded-xs">
+            <span class="w-2 h-2 bg-muted-bronze block"></span>
+          </span>
+          <span class="font-display text-title-lg tracking-wider uppercase text-white" data-design-text-token="title-lg">BUILDOS</span>
+        </div>
+      </div>
+
+      <span class="font-mono text-mono-sm text-bronze-80 uppercase tabular-nums" data-design-text-token="mono-sm">NEW PROJECT SETUP</span>
+    </header>
+
+    <!-- 6-Step Horizontal Stepper Bar -->
+    <div class="bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin py-gutter-md">
+        <nav aria-label="Project creation steps" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-sm">
+          <button type="button" data-stepper-btn="1" class="stepper-btn text-left p-gutter-sm border-b-2 border-light-primary flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-bronze-40" data-design-text-token="mono-sm">01</span>
+            <span class="font-label text-label-sm uppercase text-light-on-surface" data-design-text-token="label-sm">Project Details</span>
+          </button>
+          <button type="button" data-stepper-btn="2" class="stepper-btn text-left p-gutter-sm border-b-2 border-transparent flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">02</span>
+            <span class="font-label text-label-sm uppercase text-light-outline" data-design-text-token="label-sm">Site Information</span>
+          </button>
+          <button type="button" data-stepper-btn="3" class="stepper-btn text-left p-gutter-sm border-b-2 border-transparent flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">03</span>
+            <span class="font-label text-label-sm uppercase text-light-outline" data-design-text-token="label-sm">Building Config</span>
+          </button>
+          <button type="button" data-stepper-btn="4" class="stepper-btn text-left p-gutter-sm border-b-2 border-transparent flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">04</span>
+            <span class="font-label text-label-sm uppercase text-light-outline" data-design-text-token="label-sm">Project Team</span>
+          </button>
+          <button type="button" data-stepper-btn="5" class="stepper-btn text-left p-gutter-sm border-b-2 border-transparent flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">05</span>
+            <span class="font-label text-label-sm uppercase text-light-outline" data-design-text-token="label-sm">Existing Files</span>
+          </button>
+          <button type="button" data-stepper-btn="6" class="stepper-btn text-left p-gutter-sm border-b-2 border-transparent flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">06</span>
+            <span class="font-label text-label-sm uppercase text-light-outline" data-design-text-token="label-sm">Review &amp; Create</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Main Content: Form Steps (Left 8) + Live Project Summary Panel (Right 4) -->
+    <main class="flex-1 max-w-[1360px] w-full mx-auto px-gutter-lg lg:px-page-margin py-gutter-xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left 8 Columns: Multi-Step Form -->
+        <div class="lg:col-span-8 bg-light-surface-container-lowest border border-light-outline-variant rounded-xs p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-xl">
+
+          <!-- Step 1: Project Details -->
+          <section data-step="1" class="flex flex-col gap-gutter-lg">
+            <div class="border-b border-light-outline-variant pb-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-bronze-40 uppercase" data-design-text-token="mono-sm">STEP 01 · PROJECT DETAILS</span>
+              <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Define Your Building Project</h1>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Enter the project title, architectural brief, and primary building classification.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="proj-name" class="font-label text-label-md uppercase text-light-on-surface" data-design-text-token="label-md">
+                  Project name <span class="text-bronze-40" aria-hidden="true">*</span>
+                </label>
+                <input id="proj-name" type="text" placeholder="Enter project name" class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-xs font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="proj-desc" class="font-label text-label-md uppercase text-light-on-surface" data-design-text-token="label-md">
+                  Description
+                </label>
+                <textarea id="proj-desc" rows="3" placeholder="Outline the architectural scope, design intent, or key deliverables" class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-xs font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"></textarea>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md uppercase text-light-on-surface" data-design-text-token="label-md">Building category</span>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+                  <button type="button" data-category="Residential" class="cat-option text-left p-gutter-md bg-light-surface-container border border-muted-bronze rounded-xs flex flex-col gap-gutter-xs">
+                    <span class="material-symbols-outlined text-[20px] text-light-on-surface" aria-hidden="true">home</span>
+                    <span class="font-body text-title-sm text-light-on-surface" data-design-text-token="title-sm">Residential</span>
+                    <span class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Private residences &amp; estates</span>
+                  </button>
+                  <button type="button" data-category="Commercial" class="cat-option text-left p-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded-xs hover:border-light-primary flex flex-col gap-gutter-xs">
+                    <span class="material-symbols-outlined text-[20px] text-light-on-surface" aria-hidden="true">business</span>
+                    <span class="font-body text-title-sm text-light-on-surface" data-design-text-token="title-sm">Commercial</span>
+                    <span class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Offices, hospitality &amp; retail</span>
+                  </button>
+                  <button type="button" data-category="Institutional" class="cat-option text-left p-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded-xs hover:border-light-primary flex flex-col gap-gutter-xs">
+                    <span class="material-symbols-outlined text-[20px] text-light-on-surface" aria-hidden="true">account_balance</span>
+                    <span class="font-body text-title-sm text-light-on-surface" data-design-text-token="title-sm">Institutional</span>
+                    <span class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Cultural, civic &amp; academic</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Step 2: Site Information -->
+          <section data-step="2" hidden class="flex flex-col gap-gutter-lg">
+            <div class="border-b border-light-outline-variant pb-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-bronze-40 uppercase" data-design-text-token="mono-sm">STEP 02 · SITE INFORMATION</span>
+              <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Site Parameters</h1>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Record surveyed parcel dimensions, total site area, location, and plot geometry.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="site-dims" class="font-label text-label-md uppercase text-light-on-surface" data-design-text-token="label-md">Site dimensions</label>
+                <input id="site-dims" type="text" placeholder="Width × Depth (specify m or ft)" class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-xs font-mono text-mono-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="site-area" class="font-label text-label-md uppercase text-light-on-surface" data-design-text-token="label-md">Site area</label>
+                <input id="site-area" type="text" placeholder="Total area (sq m or sq ft)" class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-xs font-mono text-mono-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="site-location" class="font-label text-label-md uppercase text-light-on-surface" data-design-text-token="label-md">Location</label>
+                <input id="site-location" type="text" placeholder="City, region, or parcel ID" class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-xs font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="site-shape" class="font-label text-label-md uppercase text-light-on-surface" data-design-text-token="label-md">Plot shape</label>
+                <select id="site-shape" class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-xs font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+                  <option value>Select plot shape</option>
+                  <option value="Rectangular">Rectangular</option>
+                  <option value="Corner / L-Shaped">Corner / L-Shaped</option>
+                  <option value="Irregular / Sloped">Irregular / Sloped</option>
+                  <option value="Custom Survey">Custom Survey</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <!-- Step 3: Building Configuration -->
+          <section data-step="3" hidden class="flex flex-col gap-gutter-lg">
+            <div class="border-b border-light-outline-variant pb-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-bronze-40 uppercase" data-design-text-token="mono-sm">STEP 03 · BUILDING CONFIGURATION</span>
+              <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Spatial &amp; Massing Setup</h1>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Specify floor count, target gross building area, and primary solar orientation.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="bldg-floors" class="font-label text-label-md uppercase text-light-on-surface" data-design-text-token="label-md">Number of floors</label>
+                <input id="bldg-floors" type="number" min="1" placeholder="Enter floor count" class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-xs font-mono text-mono-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="bldg-area" class="font-label text-label-md uppercase text-light-on-surface" data-design-text-token="label-md">Estimated building area</label>
+                <input id="bldg-area" type="text" placeholder="Gross area (sq m or sq ft)" class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-xs font-mono text-mono-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="bldg-orientation" class="font-label text-label-md uppercase text-light-on-surface" data-design-text-token="label-md">Building orientation</label>
+              <select id="bldg-orientation" class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-xs font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+                <option value>Select primary facade orientation</option>
+                <option value="North">North Facing</option>
+                <option value="South">South Facing</option>
+                <option value="East">East Facing</option>
+                <option value="West">West Facing</option>
+                <option value="Solar Optimized">Solar Axis Optimized</option>
+              </select>
+            </div>
+          </section>
+
+          <!-- Step 4: Project Team -->
+          <section data-step="4" hidden class="flex flex-col gap-gutter-lg">
+            <div class="border-b border-light-outline-variant pb-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-bronze-40 uppercase" data-design-text-token="mono-sm">STEP 04 · PROJECT TEAM</span>
+              <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Assign Architects &amp; Engineers</h1>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Add architects, structural/MEP engineers, and assign their discipline layer permissions.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-sm items-end">
+              <div class="sm:col-span-6 flex flex-col gap-gutter-xs">
+                <label for="team-email" class="font-label text-label-md uppercase text-light-on-surface" data-design-text-token="label-md">Collaborator email</label>
+                <input id="team-email" type="email" placeholder="name@practice-domain.com" class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-xs font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              </div>
+              <div class="sm:col-span-4 flex flex-col gap-gutter-xs">
+                <label for="team-role" class="font-label text-label-md uppercase text-light-on-surface" data-design-text-token="label-md">Assign role</label>
+                <select id="team-role" class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-xs font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+                  <option value="Lead Architect">Lead Architect</option>
+                  <option value="Structural Engineer">Structural Engineer</option>
+                  <option value="Electrical Engineer">Electrical Engineer</option>
+                  <option value="Plumbing / MEP Engineer">Plumbing / MEP Engineer</option>
+                  <option value="Interior Designer">Interior Designer</option>
+                  <option value="Project Manager">Project Manager</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <button id="add-team-btn" type="button" class="w-full px-gutter-md py-gutter-sm bg-light-primary text-light-on-primary rounded-sm border border-light-primary hover:bg-navy-20 transition-colors duration-state-change">
+                  <span class="font-label text-label-md uppercase" data-design-text-token="label-md">Add</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="team-empty" class="p-gutter-lg bg-light-surface-container-low border border-light-outline-variant rounded-xs text-center flex flex-col items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-[24px] text-light-outline" aria-hidden="true">engineering</span>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                No architects or engineers added yet. Add collaborators above or continue.
+              </p>
+            </div>
+            <ul id="team-list" hidden class="border border-light-outline-variant rounded-xs divide-y divide-light-outline-variant"></ul>
+          </section>
+
+          <!-- Step 5: Existing Files -->
+          <section data-step="5" hidden class="flex flex-col gap-gutter-lg">
+            <div class="border-b border-light-outline-variant pb-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-bronze-40 uppercase" data-design-text-token="mono-sm">STEP 05 · EXISTING FILES</span>
+              <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Import Reference Drawings &amp; Models</h1>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Attach survey PDFs, blueprint images, or existing BIM/CAD files to seed the shared workspace.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+              <label class="cursor-pointer p-gutter-lg bg-light-surface-container-low border border-dashed border-light-outline rounded-xs hover:border-light-primary flex flex-col items-center text-center gap-gutter-sm transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[28px] text-bronze-40" aria-hidden="true">picture_as_pdf</span>
+                <span class="font-body text-title-sm text-light-on-surface" data-design-text-token="title-sm">Upload PDF</span>
+                <span class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Surveys, site plans &amp; briefs</span>
+                <input type="file" accept=".pdf" class="sr-only file-upload-input" data-file-kind="PDF Document">
+              </label>
+
+              <label class="cursor-pointer p-gutter-lg bg-light-surface-container-low border border-dashed border-light-outline rounded-xs hover:border-light-primary flex flex-col items-center text-center gap-gutter-sm transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[28px] text-bronze-40" aria-hidden="true">image</span>
+                <span class="font-body text-title-sm text-light-on-surface" data-design-text-token="title-sm">Blueprint Images</span>
+                <span class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">PNG, JPG, TIFF scans</span>
+                <input type="file" accept="image/*" class="sr-only file-upload-input" data-file-kind="Blueprint Image">
+              </label>
+
+              <label class="cursor-pointer p-gutter-lg bg-light-surface-container-low border border-dashed border-light-outline rounded-xs hover:border-light-primary flex flex-col items-center text-center gap-gutter-sm transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[28px] text-bronze-40" aria-hidden="true">view_in_ar</span>
+                <span class="font-body text-title-sm text-light-on-surface" data-design-text-token="title-sm">Supported Models</span>
+                <span class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">IFC, RVT, DWG, DXF</span>
+                <input type="file" accept=".ifc,.rvt,.dwg,.dxf" class="sr-only file-upload-input" data-file-kind="3D / CAD Model">
+              </label>
+            </div>
+
+            <div id="files-empty" class="p-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded-xs text-center">
+              <span class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">No existing files attached yet. You may also import files later inside the workspace.</span>
+            </div>
+            <ul id="files-list" hidden class="border border-light-outline-variant rounded-xs divide-y divide-light-outline-variant"></ul>
+          </section>
+
+          <!-- Step 6: Review Project Configuration and Create -->
+          <section data-step="6" hidden class="flex flex-col gap-gutter-lg">
+            <div class="border-b border-light-outline-variant pb-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-bronze-40 uppercase" data-design-text-token="mono-sm">STEP 06 · REVIEW &amp; CREATE</span>
+              <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Review Project Configuration</h1>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Confirm your project details, site parameters, team assignments, and attached files before initializing the shared building model.
+              </p>
+            </div>
+
+            <div class="bg-light-surface-container-low border border-light-outline-variant rounded-xs divide-y divide-light-outline-variant">
+              <div class="p-gutter-md flex items-center justify-between">
+                <span class="font-label text-label-sm uppercase text-light-outline" data-design-text-token="label-sm">Project &amp; Category</span>
+                <span id="rev-proj" class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Not specified</span>
+              </div>
+              <div class="p-gutter-md flex items-center justify-between">
+                <span class="font-label text-label-sm uppercase text-light-outline" data-design-text-token="label-sm">Site &amp; Location</span>
+                <span id="rev-site" class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">Not specified</span>
+              </div>
+              <div class="p-gutter-md flex items-center justify-between">
+                <span class="font-label text-label-sm uppercase text-light-outline" data-design-text-token="label-sm">Building Configuration</span>
+                <span id="rev-bldg" class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">Not specified</span>
+              </div>
+              <div class="p-gutter-md flex items-center justify-between">
+                <span class="font-label text-label-sm uppercase text-light-outline" data-design-text-token="label-sm">Assigned Collaborators</span>
+                <span id="rev-team" class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">0 added</span>
+              </div>
+              <div class="p-gutter-md flex items-center justify-between">
+                <span class="font-label text-label-sm uppercase text-light-outline" data-design-text-token="label-sm">Reference Files</span>
+                <span id="rev-files" class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">0 attached</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Step Navigation Footer -->
+          <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+            <button id="cp-back" type="button" hidden class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm bg-light-surface-container-lowest text-light-on-surface rounded-sm border border-light-outline-variant hover:border-light-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+              <span class="font-label text-label-lg uppercase" data-design-text-token="label-lg">Back</span>
+            </button>
+
+            <div class="ml-auto">
+              <!-- COMPONENT: button-primary -->
+              <button id="cp-next" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-xl py-gutter-sm bg-light-primary text-light-on-primary rounded-sm border border-light-primary hover:bg-navy-20 transition-colors duration-state-change" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button">
+                <span id="cp-next-label" class="font-label text-label-lg uppercase" data-design-text-token="label-lg">Continue</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right 4 Columns: Live Project Summary Panel -->
+        <aside class="lg:col-span-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-xs p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="border-b border-light-outline-variant pb-gutter-sm flex items-center justify-between">
+            <span class="font-label text-label-md uppercase text-light-on-surface" data-design-text-token="label-md">Live Project Summary</span>
+            <span class="font-mono text-mono-sm text-bronze-40" data-design-text-token="mono-sm">DRAFT</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase text-light-outline" data-design-text-token="label-sm">Project Name</span>
+            <p id="sum-name" class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Untitled Project</p>
+            <span id="sum-cat" class="font-mono text-mono-sm text-bronze-40 uppercase" data-design-text-token="mono-sm">RESIDENTIAL</span>
+          </div>
+
+          <div class="border-t border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Location</span>
+              <span id="sum-loc" class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Not specified</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Site Area</span>
+              <span id="sum-site-area" class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">—</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Floors</span>
+              <span id="sum-floors" class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">—</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Building Area</span>
+              <span id="sum-bldg-area" class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">—</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Team</span>
+              <span id="sum-team" class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">0 members</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Files</span>
+              <span id="sum-files" class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">0 files</span>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      let step = 1;
+      let category = 'Residential';
+      const team = [];
+      const files = [];
+
+      const sections = document.querySelectorAll('[data-step]');
+      const stepperBtns = document.querySelectorAll('[data-stepper-btn]');
+      const btnBack = document.getElementById('cp-back');
+      const btnNext = document.getElementById('cp-next');
+      const btnNextLabel = document.getElementById('cp-next-label');
+
+      function updateSummary() {
+        const name = document.getElementById('proj-name').value.trim() || 'Untitled Project';
+        const loc = document.getElementById('site-location').value.trim() || 'Not specified';
+        const sArea = document.getElementById('site-area').value.trim() || '—';
+        const floors = document.getElementById('bldg-floors').value.trim() || '—';
+        const bArea = document.getElementById('bldg-area').value.trim() || '—';
+
+        document.getElementById('sum-name').textContent = name;
+        document.getElementById('sum-cat').textContent = category.toUpperCase();
+        document.getElementById('sum-loc').textContent = loc;
+        document.getElementById('sum-site-area').textContent = sArea;
+        document.getElementById('sum-floors').textContent = floors;
+        document.getElementById('sum-bldg-area').textContent = bArea;
+        document.getElementById('sum-team').textContent = team.length + ' members';
+        document.getElementById('sum-files').textContent = files.length + ' files';
+
+        document.getElementById('rev-proj').textContent = name + ' (' + category + ')';
+        document.getElementById('rev-site').textContent = loc + ' · ' + sArea;
+        document.getElementById('rev-bldg').textContent = floors + ' floors · ' + bArea;
+        document.getElementById('rev-team').textContent = team.length + ' added';
+        document.getElementById('rev-files').textContent = files.length + ' attached';
+      }
+
+      function renderStep() {
+        sections.forEach(s => { s.hidden = Number(s.dataset.step) !== step; });
+        stepperBtns.forEach(b => {
+          const n = Number(b.dataset.stepperBtn);
+          const active = n === step;
+          b.classList.toggle('border-light-primary', active);
+          b.classList.toggle('border-transparent', !active);
+        });
+        btnBack.hidden = step === 1;
+        btnNextLabel.textContent = step === 6 ? 'Create Project' : 'Continue';
+        updateSummary();
+      }
+
+      stepperBtns.forEach(b => b.addEventListener('click', () => { step = Number(b.dataset.stepperBtn); renderStep(); }));
+
+      document.querySelectorAll('.cat-option').forEach(btn => {
+        btn.addEventListener('click', () => {
+          category = btn.dataset.category;
+          document.querySelectorAll('.cat-option').forEach(b => {
+            b.classList.toggle('border-muted-bronze', b === btn);
+            b.classList.toggle('bg-light-surface-container', b === btn);
+            b.classList.toggle('border-light-outline-variant', b !== btn);
+            b.classList.toggle('bg-light-surface-container-low', b !== btn);
+          });
+          updateSummary();
+        });
+      });
+
+      ['proj-name', 'site-location', 'site-area', 'bldg-floors', 'bldg-area'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', updateSummary);
+      });
+
+      document.getElementById('add-team-btn').addEventListener('click', () => {
+        const email = document.getElementById('team-email').value.trim();
+        const role = document.getElementById('team-role').value;
+        if (!email || !email.includes('@')) return;
+        team.push({ email, role });
+        document.getElementById('team-email').value = '';
+        document.getElementById('team-empty').hidden = true;
+        const list = document.getElementById('team-list');
+        list.hidden = false;
+        const li = document.createElement('li');
+        li.className = 'px-gutter-md py-gutter-sm flex items-center justify-between';
+        li.innerHTML = '<span class="font-body text-body-sm text-light-on-surface">' + email + '</span><span class="font-mono text-mono-sm text-bronze-40">' + role + '</span>';
+        list.appendChild(li);
+        updateSummary();
+      });
+
+      document.querySelectorAll('.file-upload-input').forEach(inp => {
+        inp.addEventListener('change', () => {
+          if (!inp.files || !inp.files.length) return;
+          const file = inp.files[0];
+          files.push({ name: file.name, kind: inp.dataset.fileKind });
+          document.getElementById('files-empty').hidden = true;
+          const list = document.getElementById('files-list');
+          list.hidden = false;
+          const li = document.createElement('li');
+          li.className = 'px-gutter-md py-gutter-sm flex items-center justify-between';
+          li.innerHTML = '<span class="font-body text-body-sm text-light-on-surface">' + file.name + '</span><span class="font-mono text-mono-sm text-bronze-40">' + inp.dataset.fileKind + '</span>';
+          list.appendChild(li);
+          updateSummary();
+        });
+      });
+
+      btnNext.addEventListener('click', () => {
+        if (step < 6) {
+          step += 1;
+          renderStep();
+        } else {
+          window.location.href = '../application-workspace/BuildOSApplicationWorkspace.html';
+        }
+      });
+
+      btnBack.addEventListener('click', () => {
+        if (step > 1) {
+          step -= 1;
+          renderStep();
+        }
+      });
+
+      renderStep();
+    })();
+  </script>
+
+
+
+</body></html>

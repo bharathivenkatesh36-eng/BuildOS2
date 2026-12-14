@@ -1,0 +1,1067 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BUILDOS — 2D Design Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="88a858289ff0b17f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#172A35',
+        'warm-ivory': '#EAE4D8',
+        'muted-bronze': '#B18B60',
+        'soft-stone': '#F7F6F2',
+        'charcoal': '#252B2E',
+        'white': '#FFFFFF',
+        'navy-90': '#D1E5F4',
+        'navy-20': '#20333E',
+        'navy-10': '#0A1E28',
+        'bronze-30': '#5E411C',
+        'bronze-40': '#785832',
+        'bronze-80': '#EABF90',
+        'bronze-95': '#FFEEDF',
+        'ivory-95': '#F6F0E4',
+        'success': '#2D5A43',
+        'on-success': '#FFFFFF',
+        'warning': '#785832',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#172A35',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#20333E',
+        'light-on-primary-container': '#EAE4D8',
+        'light-secondary': '#B18B60',
+        'light-on-secondary': '#172A35',
+        'light-secondary-container': '#FFEEDF',
+        'light-on-secondary-container': '#452B08',
+        'light-surface': '#F7F6F2',
+        'light-on-surface': '#172A35',
+        'light-surface-variant': '#EAE4D8',
+        'light-on-surface-variant': '#252B2E',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F6F2',
+        'light-surface-container': '#EAE4D8',
+        'light-surface-container-high': '#E3E2DF',
+        'light-surface-container-highest': '#CBC6BA',
+        'light-outline': '#5E5F5C',
+        'light-outline-variant': '#C7C7C3',
+        'light-inverse-surface': '#172A35',
+        'light-inverse-on-surface': '#F7F6F2',
+        'dark-primary': '#EAE4D8',
+        'dark-on-primary': '#172A35',
+        'dark-primary-container': '#20333E',
+        'dark-on-primary-container': '#EAE4D8',
+        'dark-secondary': '#CCA477',
+        'dark-on-secondary': '#2B1700',
+        'dark-secondary-container': '#5E411C',
+        'dark-on-secondary-container': '#FFEEDF',
+        'dark-surface': '#172A35',
+        'dark-on-surface': '#F7F6F2',
+        'dark-surface-variant': '#20333E',
+        'dark-on-surface-variant': '#EAE4D8',
+        'dark-surface-container-lowest': '#0A1E28',
+        'dark-surface-container-low': '#172A35',
+        'dark-surface-container': '#20333E',
+        'dark-surface-container-high': '#252B2E',
+        'dark-surface-container-highest': '#364955',
+        'dark-outline': '#8093A1',
+        'dark-outline-variant': '#364955',
+        'dark-inverse-surface': '#F7F6F2',
+        'dark-inverse-on-surface': '#172A35',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Alata"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Alata"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '400' }],
+        'label-md': ['11px', { lineHeight: '16px', letterSpacing: '1px', fontWeight: '400' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '1.2px', fontWeight: '400' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Playfair:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .cad-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(23, 42, 53, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(23, 42, 53, 0.06) 1px, transparent 1px),
+        linear-gradient(to right, rgba(23, 42, 53, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(23, 42, 53, 0.12) 1px, transparent 1px);
+      background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+    }
+    .cad-element { cursor: pointer; }
+    .cad-element:hover .cad-hover-outline { opacity: 0.45; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Technical Toolbar -->
+    <header class="bg-light-primary text-light-on-primary border-b border-navy-20 px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+
+      <!-- Brand, Project Name & Save Status -->
+      <div class="flex items-center gap-gutter-md">
+        <a href="../dashboard/BuildOSDashboard.html" class="flex items-center gap-gutter-sm pr-gutter-md border-r border-navy-20">
+          <span class="w-5 h-5 border border-muted-bronze flex items-center justify-center rounded-xs">
+            <span class="w-2 h-2 bg-muted-bronze block"></span>
+          </span>
+          <span class="font-display text-title-lg tracking-wider uppercase text-white" data-design-text-token="title-lg">BUILDOS</span>
+        </a>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-body text-title-sm text-white" data-design-text-token="title-sm">Sonoran Ridge Residence</span>
+          <span class="hidden sm:inline font-mono text-mono-sm text-bronze-80" data-design-text-token="mono-sm">REV 04.2</span>
+          <span id="save-status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-navy-20 rounded-xs font-mono text-mono-sm text-warm-ivory" data-design-text-token="mono-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-bronze-80"></span>
+            Saved
+          </span>
+        </div>
+      </div>
+
+      <!-- Primary CAD Editing Toolbar -->
+      <div class="flex flex-wrap items-center gap-gutter-xs">
+        <!-- Undo / Redo -->
+        <div class="flex items-center border-r border-navy-20 pr-gutter-sm mr-gutter-xs gap-gutter-xs">
+          <button id="btn-undo" type="button" title="Undo (Ctrl+Z)" aria-label="Undo" class="toolbar-action p-gutter-xs rounded-xs text-warm-ivory hover:bg-navy-20 hover:text-white transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]">undo</span>
+          </button>
+          <button id="btn-redo" type="button" title="Redo (Ctrl+Shift+Z)" aria-label="Redo" class="toolbar-action p-gutter-xs rounded-xs text-warm-ivory hover:bg-navy-20 hover:text-white transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]">redo</span>
+          </button>
+        </div>
+
+        <!-- Core Drafting Tools -->
+        <div class="flex flex-wrap items-center gap-gutter-xs border-r border-navy-20 pr-gutter-sm mr-gutter-xs">
+          <button type="button" data-tool="Select" class="top-tool-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-light-secondary text-light-on-secondary font-label text-label-sm uppercase">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">near_me</span>
+            <span>Select</span>
+          </button>
+          <button type="button" data-tool="Walls" class="top-tool-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-navy-20 text-warm-ivory hover:text-white font-label text-label-sm uppercase">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">architecture</span>
+            <span>Wall</span>
+          </button>
+          <button type="button" data-tool="Doors" class="top-tool-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-navy-20 text-warm-ivory hover:text-white font-label text-label-sm uppercase">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">door_front</span>
+            <span>Door</span>
+          </button>
+          <button type="button" data-tool="Windows" class="top-tool-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-navy-20 text-warm-ivory hover:text-white font-label text-label-sm uppercase">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">window</span>
+            <span>Window</span>
+          </button>
+          <button type="button" data-tool="Rooms" class="top-tool-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-navy-20 text-warm-ivory hover:text-white font-label text-label-sm uppercase">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">crop_square</span>
+            <span>Room</span>
+          </button>
+          <button type="button" data-tool="Measurement tools" class="top-tool-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-navy-20 text-warm-ivory hover:text-white font-label text-label-sm uppercase">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">straighten</span>
+            <span>Dimension</span>
+          </button>
+        </div>
+
+        <!-- Grid, Snap & Zoom -->
+        <div class="flex items-center gap-gutter-xs border-r border-navy-20 pr-gutter-sm mr-gutter-xs">
+          <button id="toggle-grid" type="button" aria-pressed="true" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-navy-20 border border-muted-bronze text-white font-label text-label-sm uppercase">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">grid_on</span>
+            <span class="hidden sm:inline">Grid</span>
+          </button>
+          <button id="toggle-snap" type="button" aria-pressed="true" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-navy-20 border border-muted-bronze text-white font-label text-label-sm uppercase">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">center_focus_strong</span>
+            <span class="hidden sm:inline">Snap</span>
+          </button>
+          <div class="flex items-center bg-navy-20 rounded-xs border border-navy-20">
+            <button id="zoom-out" type="button" aria-label="Zoom out" class="px-gutter-xs py-gutter-xs text-warm-ivory hover:text-white">
+              <span class="material-symbols-outlined text-[16px]">zoom_out</span>
+            </button>
+            <span id="zoom-label" class="px-gutter-xs font-mono text-mono-sm text-white tabular-nums" data-design-text-token="mono-sm">100%</span>
+            <button id="zoom-in" type="button" aria-label="Zoom in" class="px-gutter-xs py-gutter-xs text-warm-ivory hover:text-white">
+              <span class="material-symbols-outlined text-[16px]">zoom_in</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Export & 3D Preview -->
+        <div class="flex items-center gap-gutter-xs">
+          <button id="btn-export" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-navy-20 border border-warm-ivory/30 text-warm-ivory hover:text-white rounded-xs font-label text-label-sm uppercase">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">ios_share</span>
+            <span>Export</span>
+          </button>
+          <button id="btn-3d-preview" type="button" aria-pressed="false" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-light-secondary text-light-on-secondary rounded-xs border border-light-secondary hover:bg-bronze-80 font-label text-label-sm uppercase transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">view_in_ar</span>
+            <span>3D Preview</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main 3-Pane Studio Workspace -->
+    <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 bg-light-surface">
+
+      <!-- Left Panel: CAD Drafting, Dimension, Advanced, Alignment & Component Tools -->
+      <aside class="lg:col-span-2 bg-light-surface-container-lowest border-b lg:border-b-0 lg:border-r border-light-outline-variant flex flex-col">
+        <div class="px-gutter-md py-gutter-sm border-b border-light-outline-variant flex items-center justify-between">
+          <span class="font-label text-label-md uppercase text-light-on-surface" data-design-text-token="label-md">Drafting Tools</span>
+          <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">2D CAD</span>
+        </div>
+
+        <div class="p-gutter-sm flex flex-col gap-gutter-md overflow-y-auto">
+          <!-- Drafting Tools Icon Grid -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase text-light-outline px-gutter-xs" data-design-text-token="label-sm">Drafting</span>
+            <div class="grid grid-cols-6 lg:grid-cols-3 gap-gutter-xs">
+              <button type="button" data-tool="Select" title="Select (V)" class="left-tool-btn p-gutter-xs rounded-xs border border-muted-bronze bg-light-surface-container flex flex-col items-center justify-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">near_me</span>
+                <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">V</span>
+              </button>
+              <button type="button" data-tool="Walls" title="Draw Wall (W)" class="left-tool-btn p-gutter-xs rounded-xs border border-light-outline-variant hover:bg-light-surface-container-low flex flex-col items-center justify-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">architecture</span>
+                <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">W</span>
+              </button>
+              <button type="button" data-tool="Doors" title="Add Door (D)" class="left-tool-btn p-gutter-xs rounded-xs border border-light-outline-variant hover:bg-light-surface-container-low flex flex-col items-center justify-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">door_front</span>
+                <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">D</span>
+              </button>
+              <button type="button" data-tool="Windows" title="Add Window (N)" class="left-tool-btn p-gutter-xs rounded-xs border border-light-outline-variant hover:bg-light-surface-container-low flex flex-col items-center justify-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">window</span>
+                <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">N</span>
+              </button>
+              <button type="button" data-tool="Rooms" title="Add Room (R)" class="left-tool-btn p-gutter-xs rounded-xs border border-light-outline-variant hover:bg-light-surface-container-low flex flex-col items-center justify-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">crop_square</span>
+                <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">R</span>
+              </button>
+              <button type="button" data-tool="Columns" title="Columns (C)" class="left-tool-btn p-gutter-xs rounded-xs border border-light-outline-variant hover:bg-light-surface-container-low flex flex-col items-center justify-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">view_column</span>
+                <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">C</span>
+              </button>
+              <button type="button" data-tool="Stairs" title="Stairs (S)" class="left-tool-btn p-gutter-xs rounded-xs border border-light-outline-variant hover:bg-light-surface-container-low flex flex-col items-center justify-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">stairs</span>
+                <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">S</span>
+              </button>
+              <button type="button" data-tool="Furniture" title="Furniture (F)" class="left-tool-btn p-gutter-xs rounded-xs border border-light-outline-variant hover:bg-light-surface-container-low flex flex-col items-center justify-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">chair</span>
+                <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">F</span>
+              </button>
+              <button type="button" data-tool="Text Annotation" title="Text Callout (T)" class="left-tool-btn p-gutter-xs rounded-xs border border-light-outline-variant hover:bg-light-surface-container-low flex flex-col items-center justify-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">title</span>
+                <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">T</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Dimension Tools -->
+          <div class="border-t border-light-outline-variant pt-gutter-sm flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase text-light-outline px-gutter-xs" data-design-text-token="label-sm">Dimension Tools</span>
+            <div class="grid grid-cols-4 lg:grid-cols-3 gap-gutter-xs">
+              <button type="button" data-tool="Measurement tools" title="Linear Dimension (M)" class="left-tool-btn p-gutter-xs rounded-xs border border-light-outline-variant hover:bg-light-surface-container-low flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">straighten</span>
+              </button>
+              <button type="button" data-tool="Angular Dimension" title="Angular Dimension" class="left-tool-btn p-gutter-xs rounded-xs border border-light-outline-variant hover:bg-light-surface-container-low flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">square_foot</span>
+              </button>
+              <button type="button" data-tool="Area Measure" title="Area Measure" class="left-tool-btn p-gutter-xs rounded-xs border border-light-outline-variant hover:bg-light-surface-container-low flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">polyline</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Advanced Tools -->
+          <div class="border-t border-light-outline-variant pt-gutter-sm flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase text-light-outline px-gutter-xs" data-design-text-token="label-sm">Advanced Tools</span>
+            <div class="grid grid-cols-6 lg:grid-cols-3 gap-gutter-xs">
+              <button type="button" data-tool="Trim / Split" title="Trim / Split" class="left-tool-btn p-gutter-xs rounded-xs border border-light-outline-variant hover:bg-light-surface-container-low flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">content_cut</span>
+              </button>
+              <button type="button" data-tool="Mirror" title="Mirror Element" class="left-tool-btn p-gutter-xs rounded-xs border border-light-outline-variant hover:bg-light-surface-container-low flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">flip</span>
+              </button>
+              <button type="button" data-tool="Offset" title="Offset Path" class="left-tool-btn p-gutter-xs rounded-xs border border-light-outline-variant hover:bg-light-surface-container-low flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">dynamic_feed</span>
+              </button>
+              <button type="button" data-tool="Join" title="Join Geometry" class="left-tool-btn p-gutter-xs rounded-xs border border-light-outline-variant hover:bg-light-surface-container-low flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">join_inner</span>
+              </button>
+              <button type="button" data-tool="Rotate" title="Rotate" class="left-tool-btn p-gutter-xs rounded-xs border border-light-outline-variant hover:bg-light-surface-container-low flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">rotate_right</span>
+              </button>
+              <button type="button" data-tool="Lock" title="Lock Layer" class="left-tool-btn p-gutter-xs rounded-xs border border-light-outline-variant hover:bg-light-surface-container-low flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">lock</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Alignment Tools -->
+          <div class="border-t border-light-outline-variant pt-gutter-sm flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase text-light-outline px-gutter-xs" data-design-text-token="label-sm">Alignment Tools</span>
+            <div class="grid grid-cols-6 lg:grid-cols-3 gap-gutter-xs">
+              <button type="button" data-tool="Align Left" title="Align Left" class="left-tool-btn p-gutter-xs rounded-xs border border-light-outline-variant hover:bg-light-surface-container-low flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">align_horizontal_left</span>
+              </button>
+              <button type="button" data-tool="Align Center" title="Align Center" class="left-tool-btn p-gutter-xs rounded-xs border border-light-outline-variant hover:bg-light-surface-container-low flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">align_horizontal_center</span>
+              </button>
+              <button type="button" data-tool="Align Right" title="Align Right" class="left-tool-btn p-gutter-xs rounded-xs border border-light-outline-variant hover:bg-light-surface-container-low flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">align_horizontal_right</span>
+              </button>
+              <button type="button" data-tool="Align Top" title="Align Top" class="left-tool-btn p-gutter-xs rounded-xs border border-light-outline-variant hover:bg-light-surface-container-low flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">align_vertical_top</span>
+              </button>
+              <button type="button" data-tool="Align Middle" title="Align Middle" class="left-tool-btn p-gutter-xs rounded-xs border border-light-outline-variant hover:bg-light-surface-container-low flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">align_vertical_center</span>
+              </button>
+              <button type="button" data-tool="Align Bottom" title="Align Bottom" class="left-tool-btn p-gutter-xs rounded-xs border border-light-outline-variant hover:bg-light-surface-container-low flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">align_vertical_bottom</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Tool Presets & Library Link -->
+        <div class="mt-auto p-gutter-md border-t border-light-outline-variant bg-light-surface-container-low hidden lg:flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm uppercase text-bronze-40" data-design-text-token="label-sm">ACTIVE TOOL</span>
+            <span id="left-active-tool-badge" class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">Select</span>
+          </div>
+          <p id="left-tool-hint" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+            Click any element to inspect stroke, pen style, or BIM properties.
+          </p>
+          <a href="../component-library/BuildOSComponentLibrary.html" class="inline-flex items-center gap-gutter-xs font-label text-label-sm uppercase text-light-primary hover:text-bronze-40">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">layers</span>
+            <span data-design-text-token="label-sm">Component Library</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- Center: Main Drawing Canvas -->
+      <main class="lg:col-span-7 bg-light-surface-container-lowest relative flex flex-col overflow-hidden">
+
+        <!-- Canvas Top Structural Grid & Layer Strip -->
+        <div class="px-gutter-md py-gutter-xs bg-light-surface-container-low border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-md">
+            <span class="font-label text-label-sm uppercase text-light-outline" data-design-text-token="label-sm">ACTIVE SHEET</span>
+            <span id="canvas-sheet-title" class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">A-101 · LEVEL 01 MAIN PAVILION</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-bronze-40" data-design-text-token="mono-sm">
+              <span class="w-2 h-2 bg-muted-bronze inline-block rounded-none"></span>
+              Wall Nodes Active
+            </span>
+            <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">2D/3D Synced</span>
+          </div>
+        </div>
+
+        <!-- Top CAD Horizontal Ruler -->
+        <div class="hidden sm:flex items-center bg-light-surface-container-low border-b border-light-outline-variant pl-6 pr-gutter-md py-gutter-xs justify-between font-mono text-mono-sm text-light-outline select-none">
+          <span>0m</span><span>2m</span><span>4m</span><span>6m</span><span>8m</span><span>10m</span><span>12m</span><span>14m</span><span>16m</span>
+        </div>
+
+        <!-- Drawing Workspace Surface with Left Vertical Ruler -->
+        <div class="relative flex-1 flex overflow-hidden">
+          <div class="hidden sm:flex flex-col justify-between items-center bg-light-surface-container-low border-r border-light-outline-variant px-gutter-xs py-gutter-md font-mono text-mono-sm text-light-outline select-none">
+            <span>0m</span><span>2m</span><span>4m</span><span>6m</span><span>8m</span><span>10m</span>
+          </div>
+          <div id="drawing-viewport" class="relative flex-1 cad-grid-bg overflow-auto flex items-center justify-center p-gutter-lg min-h-[520px]">
+
+            <!-- Interactive SVG Architectural Floor Plan -->
+            <div id="canvas-transform-wrap" class="w-full max-w-[820px] transition-transform duration-state-change origin-center">
+            <svg id="floorplan-svg" viewBox="0 0 880 560" class="w-full h-auto select-none bg-white border border-light-outline-variant">
+              <defs>
+                <pattern id="wall-hatch" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                  <line x1="0" y1="0" x2="0" y2="6" stroke="#172A35" stroke-width="0.6" stroke-opacity="0.25"></line>
+                </pattern>
+              </defs>
+
+              <!-- Structural Grid Lines (A-D, 1-3) -->
+              <g id="structural-grid" stroke="#C7C7C3" stroke-width="0.75" stroke-dasharray="4 4">
+                <line x1="120" y1="45" x2="120" y2="515"></line>
+                <line x1="380" y1="45" x2="380" y2="515"></line>
+                <line x1="620" y1="45" x2="620" y2="515"></line>
+                <line x1="760" y1="45" x2="760" y2="515"></line>
+                <line x1="65" y1="100" x2="815" y2="100"></line>
+                <line x1="65" y1="290" x2="815" y2="290"></line>
+                <line x1="65" y1="450" x2="815" y2="450"></line>
+              </g>
+
+              <!-- Structural Grid Axis Bubbles -->
+              <g font-family="Spline Sans Mono, monospace" font-size="10" fill="#5E5F5C" text-anchor="middle">
+                <circle cx="120" cy="30" r="10" fill="#F7F6F2" stroke="#C7C7C3"></circle><text x="120" y="34">A</text>
+                <circle cx="380" cy="30" r="10" fill="#F7F6F2" stroke="#C7C7C3"></circle><text x="380" y="34">B</text>
+                <circle cx="620" cy="30" r="10" fill="#F7F6F2" stroke="#C7C7C3"></circle><text x="620" y="34">C</text>
+                <circle cx="760" cy="30" r="10" fill="#F7F6F2" stroke="#C7C7C3"></circle><text x="760" y="34">D</text>
+                <circle cx="45" cy="100" r="10" fill="#F7F6F2" stroke="#C7C7C3"></circle><text x="45" y="104">1</text>
+                <circle cx="45" cy="290" r="10" fill="#F7F6F2" stroke="#C7C7C3"></circle><text x="45" y="294">2</text>
+                <circle cx="45" cy="450" r="10" fill="#F7F6F2" stroke="#C7C7C3"></circle><text x="45" y="454">3</text>
+              </g>
+
+              <!-- FLOOR 1: LEVEL 01 MAIN PAVILION -->
+              <g id="floor-1-group">
+                <!-- Room Zones & Labels -->
+                <g class="cad-element" data-bim="RM-101">
+                  <rect x="126" y="106" width="248" height="338" fill="#F7F6F2" fill-opacity="0.65"></rect>
+                  <text x="250" y="248" text-anchor="middle" font-family="Alata, sans-serif" font-size="11" letter-spacing="1.4" fill="#172A35">GREAT ROOM</text>
+                  <text x="250" y="264" text-anchor="middle" font-family="Spline Sans Mono, monospace" font-size="10" fill="#785832">64.2 m² · +0.00 M</text>
+                </g>
+
+                <g class="cad-element" data-bim="RM-102">
+                  <rect x="386" y="106" width="228" height="178" fill="#EAE4D8" fill-opacity="0.38"></rect>
+                  <text x="500" y="188" text-anchor="middle" font-family="Alata, sans-serif" font-size="11" letter-spacing="1.4" fill="#172A35">COURTYARD GALLERY</text>
+                  <text x="500" y="204" text-anchor="middle" font-family="Spline Sans Mono, monospace" font-size="10" fill="#785832">38.5 m² · +0.00 M</text>
+                </g>
+
+                <g class="cad-element" data-bim="RM-103">
+                  <rect x="386" y="296" width="368" height="148" fill="#F7F6F2" fill-opacity="0.5"></rect>
+                  <text x="476" y="346" text-anchor="middle" font-family="Alata, sans-serif" font-size="11" letter-spacing="1.4" fill="#172A35">CULINARY STUDIO</text>
+                  <text x="476" y="362" text-anchor="middle" font-family="Spline Sans Mono, monospace" font-size="10" fill="#785832">46.4 m² · +0.00 M</text>
+                </g>
+
+                <!-- Exterior Perimeter Walls -->
+                <g class="cad-element" data-bim="W-101">
+                  <rect x="114" y="94" width="652" height="12" fill="url(#wall-hatch)" stroke="#172A35" stroke-width="1.5"></rect>
+                </g>
+                <g class="cad-element" data-bim="W-102">
+                  <rect x="114" y="94" width="12" height="362" fill="url(#wall-hatch)" stroke="#172A35" stroke-width="1.5"></rect>
+                </g>
+                <g class="cad-element" data-bim="W-103">
+                  <rect x="754" y="94" width="12" height="362" fill="url(#wall-hatch)" stroke="#172A35" stroke-width="1.5"></rect>
+                </g>
+                <!-- Selected South Perimeter Wall W-104 -->
+                <g class="cad-element" data-bim="W-104">
+                  <rect x="114" y="444" width="652" height="12" fill="url(#wall-hatch)" stroke="#172A35" stroke-width="1.5"></rect>
+                </g>
+
+                <!-- Interior Partition Walls -->
+                <g class="cad-element" data-bim="W-105">
+                  <rect x="376" y="106" width="8" height="184" fill="#EAE4D8" stroke="#172A35" stroke-width="1.2"></rect>
+                </g>
+                <g class="cad-element" data-bim="W-106">
+                  <rect x="376" y="286" width="244" height="8" fill="#EAE4D8" stroke="#172A35" stroke-width="1.2"></rect>
+                </g>
+
+                <!-- Doors with Architectural Swing Arcs -->
+                <g class="cad-element" data-bim="D-101">
+                  <rect x="470" y="442" width="56" height="16" fill="#FFFFFF"></rect>
+                  <line x1="470" y1="444" x2="470" y2="390" stroke="#B18B60" stroke-width="2"></line>
+                  <path d="M470,390 A54,54 0 0,1 524,444" fill="none" stroke="#B18B60" stroke-width="1" stroke-dasharray="3 2"></path>
+                </g>
+
+                <!-- Curtain Wall Glazing / Windows -->
+                <g class="cad-element" data-bim="WN-101">
+                  <rect x="165" y="445" width="170" height="10" fill="#FFFFFF" stroke="#172A35" stroke-width="1"></rect>
+                  <line x1="165" y1="450" x2="335" y2="450" stroke="#B18B60" stroke-width="1.6"></line>
+                  <line x1="222" y1="445" x2="222" y2="455" stroke="#172A35" stroke-width="1"></line>
+                  <line x1="278" y1="445" x2="278" y2="455" stroke="#172A35" stroke-width="1"></line>
+                </g>
+
+                <!-- Structural Steel Columns -->
+                <g class="cad-element" data-bim="C-202">
+                  <rect x="373" y="283" width="14" height="14" fill="#172A35"></rect>
+                  <rect x="613" y="283" width="14" height="14" fill="#172A35"></rect>
+                </g>
+
+                <!-- Floating Stair Flight -->
+                <g class="cad-element" data-bim="ST-101">
+                  <rect x="635" y="114" width="110" height="58" fill="#FFFFFF" stroke="#172A35" stroke-width="1.2"></rect>
+                  <line x1="650" y1="114" x2="650" y2="172" stroke="#172A35" stroke-width="0.9"></line>
+                  <line x1="665" y1="114" x2="665" y2="172" stroke="#172A35" stroke-width="0.9"></line>
+                  <line x1="680" y1="114" x2="680" y2="172" stroke="#172A35" stroke-width="0.9"></line>
+                  <line x1="695" y1="114" x2="695" y2="172" stroke="#172A35" stroke-width="0.9"></line>
+                  <line x1="710" y1="114" x2="710" y2="172" stroke="#172A35" stroke-width="0.9"></line>
+                  <line x1="725" y1="114" x2="725" y2="172" stroke="#172A35" stroke-width="0.9"></line>
+                  <line x1="642" y1="143" x2="736" y2="143" stroke="#B18B60" stroke-width="1.2"></line>
+                  <polyline points="730,139 736,143 730,147" fill="none" stroke="#B18B60" stroke-width="1.2"></polyline>
+                </g>
+
+                <!-- Travertine Dining Table Furniture -->
+                <g class="cad-element" data-bim="FN-101">
+                  <rect x="595" y="340" width="110" height="44" fill="#EAE4D8" stroke="#172A35" stroke-width="1"></rect>
+                  <rect x="611" y="331" width="18" height="6" fill="none" stroke="#5E5F5C" stroke-width="0.9"></rect>
+                  <rect x="641" y="331" width="18" height="6" fill="none" stroke="#5E5F5C" stroke-width="0.9"></rect>
+                  <rect x="671" y="331" width="18" height="6" fill="none" stroke="#5E5F5C" stroke-width="0.9"></rect>
+                  <rect x="611" y="387" width="18" height="6" fill="none" stroke="#5E5F5C" stroke-width="0.9"></rect>
+                  <rect x="641" y="387" width="18" height="6" fill="none" stroke="#5E5F5C" stroke-width="0.9"></rect>
+                  <rect x="671" y="387" width="18" height="6" fill="none" stroke="#5E5F5C" stroke-width="0.9"></rect>
+                </g>
+              </g>
+
+              <!-- FLOOR 2: LEVEL 02 UPPER SUITE (Hidden initially) -->
+              <g id="floor-2-group" hidden>
+                <g class="cad-element" data-bim="RM-201">
+                  <rect x="126" y="106" width="360" height="230" fill="#F7F6F2" fill-opacity="0.7"></rect>
+                  <text x="306" y="216" text-anchor="middle" font-family="Alata, sans-serif" font-size="11" letter-spacing="1.4" fill="#172A35">PRIMARY SUITE</text>
+                  <text x="306" y="232" text-anchor="middle" font-family="Spline Sans Mono, monospace" font-size="10" fill="#785832">42.8 m² · +3.60 M</text>
+                </g>
+                <g class="cad-element" data-bim="RM-202">
+                  <rect x="492" y="106" width="262" height="230" fill="#EAE4D8" fill-opacity="0.45"></rect>
+                  <text x="623" y="216" text-anchor="middle" font-family="Alata, sans-serif" font-size="11" letter-spacing="1.4" fill="#172A35">CANTILEVER TERRACE</text>
+                  <text x="623" y="232" text-anchor="middle" font-family="Spline Sans Mono, monospace" font-size="10" fill="#785832">26.0 m² · +3.60 M</text>
+                </g>
+                <rect x="114" y="94" width="652" height="12" fill="url(#wall-hatch)" stroke="#172A35" stroke-width="1.5"></rect>
+                <rect x="114" y="94" width="12" height="252" fill="url(#wall-hatch)" stroke="#172A35" stroke-width="1.5"></rect>
+                <rect x="114" y="336" width="652" height="12" fill="url(#wall-hatch)" stroke="#172A35" stroke-width="1.5"></rect>
+                <rect x="754" y="94" width="12" height="252" fill="none" stroke="#172A35" stroke-width="1" stroke-dasharray="4 3"></rect>
+                <rect x="484" y="106" width="8" height="230" fill="#EAE4D8" stroke="#172A35" stroke-width="1.2"></rect>
+              </g>
+
+              <!-- FLOOR 3: ROOF CANTILEVER DECK (Hidden initially) -->
+              <g id="floor-3-group" hidden>
+                <rect x="104" y="84" width="672" height="382" fill="#F7F6F2" fill-opacity="0.55" stroke="#172A35" stroke-width="1.5"></rect>
+                <rect x="240" y="160" width="180" height="90" fill="#FFFFFF" stroke="#B18B60" stroke-width="1.5"></rect>
+                <line x1="240" y1="160" x2="420" y2="250" stroke="#C7C7C3" stroke-width="1"></line>
+                <line x1="420" y1="160" x2="240" y2="250" stroke="#C7C7C3" stroke-width="1"></line>
+                <text x="330" y="210" text-anchor="middle" font-family="Alata, sans-serif" font-size="11" letter-spacing="1.4" fill="#172A35">SKYLIGHT WELL</text>
+                <text x="560" y="300" text-anchor="middle" font-family="Spline Sans Mono, monospace" font-size="10" fill="#785832">SOLAR CANOPY · EL. +7.20 M</text>
+              </g>
+
+              <!-- Dimension Annotations -->
+              <g id="dimension-annotations" stroke="#172A35" stroke-width="0.8" fill="#172A35" font-family="Spline Sans Mono, monospace" font-size="10">
+                <!-- Overall Top Width -->
+                <line x1="114" y1="68" x2="766" y2="68"></line>
+                <line x1="114" y1="62" x2="114" y2="74"></line>
+                <line x1="766" y1="62" x2="766" y2="74"></line>
+                <rect x="404" y="59" width="72" height="16" fill="#FFFFFF" stroke="none"></rect>
+                <text x="440" y="71" text-anchor="middle" stroke="none">14,800 mm</text>
+
+                <!-- Overall Right Depth -->
+                <line x1="792" y1="94" x2="792" y2="456"></line>
+                <line x1="786" y1="94" x2="798" y2="94"></line>
+                <line x1="786" y1="456" x2="798" y2="456"></line>
+                <rect x="764" y="266" width="56" height="16" fill="#FFFFFF" stroke="none"></rect>
+                <text x="792" y="278" text-anchor="middle" stroke="none">9,600 mm</text>
+              </g>
+
+              <!-- Wall Connection Points -->
+              <g id="wall-connection-nodes">
+                <circle cx="120" cy="100" r="3.5" fill="#FFFFFF" stroke="#B18B60" stroke-width="1.5"></circle>
+                <circle cx="760" cy="100" r="3.5" fill="#FFFFFF" stroke="#B18B60" stroke-width="1.5"></circle>
+                <circle cx="120" cy="450" r="3.5" fill="#FFFFFF" stroke="#B18B60" stroke-width="1.5"></circle>
+                <circle cx="760" cy="450" r="3.5" fill="#FFFFFF" stroke="#B18B60" stroke-width="1.5"></circle>
+                <circle cx="380" cy="290" r="3.5" fill="#FFFFFF" stroke="#B18B60" stroke-width="1.5"></circle>
+                <circle cx="620" cy="290" r="3.5" fill="#FFFFFF" stroke="#B18B60" stroke-width="1.5"></circle>
+              </g>
+
+              <!-- Active Bronze Selection Box & Handles (Default: W-104 South Perimeter Wall) -->
+              <g id="selection-overlay">
+                <rect id="sel-box" x="112" y="442" width="656" height="16" fill="none" stroke="#B18B60" stroke-width="2"></rect>
+                <rect id="sel-h1" x="109" y="439" width="6" height="6" fill="#FFFFFF" stroke="#B18B60" stroke-width="1.5"></rect>
+                <rect id="sel-h2" x="437" y="439" width="6" height="6" fill="#FFFFFF" stroke="#B18B60" stroke-width="1.5"></rect>
+                <rect id="sel-h3" x="765" y="439" width="6" height="6" fill="#FFFFFF" stroke="#B18B60" stroke-width="1.5"></rect>
+                <rect id="sel-h4" x="109" y="455" width="6" height="6" fill="#FFFFFF" stroke="#B18B60" stroke-width="1.5"></rect>
+                <rect id="sel-h5" x="437" y="455" width="6" height="6" fill="#FFFFFF" stroke="#B18B60" stroke-width="1.5"></rect>
+                <rect id="sel-h6" x="765" y="455" width="6" height="6" fill="#FFFFFF" stroke="#B18B60" stroke-width="1.5"></rect>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Synchronized 3D Preview Floating Viewport (Toggled by 3D Preview button) -->
+          <div id="preview-3d-panel" hidden class="absolute bottom-gutter-md right-gutter-md w-72 bg-light-surface-container-lowest border border-light-primary rounded-xs z-20 overflow-hidden">
+            <div class="px-gutter-sm py-gutter-xs bg-light-primary text-light-on-primary flex items-center justify-between">
+              <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">2D / 3D Synced Viewport</span>
+              <button id="close-3d-preview" type="button" aria-label="Close 3D preview" class="text-warm-ivory hover:text-white">
+                <span class="material-symbols-outlined text-[16px]">close</span>
+              </button>
+            </div>
+            <div class="relative h-40 bg-light-primary">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCGtTqytLaKX5xPeGkkrBENpaVu4Ks_OzMRE5il_y8vaYh6hqk6DuCpYkqNIePYofC4RBis9WrKlu3JMYlqa86tIto8pxvtqG-KjnaPYKbeWvhuz3HHUdYtUYaxuEMBFZLkvcT_z9Qwa_j3HedWZBDDiUbGfjtJetmteMjaTUUDnb09-efbQ3cb6o9O1X3jxMSad4rncdck_9nizP3S5N-4o9q_PcqEplkqx-T1Ag8Il05Mvvw" alt="Synchronized 3D architectural BIM model" class="w-full h-full object-cover" data-stitch-original-src="deab6c61fabaed6c===../../images/bim_3d_cutaway.jpg">
+              <div class="absolute inset-0 bg-gradient-to-t from-deep-navy/85 via-deep-navy/25 to-transparent flex flex-col justify-end p-gutter-sm">
+                <span class="font-mono text-mono-sm text-bronze-80" data-design-text-token="mono-sm">LOCKED IN 3D: <span id="sync-3d-id">W-104</span></span>
+                <span id="sync-3d-name" class="font-body text-body-sm text-white" data-design-text-token="body-sm">South Perimeter Wall</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right-Click Context Menu -->
+          <div id="cad-context-menu" hidden class="absolute bg-light-surface-container-lowest border border-light-outline-variant rounded-xs py-gutter-xs w-48 z-30">
+            <button type="button" data-ctx="duplicate" class="w-full text-left px-gutter-md py-gutter-xs hover:bg-light-surface-container-low font-body text-body-sm text-light-on-surface flex items-center justify-between">
+              <span>Duplicate</span>
+              <span class="font-mono text-mono-sm text-light-outline">⌘D</span>
+            </button>
+            <button type="button" data-ctx="rotate" class="w-full text-left px-gutter-md py-gutter-xs hover:bg-light-surface-container-low font-body text-body-sm text-light-on-surface flex items-center justify-between">
+              <span>Rotate 90°</span>
+              <span class="font-mono text-mono-sm text-light-outline">Space</span>
+            </button>
+            <button type="button" data-ctx="sync3d" class="w-full text-left px-gutter-md py-gutter-xs hover:bg-light-surface-container-low font-body text-body-sm text-light-on-surface flex items-center justify-between">
+              <span>Inspect in 3D</span>
+              <span class="font-mono text-mono-sm text-light-outline">3</span>
+            </button>
+            <div class="my-gutter-xs border-t border-light-outline-variant"></div>
+            <button type="button" data-ctx="delete" class="w-full text-left px-gutter-md py-gutter-xs hover:bg-light-surface-container-low font-body text-body-sm text-error flex items-center justify-between">
+              <span>Delete Element</span>
+              <span class="font-mono text-mono-sm text-error">Del</span>
+            </button>
+          </div>
+
+          <!-- Export Feedback Toast -->
+          <div id="export-toast" hidden class="absolute top-gutter-md right-gutter-md bg-light-primary text-light-on-primary border border-muted-bronze px-gutter-md py-gutter-sm rounded-xs z-20 flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px] text-bronze-80" aria-hidden="true">check_circle</span>
+            <span class="font-body text-body-sm text-white" data-design-text-token="body-sm">Sheet A-101 staged for DWG / IFC export via Canvas Toolbar.</span>
+          </div>
+
+          </div>
+        </div>
+      </main>
+
+      <!-- Right Panel: Properties Inspector & CAD Stroke/Position Controls -->
+      <aside class="lg:col-span-3 bg-light-surface-container-lowest border-t lg:border-t-0 lg:border-l border-light-outline-variant flex flex-col">
+        <div class="px-gutter-md py-gutter-sm border-b border-light-outline-variant flex items-center justify-between">
+          <span class="font-label text-label-md uppercase text-light-on-surface" data-design-text-token="label-md">Properties Inspector</span>
+          <span id="insp-id" class="font-mono text-mono-sm text-bronze-40" data-design-text-token="mono-sm">W-104</span>
+        </div>
+
+        <div class="p-gutter-md flex flex-col gap-gutter-md">
+          <!-- Selected Object Name -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span id="insp-type" class="font-label text-label-sm uppercase text-bronze-40" data-design-text-token="label-sm">ARCHITECTURAL WALL</span>
+              <span class="px-gutter-xs py-gutter-xs bg-light-surface-container rounded-xs font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">2D/3D Synced</span>
+            </div>
+            <h2 id="insp-name" class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">South Perimeter Wall</h2>
+          </div>
+
+          <!-- Stroke & Line Options -->
+          <div class="border-t border-light-outline-variant pt-gutter-sm flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase text-light-outline" data-design-text-token="label-sm">Stroke &amp; Line Options</span>
+            <div class="grid grid-cols-3 gap-gutter-xs items-center">
+              <div class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded-xs">
+                <span class="w-4 h-4 bg-light-primary border border-light-outline-variant rounded-xs shrink-0"></span>
+                <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">100%</span>
+              </div>
+              <div class="px-gutter-sm py-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded-xs flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">Pt</span>
+                <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">2.0</span>
+              </div>
+              <select aria-label="Line style" class="px-gutter-xs py-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded-xs font-mono text-mono-sm text-light-on-surface focus:ring-0">
+                <option>Solid</option>
+                <option>Dashed</option>
+                <option>Center</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- End Marks -->
+          <div class="border-t border-light-outline-variant pt-gutter-sm flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase text-light-outline" data-design-text-token="label-sm">End Marks</span>
+            <div class="grid grid-cols-2 gap-gutter-xs">
+              <div class="px-gutter-sm py-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded-xs flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">Start</span>
+                <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">100%</span>
+              </div>
+              <div class="px-gutter-sm py-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded-xs flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">End</span>
+                <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">100%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Resize & Position (Relative / Absolute + L & A°) -->
+          <div class="border-t border-light-outline-variant pt-gutter-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm uppercase text-light-outline" data-design-text-token="label-sm">Resize &amp; Position</span>
+              <div class="inline-flex border border-light-outline-variant rounded-xs overflow-hidden">
+                <button type="button" class="px-gutter-xs py-gutter-xs bg-light-surface-container-low font-label text-label-sm text-light-outline">Rel</button>
+                <button type="button" class="px-gutter-xs py-gutter-xs bg-light-primary font-label text-label-sm text-light-on-primary">Abs</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-xs">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase text-light-outline" data-design-text-token="label-sm">Width (mm)</span>
+                <input id="insp-width" type="number" value="14800" class="w-full px-gutter-sm py-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded-xs font-mono text-mono-sm text-light-on-surface tabular-nums focus:border-light-primary focus:ring-0">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase text-light-outline" data-design-text-token="label-sm">Height (mm)</span>
+                <input id="insp-height" type="number" value="3200" class="w-full px-gutter-sm py-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded-xs font-mono text-mono-sm text-light-on-surface tabular-nums focus:border-light-primary focus:ring-0">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase text-light-outline" data-design-text-token="label-sm">Thickness (mm)</span>
+                <input id="insp-thickness" type="number" value="240" class="w-full px-gutter-sm py-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded-xs font-mono text-mono-sm text-light-on-surface tabular-nums focus:border-light-primary focus:ring-0">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase text-light-outline" data-design-text-token="label-sm">Angle (A°)</span>
+                <input id="insp-rotation" type="text" value="0°" class="w-full px-gutter-sm py-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded-xs font-mono text-mono-sm text-light-on-surface tabular-nums focus:border-light-primary focus:ring-0">
+              </label>
+              <label class="col-span-2 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm uppercase text-light-outline" data-design-text-token="label-sm">Position (X, Y)</span>
+                <input id="insp-position" type="text" value="1,200 mm · 9,600 mm" class="w-full px-gutter-sm py-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded-xs font-mono text-mono-sm text-light-on-surface tabular-nums focus:border-light-primary focus:ring-0">
+              </label>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-xs pt-gutter-xs">
+              <button type="button" class="px-gutter-sm py-gutter-xs bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary rounded-xs font-label text-label-sm uppercase text-light-on-surface">Select Point</button>
+              <button type="button" class="px-gutter-sm py-gutter-xs bg-light-primary border border-light-primary hover:bg-navy-20 rounded-xs font-label text-label-sm uppercase text-light-on-primary">Apply</button>
+            </div>
+          </div>
+
+          <!-- Pen Style (Square / Beveled / Round) -->
+          <div class="border-t border-light-outline-variant pt-gutter-sm flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase text-light-outline" data-design-text-token="label-sm">Pen Style</span>
+            <div class="grid grid-cols-3 gap-gutter-xs">
+              <button type="button" class="px-gutter-xs py-gutter-xs bg-light-surface-container border border-muted-bronze rounded-xs font-label text-label-sm text-light-on-surface">Square</button>
+              <button type="button" class="px-gutter-xs py-gutter-xs bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary rounded-xs font-label text-label-sm text-light-on-surface-variant">Beveled</button>
+              <button type="button" class="px-gutter-xs py-gutter-xs bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary rounded-xs font-label text-label-sm text-light-on-surface-variant">Round</button>
+            </div>
+          </div>
+
+          <!-- Material Selector -->
+          <div class="border-t border-light-outline-variant pt-gutter-sm flex flex-col gap-gutter-xs">
+            <label for="insp-material" class="font-label text-label-sm uppercase text-light-outline" data-design-text-token="label-sm">Material</label>
+            <select id="insp-material" class="w-full px-gutter-sm py-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded-xs font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-0">
+              <option>Honed Travertine + Insulated Core</option>
+              <option>Architectural Bronze</option>
+              <option>ASTM A992 Structural Steel</option>
+              <option>Low-Iron Laminated Glazing</option>
+              <option>White Oak + Steel Stringer</option>
+            </select>
+          </div>
+
+          <!-- Object-Specific Properties -->
+          <div class="border-t border-light-outline-variant pt-gutter-sm flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase text-light-outline" data-design-text-token="label-sm">Object-Specific Properties</span>
+            <div id="insp-specific" class="flex flex-col divide-y divide-light-outline-variant">
+              <div class="py-gutter-xs flex items-center justify-between">
+                <span class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Fire Rating</span>
+                <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">2-Hr UL</span>
+              </div>
+              <div class="py-gutter-xs flex items-center justify-between">
+                <span class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Acoustic STC</span>
+                <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">54 dB</span>
+              </div>
+              <div class="py-gutter-xs flex items-center justify-between">
+                <span class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Structural Role</span>
+                <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">Load-Bearing</span>
+              </div>
+              <div class="py-gutter-xs flex items-center justify-between">
+                <span class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Wall Nodes</span>
+                <span class="font-mono text-mono-sm text-bronze-40" data-design-text-token="mono-sm">N-03 ↔ N-04</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- Bottom Panel: Floor Selector, Drawing Status & Measurement Scale -->
+    <footer class="bg-light-primary text-light-on-primary border-t border-navy-20 px-gutter-md py-gutter-xs flex flex-wrap items-center justify-between gap-gutter-sm">
+
+      <!-- Floor Selector -->
+      <div class="flex flex-wrap items-center gap-gutter-xs">
+        <span class="font-label text-label-sm uppercase text-warm-ivory/70 mr-gutter-xs" data-design-text-token="label-sm">Floor:</span>
+        <button type="button" data-floor="1" class="floor-btn px-gutter-sm py-gutter-xs bg-light-secondary text-light-on-secondary rounded-xs font-label text-label-sm uppercase">
+          Level 01 · Main Pavilion
+        </button>
+        <button type="button" data-floor="2" class="floor-btn px-gutter-sm py-gutter-xs bg-navy-20 text-warm-ivory hover:text-white rounded-xs font-label text-label-sm uppercase">
+          Level 02 · Upper Suite
+        </button>
+        <button type="button" data-floor="3" class="floor-btn px-gutter-sm py-gutter-xs bg-navy-20 text-warm-ivory hover:text-white rounded-xs font-label text-label-sm uppercase">
+          Roof · Cantilever Deck
+        </button>
+      </div>
+
+      <!-- Drawing Status -->
+      <div class="flex items-center gap-gutter-md">
+        <span id="drawing-status" class="font-mono text-mono-sm text-warm-ivory tabular-nums" data-design-text-token="mono-sm">
+          Ready · Tool: Select · Snap: Grid &amp; Endpoints · X 6,420  Y 3,180 mm
+        </span>
+      </div>
+
+      <!-- Measurement Scale & Keyboard Shortcuts -->
+      <div class="flex items-center gap-gutter-sm">
+        <select aria-label="Measurement scale" class="bg-navy-20 border border-navy-20 text-white rounded-xs px-gutter-sm py-gutter-xs font-mono text-mono-sm focus:ring-0">
+          <option>Scale 1 : 50 (mm)</option>
+          <option>Scale 1 : 100 (mm)</option>
+          <option>Scale 1/4&#34; = 1&#39;-0&#34;</option>
+        </select>
+        <button id="toggle-shortcuts" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-navy-20 text-warm-ivory hover:text-white rounded-xs font-mono text-mono-sm">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">keyboard</span>
+          <span>Shortcuts</span>
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Keyboard Shortcuts Overlay -->
+  <div id="shortcuts-modal" hidden class="fixed inset-0 bg-deep-navy/60 z-40 flex items-center justify-center p-gutter-md">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xs w-full max-w-md p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+        <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Studio Keyboard Shortcuts</h3>
+        <button id="close-shortcuts" type="button" aria-label="Close shortcuts" class="text-light-outline hover:text-light-on-surface">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <div class="grid grid-cols-2 gap-gutter-sm font-body text-body-sm">
+        <div class="flex justify-between py-gutter-xs border-b border-light-outline-variant"><span>Select Tool</span><span class="font-mono text-mono-sm text-bronze-40">V</span></div>
+        <div class="flex justify-between py-gutter-xs border-b border-light-outline-variant"><span>Draw Wall</span><span class="font-mono text-mono-sm text-bronze-40">W</span></div>
+        <div class="flex justify-between py-gutter-xs border-b border-light-outline-variant"><span>Add Door</span><span class="font-mono text-mono-sm text-bronze-40">D</span></div>
+        <div class="flex justify-between py-gutter-xs border-b border-light-outline-variant"><span>Add Window</span><span class="font-mono text-mono-sm text-bronze-40">N</span></div>
+        <div class="flex justify-between py-gutter-xs border-b border-light-outline-variant"><span>Add Room</span><span class="font-mono text-mono-sm text-bronze-40">R</span></div>
+        <div class="flex justify-between py-gutter-xs border-b border-light-outline-variant"><span>Dimension</span><span class="font-mono text-mono-sm text-bronze-40">M</span></div>
+        <div class="flex justify-between py-gutter-xs border-b border-light-outline-variant"><span>Toggle Grid</span><span class="font-mono text-mono-sm text-bronze-40">G</span></div>
+        <div class="flex justify-between py-gutter-xs border-b border-light-outline-variant"><span>3D Preview</span><span class="font-mono text-mono-sm text-bronze-40">3</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const elements = {
+        'W-104': { name: 'South Perimeter Wall', type: 'ARCHITECTURAL WALL', w: 14800, h: 3200, t: 240, rot: '0°', pos: '1,200 mm · 9,600 mm', mat: 'Honed Travertine + Insulated Core', box: [112, 442, 656, 16], specs: [['Fire Rating', '2-Hr UL'], ['Acoustic STC', '54 dB'], ['Structural Role', 'Load-Bearing'], ['Wall Nodes', 'N-03 ↔ N-04']] },
+        'W-101': { name: 'North Perimeter Wall', type: 'ARCHITECTURAL WALL', w: 14800, h: 3200, t: 240, rot: '0°', pos: '1,200 mm · 0 mm', mat: 'Honed Travertine + Insulated Core', box: [112, 92, 656, 16], specs: [['Fire Rating', '2-Hr UL'], ['Acoustic STC', '54 dB'], ['Structural Role', 'Load-Bearing'], ['Wall Nodes', 'N-01 ↔ N-02']] },
+        'D-101': { name: 'Bronze Pivot Entry Door', type: 'ARCHITECTURAL DOOR', w: 1200, h: 2800, t: 65, rot: '90°', pos: '7,400 mm · 9,600 mm', mat: 'Architectural Bronze', box: [466, 386, 62, 72], specs: [['Swing Type', 'Offset Pivot'], ['Hardware', 'Concealed Closer'], ['Threshold', 'Flush Travertine'], ['Clear Opening', '1,120 mm']] },
+        'WN-101': { name: 'South Curtain Glazing', type: 'EXTERIOR WINDOW', w: 3800, h: 3000, t: 150, rot: '0°', pos: '2,350 mm · 9,600 mm', mat: 'Low-Iron Laminated Glazing', box: [163, 443, 174, 14], specs: [['U-Factor', '0.24 Btu'], ['SHGC', '0.28'], ['Mullion Finish', 'Muted Bronze'], ['Wind Load', '65 psf']] },
+        'C-202': { name: 'W14x90 Steel Column Grid B-2', type: 'STRUCTURAL COLUMN', w: 350, h: 3600, t: 350, rot: '0°', pos: '6,200 mm · 4,800 mm', mat: 'ASTM A992 Structural Steel', box: [370, 280, 20, 20], specs: [['Section', 'W14x90'], ['Yield Strength', '345 MPa'], ['Base Plate', '500 × 500 mm'], ['Grid Ref', 'B-2']] },
+        'ST-101': { name: 'Floating Steel Stair Flight', type: 'VERTICAL CIRCULATION', w: 1100, h: 3600, t: 300, rot: '0°', pos: '11,800 mm · 1,100 mm', mat: 'White Oak + Steel Stringer', box: [632, 111, 116, 64], specs: [['Riser / Tread', '175 / 280 mm'], ['Tread Count', '18 Risers'], ['Guardrail', 'Low-Iron Glass'], ['Clearance', '2,400 mm']] },
+        'FN-101': { name: 'Monolithic Travertine Table', type: 'INTERIOR FURNITURE', w: 2800, h: 750, t: 1100, rot: '0°', pos: '9,400 mm · 6,100 mm', mat: 'Honed Travertine + Insulated Core', box: [517, 308, 116, 68], specs: [['Seating', '10 Persons'], ['Edge Profile', 'Bullnose 20 mm'], ['Weight', '410 kg'], ['Clearance', '1,200 mm']] },
+        'RM-101': { name: 'Great Room Pavilion', type: 'ROOM ZONE', w: 6200, h: 3200, t: 0, rot: '0°', pos: '0 mm · 0 mm', mat: 'Honed Travertine + Insulated Core', box: [124, 104, 252, 342], specs: [['Net Area', '64.2 m²'], ['Ceiling Height', '3,600 mm'], ['Finish', 'Honed Limestone'], ['Zone', 'HVAC-Z1']] }
+      };
+
+      let activeTool = 'Select';
+      let zoomPct = 100;
+      let gridOn = true;
+      let snapOn = true;
+      let activeId = 'W-104';
+
+      const statusEl = document.getElementById('drawing-status');
+      const saveEl = document.getElementById('save-status');
+
+      function markModified() {
+        saveEl.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-bronze-80"></span>Saved · Just now';
+      }
+
+      function updateStatus(cursorText) {
+        statusEl.textContent = 'Ready · Tool: ' + activeTool + ' · Snap: ' + (snapOn ? 'Grid & Endpoints' : 'Off') + (cursorText ? ' · ' + cursorText : ' · X 6,420  Y 3,180 mm');
+      }
+
+      function setTool(toolName) {
+        activeTool = toolName;
+        document.getElementById('left-active-tool-badge').textContent = toolName;
+        document.querySelectorAll('.top-tool-btn').forEach(b => {
+          const active = b.dataset.tool === toolName;
+          b.className = 'top-tool-btn inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs font-label text-label-sm uppercase ' +
+            (active ? 'bg-light-secondary text-light-on-secondary' : 'bg-navy-20 text-warm-ivory hover:text-white');
+        });
+        document.querySelectorAll('.left-tool-btn').forEach(b => {
+          const active = b.dataset.tool === toolName;
+          b.classList.toggle('bg-light-surface-container', active);
+          b.classList.toggle('border-muted-bronze', active);
+          b.classList.toggle('border-light-outline-variant', !active);
+        });
+        updateStatus();
+      }
+
+      function selectElement(id) {
+        const data = elements[id] || elements['W-104'];
+        activeId = id;
+        document.getElementById('insp-id').textContent = id;
+        document.getElementById('insp-type').textContent = data.type;
+        document.getElementById('insp-name').textContent = data.name;
+        document.getElementById('insp-width').value = data.w;
+        document.getElementById('insp-height').value = data.h;
+        document.getElementById('insp-thickness').value = data.t;
+        document.getElementById('insp-rotation').value = data.rot;
+        document.getElementById('insp-position').value = data.pos;
+        document.getElementById('insp-material').value = data.mat;
+        document.getElementById('sync-3d-id').textContent = id;
+        document.getElementById('sync-3d-name').textContent = data.name;
+
+        document.getElementById('insp-specific').innerHTML = data.specs.map(([k, v]) =>
+          '<div class="py-gutter-xs flex items-center justify-between"><span class="font-body text-body-sm text-light-outline">' + k + '</span><span class="font-mono text-mono-sm text-light-on-surface">' + v + '</span></div>'
+        ).join('');
+
+        const [x, y, w, h] = data.box;
+        const box = document.getElementById('sel-box');
+        box.setAttribute('x', x); box.setAttribute('y', y); box.setAttribute('width', w); box.setAttribute('height', h);
+        const handles = [
+          [x - 3, y - 3], [x + w / 2 - 3, y - 3], [x + w - 3, y - 3],
+          [x - 3, y + h - 3], [x + w / 2 - 3, y + h - 3], [x + w - 3, y + h - 3]
+        ];
+        handles.forEach(([hx, hy], idx) => {
+          const el = document.getElementById('sel-h' + (idx + 1));
+          if (el) { el.setAttribute('x', hx); el.setAttribute('y', hy); }
+        });
+      }
+
+      document.querySelectorAll('.top-tool-btn, .left-tool-btn').forEach(btn => {
+        btn.addEventListener('click', () => setTool(btn.dataset.tool));
+      });
+
+      document.querySelectorAll('.cad-element').forEach(el => {
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectElement(el.dataset.bim);
+        });
+      });
+
+      // Floor switching
+      document.querySelectorAll('.floor-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const f = btn.dataset.floor;
+          document.getElementById('floor-1-group').hidden = f !== '1';
+          document.getElementById('floor-2-group').hidden = f !== '2';
+          document.getElementById('floor-3-group').hidden = f !== '3';
+          const titles = {
+            '1': 'A-101 · LEVEL 01 MAIN PAVILION',
+            '2': 'A-102 · LEVEL 02 UPPER SUITE',
+            '3': 'A-103 · ROOF CANTILEVER DECK'
+          };
+          document.getElementById('canvas-sheet-title').textContent = titles[f];
+          document.querySelectorAll('.floor-btn').forEach(b => {
+            const active = b.dataset.floor === f;
+            b.className = 'floor-btn px-gutter-sm py-gutter-xs rounded-xs font-label text-label-sm uppercase ' +
+              (active ? 'bg-light-secondary text-light-on-secondary' : 'bg-navy-20 text-warm-ivory hover:text-white');
+          });
+        });
+      });
+
+      // Grid, Snap, Zoom
+      document.getElementById('toggle-grid').addEventListener('click', (e) => {
+        gridOn = !gridOn;
+        e.currentTarget.setAttribute('aria-pressed', String(gridOn));
+        document.getElementById('drawing-viewport').classList.toggle('cad-grid-bg', gridOn);
+        document.getElementById('structural-grid').style.opacity = gridOn ? '1' : '0';
+      });
+
+      document.getElementById('toggle-snap').addEventListener('click', (e) => {
+        snapOn = !snapOn;
+        e.currentTarget.setAttribute('aria-pressed', String(snapOn));
+        updateStatus();
+      });
+
+      function applyZoom(delta) {
+        zoomPct = Math.max(60, Math.min(150, zoomPct + delta));
+        document.getElementById('zoom-label').textContent = zoomPct + '%';
+        document.getElementById('canvas-transform-wrap').style.transform = 'scale(' + (zoomPct / 100) + ')';
+      }
+      document.getElementById('zoom-in').addEventListener('click', () => applyZoom(10));
+      document.getElementById('zoom-out').addEventListener('click', () => applyZoom(-10));
+
+      // 3D Preview & Export
+      const preview3d = document.getElementById('preview-3d-panel');
+      document.getElementById('btn-3d-preview').addEventListener('click', () => { preview3d.hidden = !preview3d.hidden; });
+      document.getElementById('close-3d-preview').addEventListener('click', () => { preview3d.hidden = true; });
+      document.getElementById('btn-export').addEventListener('click', () => {
+        const toast = document.getElementById('export-toast');
+        toast.hidden = false;
+        setTimeout(() => { toast.hidden = true; }, 3200);
+      });
+
+      // Inspector live feedback
+      ['insp-width', 'insp-height', 'insp-thickness', 'insp-rotation', 'insp-material'].forEach(id => {
+        document.getElementById(id).addEventListener('change', markModified);
+      });
+
+      // Context menu
+      const ctxMenu = document.getElementById('cad-context-menu');
+      document.getElementById('floorplan-svg').addEventListener('contextmenu', (e) => {
+        e.preventDefault();
+        const rect = document.getElementById('drawing-viewport').getBoundingClientRect();
+        ctxMenu.style.left = Math.min(e.clientX - rect.left, rect.width - 200) + 'px';
+        ctxMenu.style.top = Math.min(e.clientY - rect.top, rect.height - 160) + 'px';
+        ctxMenu.hidden = false;
+      });
+      document.addEventListener('click', () => { ctxMenu.hidden = true; });
+      ctxMenu.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (btn.dataset.ctx === 'sync3d') preview3d.hidden = false;
+          if (btn.dataset.ctx === 'rotate') {
+            const rotEl = document.getElementById('insp-rotation');
+            rotEl.value = ((parseInt(rotEl.value, 10) || 0) + 90) % 360 + '°';
+            markModified();
+          }
+          ctxMenu.hidden = true;
+        });
+      });
+
+      // Shortcuts modal & keys
+      const scModal = document.getElementById('shortcuts-modal');
+      document.getElementById('toggle-shortcuts').addEventListener('click', () => { scModal.hidden = false; });
+      document.getElementById('close-shortcuts').addEventListener('click', () => { scModal.hidden = true; });
+      document.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+        const k = e.key.toLowerCase();
+        if (k === 'v') setTool('Select');
+        if (k === 'w') setTool('Walls');
+        if (k === 'd') setTool('Doors');
+        if (k === 'n') setTool('Windows');
+        if (k === 'r') setTool('Rooms');
+        if (k === 'm') setTool('Measurement tools');
+        if (k === '3') preview3d.hidden = !preview3d.hidden;
+        if (k === 'escape') { scModal.hidden = true; ctxMenu.hidden = true; }
+      });
+    })();
+  </script>
+
+
+
+</body></html>

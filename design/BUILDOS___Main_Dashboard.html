@@ -1,0 +1,607 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BUILDOS — Main Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="88a858289ff0b17f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#172A35',
+        'warm-ivory': '#EAE4D8',
+        'muted-bronze': '#B18B60',
+        'soft-stone': '#F7F6F2',
+        'charcoal': '#252B2E',
+        'white': '#FFFFFF',
+        'navy-90': '#D1E5F4',
+        'navy-20': '#20333E',
+        'navy-10': '#0A1E28',
+        'bronze-30': '#5E411C',
+        'bronze-40': '#785832',
+        'bronze-80': '#EABF90',
+        'bronze-95': '#FFEEDF',
+        'ivory-95': '#F6F0E4',
+        'success': '#2D5A43',
+        'on-success': '#FFFFFF',
+        'warning': '#785832',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#172A35',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#20333E',
+        'light-on-primary-container': '#EAE4D8',
+        'light-secondary': '#B18B60',
+        'light-on-secondary': '#172A35',
+        'light-secondary-container': '#FFEEDF',
+        'light-on-secondary-container': '#452B08',
+        'light-surface': '#F7F6F2',
+        'light-on-surface': '#172A35',
+        'light-surface-variant': '#EAE4D8',
+        'light-on-surface-variant': '#252B2E',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F6F2',
+        'light-surface-container': '#EAE4D8',
+        'light-surface-container-high': '#E3E2DF',
+        'light-surface-container-highest': '#CBC6BA',
+        'light-outline': '#5E5F5C',
+        'light-outline-variant': '#C7C7C3',
+        'light-inverse-surface': '#172A35',
+        'light-inverse-on-surface': '#F7F6F2',
+        'dark-primary': '#EAE4D8',
+        'dark-on-primary': '#172A35',
+        'dark-primary-container': '#20333E',
+        'dark-on-primary-container': '#EAE4D8',
+        'dark-secondary': '#CCA477',
+        'dark-on-secondary': '#2B1700',
+        'dark-secondary-container': '#5E411C',
+        'dark-on-secondary-container': '#FFEEDF',
+        'dark-surface': '#172A35',
+        'dark-on-surface': '#F7F6F2',
+        'dark-surface-variant': '#20333E',
+        'dark-on-surface-variant': '#EAE4D8',
+        'dark-surface-container-lowest': '#0A1E28',
+        'dark-surface-container-low': '#172A35',
+        'dark-surface-container': '#20333E',
+        'dark-surface-container-high': '#252B2E',
+        'dark-surface-container-highest': '#364955',
+        'dark-outline': '#8093A1',
+        'dark-outline-variant': '#364955',
+        'dark-inverse-surface': '#F7F6F2',
+        'dark-inverse-on-surface': '#172A35',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Alata"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Alata"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '400' }],
+        'label-md': ['11px', { lineHeight: '16px', letterSpacing: '1px', fontWeight: '400' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '1.2px', fontWeight: '400' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Playfair:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface-variant text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Deep Navy Left Sidebar -->
+    <aside class="w-full lg:w-64 bg-light-primary text-light-on-primary border-b lg:border-b-0 lg:border-r border-navy-20 flex flex-col shrink-0 lg:min-h-screen">
+      <!-- Sidebar Brand Header -->
+      <div class="h-14 px-gutter-md border-b border-navy-20 flex items-center justify-between">
+        <a href="#overview" class="flex items-center gap-gutter-sm">
+          <span class="w-5 h-5 border border-muted-bronze flex items-center justify-center rounded-xs">
+            <span class="w-2 h-2 bg-muted-bronze block"></span>
+          </span>
+          <span class="font-display text-title-lg tracking-widest uppercase text-white" data-design-text-token="title-lg">BUILDOS</span>
+        </a>
+        <span class="font-mono text-mono-sm text-bronze-80" data-design-text-token="mono-sm">v2.4</span>
+      </div>
+
+      <!-- Primary Engineering Navigation -->
+      <nav aria-label="Application navigation" class="p-gutter-sm flex-1 flex flex-row lg:flex-col gap-gutter-xs overflow-x-auto">
+        <a href="#overview" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm bg-navy-20 border-l-2 border-muted-bronze text-white rounded-xs shrink-0">
+          <span class="material-symbols-outlined text-[18px] text-bronze-80" aria-hidden="true">dashboard</span>
+          <span class="font-body text-body-md" data-design-text-token="body-md">Overview</span>
+        </a>
+        <a href="#recent-projects" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm text-warm-ivory hover:bg-navy-20 hover:text-white rounded-xs transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-[18px] text-warm-ivory" aria-hidden="true">folder_open</span>
+          <span class="font-body text-body-md" data-design-text-token="body-md">Projects</span>
+        </a>
+        <a href="#recent-projects" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm text-warm-ivory hover:bg-navy-20 hover:text-white rounded-xs transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-[18px] text-warm-ivory" aria-hidden="true">architecture</span>
+          <span class="font-body text-body-md" data-design-text-token="body-md">Design Studio</span>
+        </a>
+        <a href="../application-workspace/BuildOSApplicationWorkspace.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm text-warm-ivory hover:bg-navy-20 hover:text-white rounded-xs transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-[18px] text-warm-ivory" aria-hidden="true">view_in_ar</span>
+          <span class="font-body text-body-md" data-design-text-token="body-md">3D Workspace</span>
+        </a>
+        <a href="#pending-approvals" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm text-warm-ivory hover:bg-navy-20 hover:text-white rounded-xs transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-[18px] text-warm-ivory" aria-hidden="true">engineering</span>
+          <span class="font-body text-body-md" data-design-text-token="body-md">Engineering</span>
+        </a>
+        <a href="#team-activity" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm text-warm-ivory hover:bg-navy-20 hover:text-white rounded-xs transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-[18px] text-warm-ivory" aria-hidden="true">group</span>
+          <span class="font-body text-body-md" data-design-text-token="body-md">Collaboration</span>
+        </a>
+        <a href="#pending-approvals" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm text-warm-ivory hover:bg-navy-20 hover:text-white rounded-xs transition-colors duration-state-change shrink-0">
+          <span class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px] text-warm-ivory" aria-hidden="true">warning</span>
+            <span class="font-body text-body-md" data-design-text-token="body-md">Clash Detection</span>
+          </span>
+          <span class="font-mono text-mono-sm text-bronze-80 tabular-nums" data-design-text-token="mono-sm">5</span>
+        </a>
+        <a href="#overview" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm text-warm-ivory hover:bg-navy-20 hover:text-white rounded-xs transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-[18px] text-warm-ivory" aria-hidden="true">auto_fix_high</span>
+          <span class="font-body text-body-md" data-design-text-token="body-md">AI Assistant</span>
+        </a>
+        <a href="#recent-activity" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm text-warm-ivory hover:bg-navy-20 hover:text-white rounded-xs transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-[18px] text-warm-ivory" aria-hidden="true">history</span>
+          <span class="font-body text-body-md" data-design-text-token="body-md">Version History</span>
+        </a>
+        <a href="#overview" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm text-warm-ivory hover:bg-navy-20 hover:text-white rounded-xs transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-[18px] text-warm-ivory" aria-hidden="true">assessment</span>
+          <span class="font-body text-body-md" data-design-text-token="body-md">Reports</span>
+        </a>
+      </nav>
+
+      <!-- Bottom Settings Link -->
+      <div class="hidden lg:block p-gutter-sm border-t border-navy-20">
+        <a href="#settings" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm text-warm-ivory hover:bg-navy-20 hover:text-white rounded-xs transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px] text-warm-ivory" aria-hidden="true">settings</span>
+          <span class="font-body text-body-md" data-design-text-token="body-md">Settings</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Application Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Compact Navigation Bar -->
+      <header class="h-14 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <!-- Workspace Selector -->
+          <div class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded-xs">
+            <span class="font-label text-label-sm uppercase text-bronze-40" data-design-text-token="label-sm">STUDIO</span>
+            <select aria-label="Workspace selector" class="bg-transparent border-0 p-0 pr-6 font-body text-body-sm text-light-on-surface focus:ring-0">
+              <option>Vance Architectural Partners</option>
+              <option>Desert Horizon Consortium</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <!-- Search -->
+          <div class="hidden md:flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded-xs w-64">
+            <span class="material-symbols-outlined text-[16px] text-light-outline" aria-hidden="true">search</span>
+            <input type="search" aria-label="Search projects and models" placeholder="Search models, issues..." class="w-full bg-transparent border-0 p-0 font-body text-body-sm text-light-on-surface placeholder:text-light-outline focus:ring-0">
+          </div>
+
+          <!-- Notifications -->
+          <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 bg-light-surface-container-lowest border border-light-outline-variant rounded-sm hover:border-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface">notifications</span>
+            <span class="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-muted-bronze"></span>
+          </button>
+
+          <!-- User Profile -->
+          <div class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-light-outline-variant">
+            <div class="w-8 h-8 rounded-full bg-light-primary text-warm-ivory flex items-center justify-center border border-muted-bronze">
+              <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">MV</span>
+            </div>
+            <div class="hidden sm:flex flex-col">
+              <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Marcus Vance</span>
+              <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">PRINCIPAL ARCH.</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Spacious Warm Ivory Dashboard Content -->
+      <main id="overview" class="flex-1 p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-xl">
+
+        <!-- Welcome Header & Create New Project CTA -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md pb-gutter-lg border-b border-light-outline-variant/80">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-4 h-px bg-bronze-40 shrink-0" aria-hidden="true"></span>
+              <span class="font-label text-label-md uppercase text-bronze-30" data-design-text-token="label-md">STUDIO OVERVIEW · MONDAY, DEC 14</span>
+            </div>
+            <h1 class="font-headline font-medium tracking-tight text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Good Morning, Marcus</h1>
+          </div>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary rounded-sm border border-light-primary hover:bg-navy-20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-muted-bronze transition-colors duration-state-change ease-state-change" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_box</span>
+            <span class="font-label text-label-lg uppercase" data-design-text-token="label-lg">Create New Project</span>
+          </button>
+        </div>
+
+        <!-- 4 Compact Engineering KPI Cards -->
+        <section aria-label="Key project metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant/80 hover:border-muted-bronze/70 rounded-xs p-gutter-lg flex flex-col justify-between gap-gutter-sm transition-colors duration-state-change">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md uppercase text-light-outline" data-design-text-token="label-md">Total Projects</span>
+              <span class="material-symbols-outlined text-[18px] text-bronze-40" aria-hidden="true">domain</span>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant/50">
+              <span class="font-headline font-medium tracking-tight text-headline-lg-mobile lg:text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">14</span>
+              <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">ALL TIME</span>
+            </div>
+          </article>
+
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant/80 hover:border-muted-bronze/70 rounded-xs p-gutter-lg flex flex-col justify-between gap-gutter-sm transition-colors duration-state-change">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md uppercase text-light-outline" data-design-text-token="label-md">Active Projects</span>
+              <span class="material-symbols-outlined text-[18px] text-bronze-40" aria-hidden="true">layers</span>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant/50">
+              <span class="font-headline font-medium tracking-tight text-headline-lg-mobile lg:text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">8</span>
+              <span class="font-mono text-mono-sm text-success" data-design-text-token="mono-sm">IN PROGRESS</span>
+            </div>
+          </article>
+
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant/80 hover:border-muted-bronze/70 rounded-xs p-gutter-lg flex flex-col justify-between gap-gutter-sm transition-colors duration-state-change">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md uppercase text-light-outline" data-design-text-token="label-md">Pending Reviews</span>
+              <span class="material-symbols-outlined text-[18px] text-bronze-40" aria-hidden="true">fact_check</span>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant/50">
+              <span class="font-headline font-medium tracking-tight text-headline-lg-mobile lg:text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">5</span>
+              <span class="font-mono text-mono-sm text-warning" data-design-text-token="mono-sm">ACTION NEEDED</span>
+            </div>
+          </article>
+
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant/80 hover:border-muted-bronze/70 rounded-xs p-gutter-lg flex flex-col justify-between gap-gutter-sm transition-colors duration-state-change">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md uppercase text-light-outline" data-design-text-token="label-md">Team Members</span>
+              <span class="material-symbols-outlined text-[18px] text-bronze-40" aria-hidden="true">group</span>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant/50">
+              <span class="font-headline font-medium tracking-tight text-headline-lg-mobile lg:text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">24</span>
+              <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">6 DISCIPLINES</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Main 12-Column Grid: Recent Projects + Pending Approvals / Activity -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left 8 Columns: Recent Projects Table + Recent Activity -->
+          <div class="xl:col-span-8 flex flex-col gap-gutter-xl">
+
+            <!-- Recent Projects Table -->
+            <section id="recent-projects" class="bg-light-surface-container-lowest border border-light-outline-variant/80 rounded-xs overflow-hidden">
+              <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant/80 flex items-center justify-between">
+                <h2 class="font-headline font-medium tracking-tight text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Recent Projects</h2>
+                <span class="font-mono text-mono-sm text-light-outline tabular-nums" data-design-text-token="mono-sm">4 ACTIVE MODELS</span>
+              </div>
+
+              <div class="w-full overflow-x-auto">
+                <!-- COMPONENT: table-standard -->
+                <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard">
+                  <table class="w-full min-w-[600px] text-left border-collapse">
+                    <thead class="bg-light-surface-container-low border-b border-light-outline-variant/80">
+                      <tr>
+                        <th scope="col" class="px-gutter-md py-gutter-sm">
+                          <span class="font-label text-label-md uppercase text-light-on-surface-variant" data-design-text-token="label-md">Project</span>
+                        </th>
+                        <th scope="col" class="px-gutter-md py-gutter-sm">
+                          <span class="font-label text-label-md uppercase text-light-on-surface-variant" data-design-text-token="label-md">Building Type</span>
+                        </th>
+                        <th scope="col" class="px-gutter-md py-gutter-sm">
+                          <span class="font-label text-label-md uppercase text-light-on-surface-variant" data-design-text-token="label-md">Last Updated</span>
+                        </th>
+                        <th scope="col" class="px-gutter-md py-gutter-sm">
+                          <span class="font-label text-label-md uppercase text-light-on-surface-variant" data-design-text-token="label-md">Status</span>
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-light-outline-variant/70">
+                      <tr class="hover:bg-light-surface-container-low/60 transition-colors duration-state-change">
+                        <td class="px-gutter-md py-gutter-sm">
+                          <div class="flex items-center gap-gutter-sm">
+                            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDx7aamgvjfGtcJDf4r1UoV0789ZXdHIxvD5WJlQkq9VkUIX5inDEifrd4F6vki4PkPxXZW5z3nud9ogQfCExYZ-rRUgJLQOFB1adYBNTDNWRG8u5P1FMSQCMFqvg6SQrDr6JH11OKBy4GQeMuak1qfozX_dOo6n7zjeeArAUzu4ygHnPRx_5lZFga_nf9TvwyHhxpy4hivFmVcCc-SeqA-G3VNYdd63w1RLisyBVofATOXdsoYLF57dw" alt="Camelback Ridge Pavilion" class="w-12 h-9 object-cover rounded-xs border border-light-outline-variant/70 shrink-0" data-stitch-original-src="ded44047d1b1a69e===../../images/portfolio_pavilion.jpg">
+                            <div class="flex flex-col">
+                              <span class="font-body text-title-sm text-light-on-surface" data-design-text-token="title-sm">Camelback Ridge Pavilion</span>
+                              <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">REV 04.2</span>
+                            </div>
+                          </div>
+                        </td>
+                        <td class="px-gutter-md py-gutter-sm">
+                          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Luxury Residential</span>
+                        </td>
+                        <td class="px-gutter-md py-gutter-sm">
+                          <span class="font-mono text-mono-sm text-light-outline tabular-nums" data-design-text-token="mono-sm">14m ago</span>
+                        </td>
+                        <td class="px-gutter-md py-gutter-sm">
+                          <span class="font-label text-label-sm uppercase px-gutter-sm py-gutter-xs bg-light-surface-container border border-light-outline-variant/80 text-light-on-surface rounded-xs" data-design-text-token="label-sm">Active</span>
+                        </td>
+                      </tr>
+
+                      <tr class="hover:bg-light-surface-container-low/60 transition-colors duration-state-change">
+                        <td class="px-gutter-md py-gutter-sm">
+                          <div class="flex items-center gap-gutter-sm">
+                            <img src="https://lh3.googleusercontent.com/aida/ALJJyrABVPXXSMxOsrUZ1V6RdQ3Lq2aCrxWwxz-gN0XClC5ggy2eQ00EosbyKQcWJxgjMqpXBencruawEIA7RbnnFCfb7ERbj0qU7p4661cc1RKCs7NRmrym8pcOFKLtcInEEx2TPLu5poeUCB7aaKU-t_qxe0xtxwxek5trJ2l_36nAgn5Dcq0as9ITc_KBYpOMe29_7fHwGIG0cGrtzG2cUNsMdqkdzgJaBzXuGSvOFN4y3ea7IjsSviuI22ipqvGkENIz" alt="Limmat Cultural Atrium" class="w-12 h-9 object-cover rounded-xs border border-light-outline-variant/70 shrink-0" data-stitch-original-src="dfe25b11511f65f5===../../images/showcase_commercial_atrium.jpg">
+                            <div class="flex flex-col">
+                              <span class="font-body text-title-sm text-light-on-surface" data-design-text-token="title-sm">Limmat Cultural Atrium</span>
+                              <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">REV 11.0</span>
+                            </div>
+                          </div>
+                        </td>
+                        <td class="px-gutter-md py-gutter-sm">
+                          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Commercial Civic</span>
+                        </td>
+                        <td class="px-gutter-md py-gutter-sm">
+                          <span class="font-mono text-mono-sm text-light-outline tabular-nums" data-design-text-token="mono-sm">2h ago</span>
+                        </td>
+                        <td class="px-gutter-md py-gutter-sm">
+                          <span class="font-label text-label-sm uppercase px-gutter-sm py-gutter-xs bg-warning text-on-warning rounded-xs" data-design-text-token="label-sm">In Review</span>
+                        </td>
+                      </tr>
+
+                      <tr class="hover:bg-light-surface-container-low/60 transition-colors duration-state-change">
+                        <td class="px-gutter-md py-gutter-sm">
+                          <div class="flex items-center gap-gutter-sm">
+                            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAxva1h0XqCAlrq4kPeKgu9dTgHe4PiRhKOBh63XCO7vqM0HJQ271f22JuPhHcmdduW1aN5NpmkF-NVp3W0RHe3TW_z1shqXWDD92aCUk4KuyWZXmMgdXvdICZNs1ds1hnMW5t_lOh0yXJ16dT9mON32xIY4wZE1ip31Wb-zKd5iCSjxuBNJqoG9k3szNwNIXs2f4qsMK8FvabOLKTEC03ArjEmfF8_J0_E-94Vsdwiu4aJfb2wiJ-b6g" alt="Red Mountain Residence" class="w-12 h-9 object-cover rounded-xs border border-light-outline-variant/70 shrink-0" data-stitch-original-src="21e80bc8e88ff2e9===../../images/portfolio_interior.jpg">
+                            <div class="flex flex-col">
+                              <span class="font-body text-title-sm text-light-on-surface" data-design-text-token="title-sm">Red Mountain Residence</span>
+                              <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">REV 05.4</span>
+                            </div>
+                          </div>
+                        </td>
+                        <td class="px-gutter-md py-gutter-sm">
+                          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Luxury Residential</span>
+                        </td>
+                        <td class="px-gutter-md py-gutter-sm">
+                          <span class="font-mono text-mono-sm text-light-outline tabular-nums" data-design-text-token="mono-sm">Yesterday</span>
+                        </td>
+                        <td class="px-gutter-md py-gutter-sm">
+                          <span class="font-label text-label-sm uppercase px-gutter-sm py-gutter-xs bg-success text-on-success rounded-xs" data-design-text-token="label-sm">Approved</span>
+                        </td>
+                      </tr>
+
+                      <tr class="hover:bg-light-surface-container-low/60 transition-colors duration-state-change">
+                        <td class="px-gutter-md py-gutter-sm">
+                          <div class="flex items-center gap-gutter-sm">
+                            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD43Cb--O-9DeH5VtsitqjVfGn4F-Qv61xSmieoec2Mifoa3j75SRsvl_VwJwe73Sdce97ZtsH7AUSQlYUmWxItm47RdD8Q3igmPr_E7uByzW7cGP5xF4qoaWLu_mk_wTYIHD1AMiEO8zOic9D4IE7_ZK2KKe8u_dStP6eS0m-uftdZP7iadSyR5Dt1XEhLS6Zn78Eyx6kaFVWI5T3mjhVp5rJDwqTqx37xSKIJHwS8C0dnqDKqCn6Ixw" alt="Solstice Desert Villa" class="w-12 h-9 object-cover rounded-xs border border-light-outline-variant/70 shrink-0" data-stitch-original-src="bd73c10b305d4a79===../../images/hero_villa_sunset.jpg">
+                            <div class="flex flex-col">
+                              <span class="font-body text-title-sm text-light-on-surface" data-design-text-token="title-sm">Solstice Desert Villa</span>
+                              <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">REV 02.8</span>
+                            </div>
+                          </div>
+                        </td>
+                        <td class="px-gutter-md py-gutter-sm">
+                          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Luxury Residential</span>
+                        </td>
+                        <td class="px-gutter-md py-gutter-sm">
+                          <span class="font-mono text-mono-sm text-light-outline tabular-nums" data-design-text-token="mono-sm">Dec 11</span>
+                        </td>
+                        <td class="px-gutter-md py-gutter-sm">
+                          <span class="font-label text-label-sm uppercase px-gutter-sm py-gutter-xs bg-light-surface-container border border-light-outline-variant/80 text-light-on-surface rounded-xs" data-design-text-token="label-sm">Active</span>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+
+            <!-- Recent Activity Log -->
+            <section id="recent-activity" class="bg-light-surface-container-lowest border border-light-outline-variant/80 rounded-xs overflow-hidden">
+              <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant/80 flex items-center justify-between">
+                <h2 class="font-headline font-medium tracking-tight text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Recent Activity</h2>
+                <span class="font-mono text-mono-sm text-bronze-40 uppercase" data-design-text-token="mono-sm">LIVE MODEL LOG</span>
+              </div>
+
+              <ul class="divide-y divide-light-outline-variant/70">
+                <li class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-2 h-2 rounded-full bg-muted-bronze shrink-0"></span>
+                    <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+                      <strong>Elena Rostova</strong> updated structural span on <span class="font-mono text-mono-sm">STR-042</span> (Camelback Ridge).
+                    </p>
+                  </div>
+                  <span class="font-mono text-mono-sm text-light-outline shrink-0 tabular-nums" data-design-text-token="mono-sm">14m ago</span>
+                </li>
+                <li class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-2 h-2 rounded-full bg-light-primary shrink-0"></span>
+                    <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+                      <strong>David Chen</strong> resolved HVAC clearance <span class="font-mono text-mono-sm">CL-1084</span> on Level 01.
+                    </p>
+                  </div>
+                  <span class="font-mono text-mono-sm text-light-outline shrink-0 tabular-nums" data-design-text-token="mono-sm">48m ago</span>
+                </li>
+                <li class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="w-2 h-2 rounded-full bg-light-primary shrink-0"></span>
+                    <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+                      <strong>Sofia Lindqvist</strong> published Travertine Bookmatch Schedule <span class="font-mono text-mono-sm">INT-209</span>.
+                    </p>
+                  </div>
+                  <span class="font-mono text-mono-sm text-light-outline shrink-0 tabular-nums" data-design-text-token="mono-sm">3h ago</span>
+                </li>
+              </ul>
+            </section>
+
+          </div>
+
+          <!-- Right 4 Columns: Pending Approvals & Active Team Collaborators -->
+          <div class="xl:col-span-4 flex flex-col gap-gutter-xl">
+
+            <!-- Pending Approvals -->
+            <section id="pending-approvals" class="bg-light-surface-container-lowest border border-light-outline-variant/80 rounded-xs overflow-hidden">
+              <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant/80 flex items-center justify-between">
+                <h2 class="font-headline font-medium tracking-tight text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Pending Approvals</h2>
+                <span class="font-mono text-mono-sm text-warning tabular-nums" data-design-text-token="mono-sm">3 WAITING</span>
+              </div>
+
+              <div class="divide-y divide-light-outline-variant/70">
+                <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-mono-sm text-bronze-40" data-design-text-token="mono-sm">CL-1089 · MEP / STRUCTURAL</span>
+                    <span class="font-label text-label-sm uppercase text-warning" data-design-text-token="label-sm">Review</span>
+                  </div>
+                  <h3 class="font-body text-title-sm text-light-on-surface" data-design-text-token="title-sm">Hydronic Trunk Girder Penetration</h3>
+                  <div class="flex items-center justify-between pt-gutter-xs">
+                    <span class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Camelback Ridge Pavilion</span>
+                    <a href="../application-workspace/BuildOSApplicationWorkspace.html" class="font-label text-label-sm uppercase text-light-on-surface hover:text-bronze-40 underline-offset-4 hover:underline" data-design-text-token="label-sm">Inspect</a>
+                  </div>
+                </div>
+
+                <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-mono-sm text-bronze-40" data-design-text-token="mono-sm">REV 11.0 · FACADE</span>
+                    <span class="font-label text-label-sm uppercase text-warning" data-design-text-token="label-sm">Review</span>
+                  </div>
+                  <h3 class="font-body text-title-sm text-light-on-surface" data-design-text-token="title-sm">Bronze Mullion Wind-Load Sign-Off</h3>
+                  <div class="flex items-center justify-between pt-gutter-xs">
+                    <span class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Limmat Cultural Atrium</span>
+                    <a href="../application-workspace/BuildOSApplicationWorkspace.html" class="font-label text-label-sm uppercase text-light-on-surface hover:text-bronze-40 underline-offset-4 hover:underline" data-design-text-token="label-sm">Inspect</a>
+                  </div>
+                </div>
+
+                <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-mono-sm text-bronze-40" data-design-text-token="mono-sm">E-402 · ELECTRICAL</span>
+                    <span class="font-label text-label-sm uppercase text-warning" data-design-text-token="label-sm">Review</span>
+                  </div>
+                  <h3 class="font-body text-title-sm text-light-on-surface" data-design-text-token="title-sm">240V Recessed Lighting Bus</h3>
+                  <div class="flex items-center justify-between pt-gutter-xs">
+                    <span class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">Solstice Desert Villa</span>
+                    <a href="../application-workspace/BuildOSApplicationWorkspace.html" class="font-label text-label-sm uppercase text-light-on-surface hover:text-bronze-40 underline-offset-4 hover:underline" data-design-text-token="label-sm">Inspect</a>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Team Activity (Active Collaborators) -->
+            <section id="team-activity" class="bg-light-surface-container-lowest border border-light-outline-variant/80 rounded-xs overflow-hidden">
+              <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant/80 flex items-center justify-between">
+                <h2 class="font-headline font-medium tracking-tight text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Team Activity</h2>
+                <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">4 ONLINE</span>
+              </div>
+
+              <ul class="divide-y divide-light-outline-variant/70">
+                <li class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrC5xDp8FoiXkDO2xQ2nJXM-fV3ywDgKjxQIT_qo1uVWjWVZjgnvqErzPQvfw1CT3JP-rjuF1ar-o4Jxh3mWxE9DEcOMmoNa9BCco5f4INrAXBnajeqbAt6BF7BV7zKcCrBtAvR9JB6SwnucTPZ-nEqdZaRENRxGoUm3X0JOTSVlMCmQHTJ9kmyppJb_UAqWCPtlY3LEh-sW98JgWYiJGTyuT361xEisUvw621VFEgvk1-BmlQ" alt="Elena Rostova" class="w-8 h-8 rounded-full object-cover border border-light-outline-variant/80 shrink-0" data-stitch-original-src="b66d295c779805b7===../../images/avatar_elena.jpg">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Elena Rostova</span>
+                      <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">Structural · 02 Layer</span>
+                    </div>
+                  </div>
+                  <span class="w-2 h-2 rounded-full bg-success" aria-label="Online"></span>
+                </li>
+
+                <li class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBvgqkDGlB-MnZa11cBKn6vZGmaGS7VbBSLP32weE78ksYwJk02lf4VaGWU3yuo3KgV0tkpYyuDZ4NLRZHKvzq052PMRYpM30ka_SmHLxSx3WIg6auAoEuRsoOCkw73VM9OcBnndgcsINURYnZ66N9I5mYSnrEgIz3iF7ssYvvNCLwgVD8S3i-1z4iIxbUTi8J5mvy2hdyEFcB1csCaZDvudzyarSvTAGrjIYFtZtuw1uZB" alt="David Chen" class="w-8 h-8 rounded-full object-cover border border-light-outline-variant/80 shrink-0" data-stitch-original-src="8c79d4b5f27a1fe8===../../images/avatar_david.jpg">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">David Chen</span>
+                      <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">Plumbing / MEP · 04 Layer</span>
+                    </div>
+                  </div>
+                  <span class="w-2 h-2 rounded-full bg-success" aria-label="Online"></span>
+                </li>
+
+                <li class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBZYzoL_IXDwaghzRkmU9WKKacdUcgAgR1MDiOy92WmYUx7GKSV31CdjHQJDNm8lrsSDN6GG8fkkfBhRYSkx1ydUIXkXa88KG-LebYMwvYpGkVTLaCLqi0w4Q9Wz3wNkDn4y3K_fIn-P2qPBHA-BiP1Pi-wMdSctDGFQwkiUwCbvF1vgW_y24_YKNUDKEr6fgAepfB1wmfgJqdwjauhO5dxpKXdGq5BnzEuuRP0-Rkp9Gzq9w" alt="Sofia Lindqvist" class="w-8 h-8 rounded-full object-cover border border-light-outline-variant/80 shrink-0" data-stitch-original-src="48c31ab9aa56c0fa===../../images/avatar_sofia.jpg">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Sofia Lindqvist</span>
+                      <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">Interior Arch. · 05 Layer</span>
+                    </div>
+                  </div>
+                  <span class="w-2 h-2 rounded-full bg-success" aria-label="Online"></span>
+                </li>
+
+                <li class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCLgdMJj4OzEUMpVsWHpLN_WlHmrYPT53yiJV4ifPMHaaRZu7cRcVsorKc9tYZzzRNmO0NXB0-4_3yP0sIJ0_NU1c3jXLLvzgKiZJrEvniqY_h7WEid9l8vhM67t7RLh95UcY3qsGWKKnf9y7Dt2i0raI0D0DF01j6xhrsGmMAFFE6hGlhMoxpfO2GFswhoHwOt9AMeqJAcxbgA8J9OJZuyT66HQS6kUSYr-hDT9unEkizvyQ" alt="Priya Patel" class="w-8 h-8 rounded-full object-cover border border-light-outline-variant/80 shrink-0" data-stitch-original-src="b25a5fd4fccd4e79===../../images/avatar_priya.jpg">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Priya Patel</span>
+                      <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">Electrical · 03 Layer</span>
+                    </div>
+                  </div>
+                  <span class="w-2 h-2 rounded-full bg-success" aria-label="Online"></span>
+                </li>
+              </ul>
+            </section>
+
+          </div>
+
+        </div>
+
+      </main>
+
+    </div>
+
+  </div>
+
+
+
+</body></html>

@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand & Architectural Palette */
+  --color-deep-navy: #172A35;
+  --color-warm-ivory: #EAE4D8;
+  --color-muted-bronze: #B18B60;
+  --color-soft-stone: #F7F6F2;
+  --color-charcoal: #252B2E;
+
+  --color-navy-90: #D1E5F4;
+  --color-navy-20: #20333E;
+  --color-navy-10: #0A1E28;
+  --color-bronze-30: #5E411C;
+  --color-bronze-40: #785832;
+  --color-bronze-80: #EABF90;
+  --color-bronze-95: #FFEEDF;
+  --color-ivory-95: #F6F0E4;
+
+  --color-success: #2D5A43;
+  --color-on-success: #FFFFFF;
+  --color-warning: #785832;
+  --color-on-warning: #FFFFFF;
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+
+  /* Light Semantic Tokens */
+  --color-light-primary: #172A35;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #20333E;
+  --color-light-on-primary-container: #EAE4D8;
+  --color-light-secondary: #B18B60;
+  --color-light-on-secondary: #172A35;
+  --color-light-secondary-container: #FFEEDF;
+  --color-light-on-secondary-container: #452B08;
+  --color-light-surface: #F7F6F2;
+  --color-light-on-surface: #172A35;
+  --color-light-surface-variant: #EAE4D8;
+  --color-light-on-surface-variant: #252B2E;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F7F6F2;
+  --color-light-surface-container: #EAE4D8;
+  --color-light-surface-container-high: #E3E2DF;
+  --color-light-surface-container-highest: #CBC6BA;
+  --color-light-outline: #5E5F5C;
+  --color-light-outline-variant: #C7C7C3;
+  --color-light-inverse-surface: #172A35;
+  --color-light-inverse-on-surface: #F7F6F2;
+
+  /* Dark Semantic Tokens */
+  --color-dark-primary: #EAE4D8;
+  --color-dark-on-primary: #172A35;
+  --color-dark-primary-container: #20333E;
+  --color-dark-on-primary-container: #EAE4D8;
+  --color-dark-secondary: #CCA477;
+  --color-dark-on-secondary: #2B1700;
+  --color-dark-secondary-container: #5E411C;
+  --color-dark-on-secondary-container: #FFEEDF;
+  --color-dark-surface: #172A35;
+  --color-dark-on-surface: #F7F6F2;
+  --color-dark-surface-variant: #20333E;
+  --color-dark-on-surface-variant: #EAE4D8;
+  --color-dark-surface-container-lowest: #0A1E28;
+  --color-dark-surface-container-low: #172A35;
+  --color-dark-surface-container: #20333E;
+  --color-dark-surface-container-high: #252B2E;
+  --color-dark-surface-container-highest: #364955;
+  --color-dark-outline: #8093A1;
+  --color-dark-outline-variant: #364955;
+  --color-dark-inverse-surface: #F7F6F2;
+  --color-dark-inverse-on-surface: #172A35;
+
+  /* Architectural Border Radii */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  /* Precision Spacing Tokens */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-page-margin: 32px;
+
+  /* Typography Families */
+  --font-display: "Playfair", Georgia, serif;
+  --font-headline: "Playfair", Georgia, serif;
+  --font-title: "Alata", sans-serif;
+  --font-body: "Alata", sans-serif;
+  --font-label: "Alata", sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, monospace;
+
+  /* Typography Scale */
+  --text-display-lg: 56px;
+  --text-display-lg--line-height: 62px;
+  --text-display-lg--letter-spacing: -0.5px;
+
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 38px;
+  --text-display-lg-mobile--letter-spacing: -0.25px;
+
+  --text-display-md: 44px;
+  --text-display-md--line-height: 50px;
+  --text-display-md--letter-spacing: -0.25px;
+
+  --text-display-md-mobile: 28px;
+  --text-display-md-mobile--line-height: 34px;
+  --text-display-md-mobile--letter-spacing: 0px;
+
+  --text-headline-lg: 36px;
+  --text-headline-lg--line-height: 44px;
+  --text-headline-lg--letter-spacing: -0.2px;
+
+  --text-headline-lg-mobile: 26px;
+  --text-headline-lg-mobile--line-height: 32px;
+  --text-headline-lg-mobile--letter-spacing: 0px;
+
+  --text-headline-md: 28px;
+  --text-headline-md--line-height: 34px;
+  --text-headline-md--letter-spacing: 0px;
+
+  --text-headline-sm: 22px;
+  --text-headline-sm--line-height: 28px;
+  --text-headline-sm--letter-spacing: 0px;
+
+  --text-title-lg: 18px;
+  --text-title-lg--line-height: 26px;
+  --text-title-lg--letter-spacing: 0.1px;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--letter-spacing: 0.15px;
+
+  --text-title-sm: 14px;
+  --text-title-sm--line-height: 20px;
+  --text-title-sm--letter-spacing: 0.2px;
+
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 26px;
+  --text-body-lg--letter-spacing: 0px;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 22px;
+  --text-body-md--letter-spacing: 0px;
+
+  --text-body-sm: 12px;
+  --text-body-sm--line-height: 18px;
+  --text-body-sm--letter-spacing: 0.1px;
+
+  --text-label-lg: 13px;
+  --text-label-lg--line-height: 18px;
+  --text-label-lg--letter-spacing: 0.8px;
+
+  --text-label-md: 11px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 1px;
+
+  --text-label-sm: 10px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--letter-spacing: 1.2px;
+
+  --text-mono-md: 13px;
+  --text-mono-md--line-height: 18px;
+  --text-mono-md--letter-spacing: 0px;
+
+  --text-mono-sm: 11px;
+  --text-mono-sm--line-height: 16px;
+  --text-mono-sm--letter-spacing: 0px;
+
+  /* Transition Durations & Timing */
+  --transition-duration-state-change: 150ms;
+  --transition-duration-surface-enter: 280ms;
+  --transition-duration-surface-exit: 180ms;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+}
+
+.cad-grid-bg {
+  background-size: 20px 20px;
+  background-image:
+    linear-gradient(to right, rgba(23, 42, 53, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 42, 53, 0.055) 1px, transparent 1px);
+}
+
+.cad-grid-bg-major {
+  background-size: 100px 100px, 20px 20px;
+  background-image:
+    linear-gradient(to right, rgba(177, 139, 96, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(177, 139, 96, 0.14) 1px, transparent 1px),
+    linear-gradient(to right, rgba(23, 42, 53, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 42, 53, 0.05) 1px, transparent 1px);
+}
+
+.blueprint-grid {
+  background-size: 24px 24px;
+  background-image:
+    linear-gradient(to right, rgba(209, 229, 244, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(209, 229, 244, 0.08) 1px, transparent 1px);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

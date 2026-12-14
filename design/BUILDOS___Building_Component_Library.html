@@ -1,0 +1,454 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BUILDOS — Building Component Library</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="88a858289ff0b17f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#172A35',
+        'warm-ivory': '#EAE4D8',
+        'muted-bronze': '#B18B60',
+        'soft-stone': '#F7F6F2',
+        'charcoal': '#252B2E',
+        'white': '#FFFFFF',
+        'navy-90': '#D1E5F4',
+        'navy-20': '#20333E',
+        'navy-10': '#0A1E28',
+        'bronze-30': '#5E411C',
+        'bronze-40': '#785832',
+        'bronze-80': '#EABF90',
+        'bronze-95': '#FFEEDF',
+        'ivory-95': '#F6F0E4',
+        'success': '#2D5A43',
+        'on-success': '#FFFFFF',
+        'warning': '#785832',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#172A35',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#20333E',
+        'light-on-primary-container': '#EAE4D8',
+        'light-secondary': '#B18B60',
+        'light-on-secondary': '#172A35',
+        'light-secondary-container': '#FFEEDF',
+        'light-on-secondary-container': '#452B08',
+        'light-surface': '#F7F6F2',
+        'light-on-surface': '#172A35',
+        'light-surface-variant': '#EAE4D8',
+        'light-on-surface-variant': '#252B2E',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F6F2',
+        'light-surface-container': '#EAE4D8',
+        'light-surface-container-high': '#E3E2DF',
+        'light-surface-container-highest': '#CBC6BA',
+        'light-outline': '#5E5F5C',
+        'light-outline-variant': '#C7C7C3',
+        'light-inverse-surface': '#172A35',
+        'light-inverse-on-surface': '#F7F6F2',
+        'dark-primary': '#EAE4D8',
+        'dark-on-primary': '#172A35',
+        'dark-primary-container': '#20333E',
+        'dark-on-primary-container': '#EAE4D8',
+        'dark-secondary': '#CCA477',
+        'dark-on-secondary': '#2B1700',
+        'dark-secondary-container': '#5E411C',
+        'dark-on-secondary-container': '#FFEEDF',
+        'dark-surface': '#172A35',
+        'dark-on-surface': '#F7F6F2',
+        'dark-surface-variant': '#20333E',
+        'dark-on-surface-variant': '#EAE4D8',
+        'dark-surface-container-lowest': '#0A1E28',
+        'dark-surface-container-low': '#172A35',
+        'dark-surface-container': '#20333E',
+        'dark-surface-container-high': '#252B2E',
+        'dark-surface-container-highest': '#364955',
+        'dark-outline': '#8093A1',
+        'dark-outline-variant': '#364955',
+        'dark-inverse-surface': '#F7F6F2',
+        'dark-inverse-on-surface': '#172A35',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Alata"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Alata"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '400' }],
+        'label-md': ['11px', { lineHeight: '16px', letterSpacing: '1px', fontWeight: '400' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '1.2px', fontWeight: '400' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Playfair:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Compact Engineering Utility Bar -->
+    <header class="bg-light-primary text-light-on-primary border-b border-navy-20 h-14 px-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../dashboard/BuildOSDashboard.html" class="flex items-center gap-gutter-sm pr-gutter-md border-r border-navy-20">
+          <span class="w-5 h-5 border border-muted-bronze flex items-center justify-center rounded-xs">
+            <span class="w-2 h-2 bg-muted-bronze block"></span>
+          </span>
+          <span class="font-display text-title-lg tracking-wider uppercase text-white" data-design-text-token="title-lg">BUILDOS</span>
+        </a>
+        <span class="font-body text-title-sm text-white" data-design-text-token="title-sm">Building Component Library</span>
+      </div>
+
+      <!-- Search & Quick Filters -->
+      <div class="hidden md:flex items-center gap-gutter-sm flex-1 max-w-lg">
+        <div class="flex-1 flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-navy-20 border border-navy-20 rounded-xs">
+          <span class="material-symbols-outlined text-[16px] text-warm-ivory" aria-hidden="true">search</span>
+          <input id="comp-search" type="search" aria-label="Search building components" placeholder="Search walls, beams, ducts, BIM ID..." class="w-full bg-transparent border-0 p-0 font-body text-body-sm text-white placeholder:text-warm-ivory/60 focus:ring-0">
+        </div>
+        <button type="button" data-quick="recent" class="quick-filter px-gutter-sm py-gutter-xs bg-navy-20 text-warm-ivory hover:text-white rounded-xs font-label text-label-sm uppercase">
+          Recently Used
+        </button>
+        <button type="button" data-quick="favorites" class="quick-filter px-gutter-sm py-gutter-xs bg-navy-20 text-warm-ivory hover:text-white rounded-xs font-label text-label-sm uppercase">
+          Favorites
+        </button>
+      </div>
+
+      <!-- Custom Component Upload -->
+      <label class="cursor-pointer inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs bg-light-secondary text-light-on-secondary rounded-sm border border-light-secondary hover:bg-bronze-80 transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">upload_file</span>
+        <span class="font-label text-label-md uppercase" data-design-text-token="label-md">Upload Custom</span>
+        <input id="custom-comp-upload" type="file" accept=".ifc,.rfa,.dwg,.obj" class="sr-only">
+      </label>
+    </header>
+
+    <!-- Main 3-Pane Component Library Workspace -->
+    <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 bg-light-surface">
+
+      <!-- Left Navigation: 7 Disciplines -->
+      <aside class="lg:col-span-3 xl:col-span-2 bg-light-surface-container-lowest border-b lg:border-b-0 lg:border-r border-light-outline-variant flex flex-col">
+        <div class="px-gutter-md py-gutter-sm border-b border-light-outline-variant flex items-center justify-between">
+          <span class="font-label text-label-md uppercase text-light-on-surface" data-design-text-token="label-md">Disciplines</span>
+          <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">7 GROUPS</span>
+        </div>
+
+        <nav aria-label="Component disciplines" class="p-gutter-sm flex flex-row lg:flex-col gap-gutter-xs overflow-x-auto">
+          <button type="button" data-disc="All" class="disc-btn text-left px-gutter-sm py-gutter-sm bg-light-surface-container border border-muted-bronze rounded-xs flex items-center justify-between shrink-0">
+            <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">All Disciplines</span>
+            <span class="font-mono text-mono-sm text-bronze-40" data-design-text-token="mono-sm">12</span>
+          </button>
+          <button type="button" data-disc="Architectural" class="disc-btn text-left px-gutter-sm py-gutter-sm border border-transparent hover:bg-light-surface-container-low rounded-xs flex items-center justify-between shrink-0">
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Architectural</span>
+            <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">4</span>
+          </button>
+          <button type="button" data-disc="Structural" class="disc-btn text-left px-gutter-sm py-gutter-sm border border-transparent hover:bg-light-surface-container-low rounded-xs flex items-center justify-between shrink-0">
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Structural</span>
+            <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">3</span>
+          </button>
+          <button type="button" data-disc="Electrical" class="disc-btn text-left px-gutter-sm py-gutter-sm border border-transparent hover:bg-light-surface-container-low rounded-xs flex items-center justify-between shrink-0">
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Electrical</span>
+            <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">1</span>
+          </button>
+          <button type="button" data-disc="Plumbing" class="disc-btn text-left px-gutter-sm py-gutter-sm border border-transparent hover:bg-light-surface-container-low rounded-xs flex items-center justify-between shrink-0">
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Plumbing</span>
+            <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">2</span>
+          </button>
+          <button type="button" data-disc="HVAC" class="disc-btn text-left px-gutter-sm py-gutter-sm border border-transparent hover:bg-light-surface-container-low rounded-xs flex items-center justify-between shrink-0">
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">HVAC</span>
+            <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">1</span>
+          </button>
+          <button type="button" data-disc="Furniture" class="disc-btn text-left px-gutter-sm py-gutter-sm border border-transparent hover:bg-light-surface-container-low rounded-xs flex items-center justify-between shrink-0">
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Furniture</span>
+            <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">1</span>
+          </button>
+          <button type="button" data-disc="Interior elements" class="disc-btn text-left px-gutter-sm py-gutter-sm border border-transparent hover:bg-light-surface-container-low rounded-xs flex items-center justify-between shrink-0">
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Interior elements</span>
+            <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">2</span>
+          </button>
+        </nav>
+
+        <!-- Drag-and-Drop Tip -->
+        <div class="mt-auto p-gutter-md border-t border-light-outline-variant bg-light-surface-container-low hidden lg:flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm uppercase text-bronze-40" data-design-text-token="label-sm">DRAG &amp; DROP PLACEMENT</span>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+            Drag any technical component onto the active 2D plan or 3D model viewport.
+          </p>
+        </div>
+      </aside>
+
+      <!-- Main Content: Category Filters + Technical Component Grid -->
+      <main class="lg:col-span-6 xl:col-span-7 p-gutter-md flex flex-col gap-gutter-md">
+
+        <!-- 12 Component Categories Filter Strip -->
+        <div class="flex flex-wrap items-center gap-gutter-xs pb-gutter-sm border-b border-light-outline-variant">
+          <button type="button" data-cat="All" class="cat-chip px-gutter-sm py-gutter-xs bg-light-primary text-light-on-primary rounded-xs font-label text-label-sm uppercase">All</button>
+          <button type="button" data-cat="Walls" class="cat-chip px-gutter-sm py-gutter-xs bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant rounded-xs font-label text-label-sm uppercase hover:border-light-primary">Walls</button>
+          <button type="button" data-cat="Doors" class="cat-chip px-gutter-sm py-gutter-xs bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant rounded-xs font-label text-label-sm uppercase hover:border-light-primary">Doors</button>
+          <button type="button" data-cat="Windows" class="cat-chip px-gutter-sm py-gutter-xs bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant rounded-xs font-label text-label-sm uppercase hover:border-light-primary">Windows</button>
+          <button type="button" data-cat="Columns" class="cat-chip px-gutter-sm py-gutter-xs bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant rounded-xs font-label text-label-sm uppercase hover:border-light-primary">Columns</button>
+          <button type="button" data-cat="Beams" class="cat-chip px-gutter-sm py-gutter-xs bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant rounded-xs font-label text-label-sm uppercase hover:border-light-primary">Beams</button>
+          <button type="button" data-cat="Slabs" class="cat-chip px-gutter-sm py-gutter-xs bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant rounded-xs font-label text-label-sm uppercase hover:border-light-primary">Slabs</button>
+          <button type="button" data-cat="Stairs" class="cat-chip px-gutter-sm py-gutter-xs bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant rounded-xs font-label text-label-sm uppercase hover:border-light-primary">Stairs</button>
+          <button type="button" data-cat="Pipes" class="cat-chip px-gutter-sm py-gutter-xs bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant rounded-xs font-label text-label-sm uppercase hover:border-light-primary">Pipes</button>
+          <button type="button" data-cat="Ducts" class="cat-chip px-gutter-sm py-gutter-xs bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant rounded-xs font-label text-label-sm uppercase hover:border-light-primary">Ducts</button>
+          <button type="button" data-cat="Furniture" class="cat-chip px-gutter-sm py-gutter-xs bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant rounded-xs font-label text-label-sm uppercase hover:border-light-primary">Furniture</button>
+          <button type="button" data-cat="Lighting" class="cat-chip px-gutter-sm py-gutter-xs bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant rounded-xs font-label text-label-sm uppercase hover:border-light-primary">Lighting</button>
+          <button type="button" data-cat="Fixtures" class="cat-chip px-gutter-sm py-gutter-xs bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant rounded-xs font-label text-label-sm uppercase hover:border-light-primary">Fixtures</button>
+        </div>
+
+        <!-- Component Grid (Neutral Technical Cards with CAD Vector Thumbnails) -->
+        <div id="component-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-gutter-md"></div>
+
+      </main>
+
+      <!-- Right Properties Panel -->
+      <aside class="lg:col-span-3 bg-light-surface-container-lowest border-t lg:border-t-0 lg:border-l border-light-outline-variant flex flex-col">
+        <div class="px-gutter-md py-gutter-sm border-b border-light-outline-variant flex items-center justify-between">
+          <span class="font-label text-label-md uppercase text-light-on-surface" data-design-text-token="label-md">Component Inspector</span>
+          <span id="prop-id" class="font-mono text-mono-sm text-bronze-40" data-design-text-token="mono-sm">ARC-W240</span>
+        </div>
+
+        <div class="p-gutter-md flex flex-col gap-gutter-lg">
+          <!-- Technical Preview Box -->
+          <div class="bg-light-surface border border-light-outline-variant rounded-xs p-gutter-md flex flex-col items-center justify-center gap-gutter-xs">
+            <div id="prop-preview" class="w-full h-36 flex items-center justify-center"></div>
+            <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">ORTHOGRAPHIC ELEVATION · 1:20</span>
+          </div>
+
+          <!-- Name & Category -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span id="prop-cat" class="font-label text-label-sm uppercase text-bronze-40" data-design-text-token="label-sm">ARCHITECTURAL · WALLS</span>
+            <h2 id="prop-name" class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Insulated Limestone Wall</h2>
+          </div>
+
+          <!-- Component Dimensions & Material -->
+          <div class="border-t border-light-outline-variant pt-gutter-md grid grid-cols-2 gap-gutter-sm">
+            <div class="p-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-xs">
+              <span class="font-label text-label-sm uppercase text-light-outline block" data-design-text-token="label-sm">Dimensions</span>
+              <span id="prop-dims" class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">3000 × 3200 × 240</span>
+            </div>
+            <div class="p-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-xs">
+              <span class="font-label text-label-sm uppercase text-light-outline block" data-design-text-token="label-sm">Material</span>
+              <span id="prop-mat" class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Honed Travertine</span>
+            </div>
+          </div>
+
+          <!-- Technical Properties -->
+          <div class="border-t border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase text-light-outline" data-design-text-token="label-sm">PROPERTIES</span>
+            <div id="prop-specs" class="flex flex-col divide-y divide-light-outline-variant"></div>
+          </div>
+
+          <!-- Add to Project CTA -->
+          <div class="pt-gutter-sm flex flex-col gap-gutter-sm">
+            <!-- COMPONENT: button-primary -->
+            <button id="add-to-project-btn" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary rounded-sm border border-light-primary hover:bg-navy-20 transition-colors duration-state-change" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_box</span>
+              <span class="font-label text-label-lg uppercase" data-design-text-token="label-lg">Add to Project</span>
+            </button>
+            <p id="add-toast" hidden class="font-mono text-mono-sm text-success text-center" data-design-text-token="mono-sm">
+              Component staged for placement in active workspace.
+            </p>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const components = [
+        { id: 'ARC-W240', name: 'Insulated Limestone Wall', disc: 'Architectural', cat: 'Walls', dims: '3000 × 3200 × 240 mm', mat: 'Honed Travertine', recent: true, fav: true, specs: [['Fire Rating', '2-Hr UL'], ['Acoustic STC', '54 dB'], ['Thermal R-Value', 'R-28']], svg: '<svg viewBox="0 0 120 72" class="w-28 h-20"><rect x="10" y="14" width="100" height="44" fill="none" stroke="#172A35" stroke-width="1.5"/><line x1="10" y1="26" x2="110" y2="26" stroke="#B18B60" stroke-width="1" stroke-dasharray="3 2"/><line x1="10" y1="46" x2="110" y2="46" stroke="#B18B60" stroke-width="1" stroke-dasharray="3 2"/></svg>' },
+        { id: 'ARC-D090', name: 'Bronze Pivot Entry Door', disc: 'Architectural', cat: 'Doors', dims: '1200 × 2800 × 65 mm', mat: 'Architectural Bronze', recent: true, fav: true, specs: [['Swing Type', 'Offset Pivot'], ['Glazing', 'Low-Iron Laminated'], ['Hardware', 'Concealed Closer']], svg: '<svg viewBox="0 0 120 72" class="w-28 h-20"><rect x="38" y="8" width="44" height="56" fill="none" stroke="#172A35" stroke-width="1.5"/><line x1="48" y1="8" x2="48" y2="64" stroke="#B18B60" stroke-width="1"/><circle cx="75" cy="36" r="2" fill="#B18B60"/></svg>' },
+        { id: 'ARC-G300', name: 'Curtain Wall Mullion', disc: 'Architectural', cat: 'Windows', dims: '3000 × 3400 × 150 mm', mat: 'Thermally Broken Aluminum', recent: false, fav: false, specs: [['U-Factor', '0.24 Btu'], ['SHGC', '0.28'], ['Wind Load', '65 psf']], svg: '<svg viewBox="0 0 120 72" class="w-28 h-20"><rect x="14" y="10" width="92" height="52" fill="none" stroke="#172A35" stroke-width="1.5"/><line x1="45" y1="10" x2="45" y2="62" stroke="#172A35" stroke-width="1"/><line x1="75" y1="10" x2="75" y2="62" stroke="#172A35" stroke-width="1"/><line x1="14" y1="36" x2="106" y2="36" stroke="#B18B60" stroke-width="1"/></svg>' },
+        { id: 'STR-C350', name: 'Wide-Flange Steel Column', disc: 'Structural', cat: 'Columns', dims: '350 × 350 × 3600 mm', mat: 'ASTM A992 Steel', recent: true, fav: false, specs: [['Section', 'W14x90'], ['Yield Strength', '345 MPa'], ['Base Plate', '500 × 500 mm']], svg: '<svg viewBox="0 0 120 72" class="w-28 h-20"><path d="M35 16 H85 M60 16 V56 M35 56 H85" fill="none" stroke="#172A35" stroke-width="3"/><rect x="28" y="10" width="64" height="52" fill="none" stroke="#B18B60" stroke-width="1" stroke-dasharray="2 2"/></svg>' },
+        { id: 'STR-B450', name: 'W18x50 Cantilever Girder', disc: 'Structural', cat: 'Beams', dims: '9450 × 457 × 190 mm', mat: 'ASTM A992 Steel', recent: true, fav: true, specs: [['Load Rating', '48.2 kN/m'], ['Camber', '12 mm'], ['Finish', 'Muted Bronze Coat']], svg: '<svg viewBox="0 0 120 72" class="w-28 h-20"><rect x="10" y="24" width="100" height="24" fill="none" stroke="#172A35" stroke-width="1.5"/><line x1="10" y1="30" x2="110" y2="30" stroke="#B18B60" stroke-width="1"/><line x1="10" y1="42" x2="110" y2="42" stroke="#B18B60" stroke-width="1"/></svg>' },
+        { id: 'STR-S220', name: 'Post-Tensioned Floor Slab', disc: 'Structural', cat: 'Slabs', dims: '6000 × 6000 × 220 mm', mat: '5000 PSI Concrete', recent: false, fav: false, specs: [['Tendon Spacing', '900 mm O.C.'], ['Reinforcement', '#5 Rebar'], ['Finish', 'Troweled']], svg: '<svg viewBox="0 0 120 72" class="w-28 h-20"><polygon points="15,44 60,20 105,44 60,64" fill="none" stroke="#172A35" stroke-width="1.5"/><line x1="35" y1="33" x2="85" y2="54" stroke="#B18B60" stroke-width="1"/></svg>' },
+        { id: 'ARC-ST01', name: 'Floating Steel Stair Flight', disc: 'Architectural', cat: 'Stairs', dims: '1100 × 3200 × 300 mm', mat: 'Steel + White Oak', recent: false, fav: true, specs: [['Riser / Tread', '175 / 280 mm'], ['Stringer', 'Plate 16 mm'], ['Guardrail', 'Low-Iron Glass']], svg: '<svg viewBox="0 0 120 72" class="w-28 h-20"><polyline points="16,58 34,58 34,46 52,46 52,34 70,34 70,22 88,22 88,12 104,12" fill="none" stroke="#172A35" stroke-width="1.5"/></svg>' },
+        { id: 'PLM-P100', name: 'Copper Hydronic Manifold', disc: 'Plumbing', cat: 'Pipes', dims: '800 × 450 × 120 mm', mat: 'Type L Copper', recent: false, fav: false, specs: [['Loop Count', '8 Zones'], ['Flow Rate', '14 GPM'], ['Pressure Test', '100 PSI']], svg: '<svg viewBox="0 0 120 72" class="w-28 h-20"><line x1="16" y1="24" x2="104" y2="24" stroke="#172A35" stroke-width="2"/><line x1="16" y1="48" x2="104" y2="48" stroke="#B18B60" stroke-width="2"/><line x1="36" y1="24" x2="36" y2="48" stroke="#172A35" stroke-width="1"/><line x1="60" y1="24" x2="60" y2="48" stroke="#172A35" stroke-width="1"/><line x1="84" y1="24" x2="84" y2="48" stroke="#172A35" stroke-width="1"/></svg>' },
+        { id: 'HVC-D400', name: 'Insulated Linear Diffuser', disc: 'HVAC', cat: 'Ducts', dims: '2400 × 180 × 140 mm', mat: 'Galvanized Steel', recent: true, fav: false, specs: [['Airflow', '420 CFM'], ['Noise Rating', 'NC-18'], ['Slot Count', '2-Slot']], svg: '<svg viewBox="0 0 120 72" class="w-28 h-20"><rect x="14" y="24" width="92" height="24" fill="none" stroke="#172A35" stroke-width="1.5"/><line x1="14" y1="32" x2="106" y2="32" stroke="#B18B60" stroke-width="1"/><line x1="14" y1="40" x2="106" y2="40" stroke="#B18B60" stroke-width="1"/></svg>' },
+        { id: 'FRN-T280', name: 'Monolithic Travertine Table', disc: 'Furniture', cat: 'Furniture', dims: '2800 × 1100 × 750 mm', mat: 'Honed Travertine', recent: false, fav: true, specs: [['Seating', '10 Persons'], ['Edge Profile', 'Bullnose 20 mm'], ['Weight', '410 kg']], svg: '<svg viewBox="0 0 120 72" class="w-28 h-20"><rect x="16" y="20" width="88" height="8" fill="none" stroke="#172A35" stroke-width="1.5"/><rect x="28" y="28" width="12" height="30" fill="none" stroke="#B18B60" stroke-width="1.2"/><rect x="80" y="28" width="12" height="30" fill="none" stroke="#B18B60" stroke-width="1.2"/></svg>' },
+        { id: 'ELC-L120', name: 'Recessed Architectural Track', disc: 'Electrical', cat: 'Lighting', dims: '2400 × 45 × 60 mm', mat: 'Anodized Aluminum', recent: false, fav: false, specs: [['Color Temp', '2700K Warm'], ['CRI', '97+'], ['Control', 'DALI-2 / Lutron']], svg: '<svg viewBox="0 0 120 72" class="w-28 h-20"><rect x="12" y="30" width="96" height="12" fill="none" stroke="#172A35" stroke-width="1.5"/><circle cx="32" cy="36" r="3" fill="#B18B60"/><circle cx="60" cy="36" r="3" fill="#B18B60"/><circle cx="88" cy="36" r="3" fill="#B18B60"/></svg>' },
+        { id: 'INT-FX08', name: 'Brushed Bronze Basin Mixer', disc: 'Interior elements', cat: 'Fixtures', dims: '220 × 180 × 60 mm', mat: 'Brushed Bronze PVD', recent: false, fav: false, specs: [['Flow Rate', '1.2 GPM'], ['Mounting', 'Wall Concealed'], ['Valve', 'Ceramic Disc']], svg: '<svg viewBox="0 0 120 72" class="w-28 h-20"><rect x="26" y="24" width="14" height="24" fill="none" stroke="#172A35" stroke-width="1.5"/><path d="M40 36 H82 V46" fill="none" stroke="#B18B60" stroke-width="2"/></svg>' }
+      ];
+
+      let activeDisc = 'All';
+      let activeCat = 'All';
+      let quickMode = null;
+      let selectedId = 'ARC-W240';
+
+      const grid = document.getElementById('component-grid');
+      const searchEl = document.getElementById('comp-search');
+
+      function selectComponent(comp) {
+        selectedId = comp.id;
+        document.getElementById('prop-id').textContent = comp.id;
+        document.getElementById('prop-cat').textContent = (comp.disc + ' · ' + comp.cat).toUpperCase();
+        document.getElementById('prop-name').textContent = comp.name;
+        document.getElementById('prop-dims').textContent = comp.dims;
+        document.getElementById('prop-mat').textContent = comp.mat;
+        document.getElementById('prop-preview').innerHTML = comp.svg;
+        const specsEl = document.getElementById('prop-specs');
+        specsEl.innerHTML = comp.specs.map(([k, v]) =>
+          '<div class="py-gutter-xs flex items-center justify-between"><span class="font-body text-body-sm text-light-outline">' + k + '</span><span class="font-mono text-mono-sm text-light-on-surface">' + v + '</span></div>'
+        ).join('');
+        document.getElementById('add-toast').hidden = true;
+        renderGrid();
+      }
+
+      function renderGrid() {
+        const q = (searchEl ? searchEl.value.trim().toLowerCase() : '');
+        const filtered = components.filter(c => {
+          if (activeDisc !== 'All' && c.disc !== activeDisc) return false;
+          if (activeCat !== 'All' && c.cat !== activeCat) return false;
+          if (quickMode === 'recent' && !c.recent) return false;
+          if (quickMode === 'favorites' && !c.fav) return false;
+          if (q && !(c.name.toLowerCase().includes(q) || c.cat.toLowerCase().includes(q) || c.id.toLowerCase().includes(q) || c.mat.toLowerCase().includes(q))) return false;
+          return true;
+        });
+
+        grid.innerHTML = filtered.map(c => {
+          const isSel = c.id === selectedId;
+          return `
+            <article
+              draggable="true"
+              data-comp-id="${c.id}"
+              class="comp-card cursor-pointer bg-light-surface-container-lowest border ${isSel ? 'border-muted-bronze' : 'border-light-outline-variant hover:border-light-primary'} rounded-xs p-gutter-md flex flex-col gap-gutter-sm transition-colors duration-state-change"
+            >
+              <div class="h-28 bg-light-surface border border-light-outline-variant rounded-xs flex items-center justify-center relative">
+                ${c.svg}
+                <span class="absolute top-1.5 right-1.5 font-mono text-mono-sm text-light-outline">${c.id}</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="font-label text-label-sm uppercase text-bronze-40">${c.cat}</span>
+                  <span class="material-symbols-outlined text-[15px] ${c.fav ? 'text-muted-bronze' : 'text-light-outline'}" style="${c.fav ? "font-variation-settings: 'FILL' 1;" : ''}">star</span>
+                </div>
+                <h3 class="font-body text-title-sm text-light-on-surface">${c.name}</h3>
+                <span class="font-mono text-mono-sm text-light-outline tabular-nums">${c.dims}</span>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.comp-card').forEach(el => {
+          el.addEventListener('click', () => {
+            const found = components.find(c => c.id === el.dataset.compId);
+            if (found) selectComponent(found);
+          });
+        });
+      }
+
+      document.querySelectorAll('.disc-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeDisc = btn.dataset.disc;
+          document.querySelectorAll('.disc-btn').forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('bg-light-surface-container', active);
+            b.classList.toggle('border-muted-bronze', active);
+            b.classList.toggle('border-transparent', !active);
+          });
+          renderGrid();
+        });
+      });
+
+      document.querySelectorAll('.cat-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.cat;
+          document.querySelectorAll('.cat-chip').forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('bg-light-primary', active);
+            b.classList.toggle('text-light-on-primary', active);
+            b.classList.toggle('bg-light-surface-container-lowest', !active);
+            b.classList.toggle('text-light-on-surface-variant', !active);
+          });
+          renderGrid();
+        });
+      });
+
+      document.querySelectorAll('.quick-filter').forEach(btn => {
+        btn.addEventListener('click', () => {
+          quickMode = quickMode === btn.dataset.quick ? null : btn.dataset.quick;
+          document.querySelectorAll('.quick-filter').forEach(b => {
+            b.classList.toggle('border', b.dataset.quick === quickMode);
+            b.classList.toggle('border-muted-bronze', b.dataset.quick === quickMode);
+          });
+          renderGrid();
+        });
+      });
+
+      if (searchEl) searchEl.addEventListener('input', renderGrid);
+
+      document.getElementById('add-to-project-btn').addEventListener('click', () => {
+        document.getElementById('add-toast').hidden = false;
+      });
+
+      selectComponent(components[0]);
+    })();
+  </script>
+
+
+
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "BUILDOS",
+  "description": "Collaborative architectural and BIM building design platform unifying 2D drafting, 3D modeling, engineering coordination, and project delivery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

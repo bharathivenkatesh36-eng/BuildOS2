@@ -1,0 +1,298 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BUILDOS — Sign In</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="88a858289ff0b17f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#172A35',
+        'warm-ivory': '#EAE4D8',
+        'muted-bronze': '#B18B60',
+        'soft-stone': '#F7F6F2',
+        'charcoal': '#252B2E',
+        'white': '#FFFFFF',
+        'navy-90': '#D1E5F4',
+        'navy-20': '#20333E',
+        'navy-10': '#0A1E28',
+        'bronze-30': '#5E411C',
+        'bronze-40': '#785832',
+        'bronze-80': '#EABF90',
+        'bronze-95': '#FFEEDF',
+        'ivory-95': '#F6F0E4',
+        'success': '#2D5A43',
+        'on-success': '#FFFFFF',
+        'warning': '#785832',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#172A35',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#20333E',
+        'light-on-primary-container': '#EAE4D8',
+        'light-secondary': '#B18B60',
+        'light-on-secondary': '#172A35',
+        'light-secondary-container': '#FFEEDF',
+        'light-on-secondary-container': '#452B08',
+        'light-surface': '#F7F6F2',
+        'light-on-surface': '#172A35',
+        'light-surface-variant': '#EAE4D8',
+        'light-on-surface-variant': '#252B2E',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F6F2',
+        'light-surface-container': '#EAE4D8',
+        'light-surface-container-high': '#E3E2DF',
+        'light-surface-container-highest': '#CBC6BA',
+        'light-outline': '#5E5F5C',
+        'light-outline-variant': '#C7C7C3',
+        'light-inverse-surface': '#172A35',
+        'light-inverse-on-surface': '#F7F6F2',
+        'dark-primary': '#EAE4D8',
+        'dark-on-primary': '#172A35',
+        'dark-primary-container': '#20333E',
+        'dark-on-primary-container': '#EAE4D8',
+        'dark-secondary': '#CCA477',
+        'dark-on-secondary': '#2B1700',
+        'dark-secondary-container': '#5E411C',
+        'dark-on-secondary-container': '#FFEEDF',
+        'dark-surface': '#172A35',
+        'dark-on-surface': '#F7F6F2',
+        'dark-surface-variant': '#20333E',
+        'dark-on-surface-variant': '#EAE4D8',
+        'dark-surface-container-lowest': '#0A1E28',
+        'dark-surface-container-low': '#172A35',
+        'dark-surface-container': '#20333E',
+        'dark-surface-container-high': '#252B2E',
+        'dark-surface-container-highest': '#364955',
+        'dark-outline': '#8093A1',
+        'dark-outline-variant': '#364955',
+        'dark-inverse-surface': '#F7F6F2',
+        'dark-inverse-on-surface': '#172A35',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Alata"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Alata"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '400' }],
+        'label-md': ['11px', { lineHeight: '16px', letterSpacing: '1px', fontWeight: '400' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '1.2px', fontWeight: '400' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Playfair:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface-variant text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen grid grid-cols-1 lg:grid-cols-2">
+
+    <!-- Left Split: Full-Height Luxury Architectural Photograph -->
+    <aside class="relative bg-light-primary text-white min-h-[340px] lg:min-h-screen flex flex-col justify-between overflow-hidden">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDsu7Mrk8EQLgiTkyGQonreQi0Hd5XK1apX_lvbYeTZM5n6rpkT7YAXoAKvVRfZA86IodmCt0fDSRCFsdSW2TTJj9XxD-vxGttJ-qKdColylmH96jCKh_wI6FqqqAnVITgS-fYwaaLOo3hLEC1G3b5B25s_6g_o9yvz5OglC3kJxB6d85Wt3K4LABjDqXMR9HYj5KDGMJ_RWc_ayi44deUJFYeLafmo6jnjuw2qBTyFD2CMl9v76uL23UgLvwYt" alt="Luxury modern desert residence at twilight" class="absolute inset-0 w-full h-full object-cover object-center" data-stitch-original-src="cee24feee71ac839===../../images/hero_residence_twilight.jpg">
+      <div class="absolute inset-0 bg-gradient-to-t from-navy-10 via-deep-navy/55 to-deep-navy/30"></div>
+
+      <div class="relative z-10 p-gutter-lg lg:p-gutter-xl">
+        <span class="font-mono text-mono-sm text-bronze-80 uppercase tracking-widest" data-design-text-token="mono-sm">SHARED BUILDING MODEL · REV 04.2</span>
+      </div>
+
+      <div class="relative z-10 p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-md max-w-xl">
+        <h2 class="font-display text-display-md-mobile lg:text-display-md text-white text-balance" data-design-text-token="display-md">
+          Where Every Discipline Comes Together.
+        </h2>
+        <p class="font-body text-body-md text-warm-ivory text-pretty" data-design-text-token="body-md">
+          Architecture, structural engineering, MEP systems, interior millwork, and construction teams united inside one authoritative workspace.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Right Split: Clean Ivory Authentication Panel -->
+    <main class="bg-light-surface-variant flex flex-col justify-center items-center px-gutter-lg py-gutter-xl lg:px-section">
+      <div class="w-full max-w-md flex flex-col gap-gutter-xl">
+
+        <!-- BuildOS Logo -->
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-6 h-6 border border-muted-bronze bg-light-primary flex items-center justify-center rounded-xs">
+            <span class="w-2.5 h-2.5 bg-muted-bronze block"></span>
+          </span>
+          <span class="font-display text-headline-sm tracking-widest uppercase text-light-on-surface" data-design-text-token="headline-sm">BUILDOS</span>
+        </div>
+
+        <!-- Heading -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md uppercase text-bronze-30" data-design-text-token="label-md">WORKSPACE ACCESS</span>
+          <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Welcome back</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Sign in to access your active building models and coordination logs.
+          </p>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="flex flex-col gap-gutter-lg" novalidate>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="login-email" class="font-label text-label-md uppercase text-light-on-surface" data-design-text-token="label-md">
+              Email address
+            </label>
+            <input id="login-email" name="email" type="email" required autocomplete="email" placeholder="name@architecture-studio.com" class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-xs font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+            <p id="login-email-error" hidden class="font-body text-body-sm text-error" role="alert" data-design-text-token="body-sm">
+              Enter a valid work email address.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <label for="login-password" class="font-label text-label-md uppercase text-light-on-surface" data-design-text-token="label-md">
+                Password
+              </label>
+              <a href="../auth-recovery/BuildOSPasswordRecovery.html" class="font-body text-body-sm text-bronze-30 hover:text-light-on-surface transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">
+                Forgot password?
+              </a>
+            </div>
+            <div class="relative">
+              <input id="login-password" name="password" type="password" required autocomplete="current-password" placeholder="Enter your password" class="w-full px-gutter-md py-gutter-sm pr-10 bg-light-surface-container-lowest border border-light-outline-variant rounded-xs font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              <button id="toggle-login-password" type="button" aria-label="Show password" class="absolute inset-y-0 right-0 px-gutter-sm flex items-center text-light-outline hover:text-light-on-surface">
+                <span class="material-symbols-outlined text-[18px]">visibility</span>
+              </button>
+            </div>
+            <p id="login-password-error" hidden class="font-body text-body-sm text-error" role="alert" data-design-text-token="body-sm">
+              Password is required to sign in.
+            </p>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+              <input id="remember-me" type="checkbox" class="w-4 h-4 rounded-xs border-light-outline-variant text-light-primary focus:ring-light-primary">
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Remember me on this device</span>
+            </label>
+          </div>
+
+          <!-- COMPONENT: button-primary -->
+          <button class="w-full inline-flex items-center justify-center px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary rounded-sm border border-light-primary hover:bg-navy-20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-muted-bronze transition-colors duration-state-change ease-state-change" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit">
+            <span class="font-label text-label-lg uppercase" data-design-text-token="label-lg">Sign In</span>
+          </button>
+
+          <div id="login-success" hidden class="p-gutter-md bg-light-surface-container-lowest border border-success rounded-xs flex items-center gap-gutter-sm" role="status">
+            <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">check_circle</span>
+            <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Credentials verified. Redirecting to BUILDOS Workspace.</span>
+          </div>
+        </form>
+
+        <!-- Create Account Link -->
+        <div class="pt-gutter-lg border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">New to BUILDOS?</span>
+          <a href="../auth-register/BuildOSRegister.html" class="font-label text-label-md uppercase text-light-on-surface hover:text-bronze-30 transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">
+            Create account
+          </a>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('login-form');
+      const email = document.getElementById('login-email');
+      const password = document.getElementById('login-password');
+      const emailErr = document.getElementById('login-email-error');
+      const passErr = document.getElementById('login-password-error');
+      const success = document.getElementById('login-success');
+      const toggle = document.getElementById('toggle-login-password');
+
+      if (toggle && password) {
+        toggle.addEventListener('click', function () {
+          password.type = password.type === 'password' ? 'text' : 'password';
+        });
+      }
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          let valid = true;
+          if (!email.value || !email.value.includes('@')) {
+            emailErr.hidden = false;
+            email.classList.add('border-error');
+            valid = false;
+          } else {
+            emailErr.hidden = true;
+            email.classList.remove('border-error');
+          }
+          if (!password.value) {
+            passErr.hidden = false;
+            password.classList.add('border-error');
+            valid = false;
+          } else {
+            passErr.hidden = true;
+            password.classList.remove('border-error');
+          }
+          success.hidden = !valid;
+        });
+      }
+    })();
+  </script>
+
+
+
+</body></html>

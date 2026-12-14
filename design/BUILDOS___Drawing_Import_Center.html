@@ -1,0 +1,570 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BUILDOS — Drawing Import Center</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="88a858289ff0b17f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#172A35',
+        'warm-ivory': '#EAE4D8',
+        'muted-bronze': '#B18B60',
+        'soft-stone': '#F7F6F2',
+        'charcoal': '#252B2E',
+        'white': '#FFFFFF',
+        'navy-90': '#D1E5F4',
+        'navy-20': '#20333E',
+        'navy-10': '#0A1E28',
+        'bronze-30': '#5E411C',
+        'bronze-40': '#785832',
+        'bronze-80': '#EABF90',
+        'bronze-95': '#FFEEDF',
+        'ivory-95': '#F6F0E4',
+        'success': '#2D5A43',
+        'on-success': '#FFFFFF',
+        'warning': '#785832',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#172A35',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#20333E',
+        'light-on-primary-container': '#EAE4D8',
+        'light-secondary': '#B18B60',
+        'light-on-secondary': '#172A35',
+        'light-secondary-container': '#FFEEDF',
+        'light-on-secondary-container': '#452B08',
+        'light-surface': '#F7F6F2',
+        'light-on-surface': '#172A35',
+        'light-surface-variant': '#EAE4D8',
+        'light-on-surface-variant': '#252B2E',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F6F2',
+        'light-surface-container': '#EAE4D8',
+        'light-surface-container-high': '#E3E2DF',
+        'light-surface-container-highest': '#CBC6BA',
+        'light-outline': '#5E5F5C',
+        'light-outline-variant': '#C7C7C3',
+        'light-inverse-surface': '#172A35',
+        'light-inverse-on-surface': '#F7F6F2',
+        'dark-primary': '#EAE4D8',
+        'dark-on-primary': '#172A35',
+        'dark-primary-container': '#20333E',
+        'dark-on-primary-container': '#EAE4D8',
+        'dark-secondary': '#CCA477',
+        'dark-on-secondary': '#2B1700',
+        'dark-secondary-container': '#5E411C',
+        'dark-on-secondary-container': '#FFEEDF',
+        'dark-surface': '#172A35',
+        'dark-on-surface': '#F7F6F2',
+        'dark-surface-variant': '#20333E',
+        'dark-on-surface-variant': '#EAE4D8',
+        'dark-surface-container-lowest': '#0A1E28',
+        'dark-surface-container-low': '#172A35',
+        'dark-surface-container': '#20333E',
+        'dark-surface-container-high': '#252B2E',
+        'dark-surface-container-highest': '#364955',
+        'dark-outline': '#8093A1',
+        'dark-outline-variant': '#364955',
+        'dark-inverse-surface': '#F7F6F2',
+        'dark-inverse-on-surface': '#172A35',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Alata"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Alata"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '400' }],
+        'label-md': ['11px', { lineHeight: '16px', letterSpacing: '1px', fontWeight: '400' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '1.2px', fontWeight: '400' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Playfair:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .blueprint-grid {
+      background-image:
+        linear-gradient(to right, rgba(23, 42, 53, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(23, 42, 53, 0.05) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Compact Engineering Header -->
+    <header class="bg-light-primary text-light-on-primary border-b border-navy-20 px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../dashboard/BuildOSDashboard.html" class="flex items-center gap-gutter-sm pr-gutter-md border-r border-navy-20">
+          <span class="w-5 h-5 border border-muted-bronze flex items-center justify-center rounded-xs">
+            <span class="w-2 h-2 bg-muted-bronze block"></span>
+          </span>
+          <span class="font-display text-title-lg tracking-wider uppercase text-white" data-design-text-token="title-lg">BUILDOS</span>
+        </a>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-body text-title-sm text-white" data-design-text-token="title-sm">Drawing Import Center</span>
+          <span class="hidden sm:inline font-mono text-mono-sm text-bronze-80" data-design-text-token="mono-sm">SONORAN RIDGE RESIDENCE</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../2d-design-studio/BuildOS2DDesignStudio.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-navy-20 border border-navy-20 text-warm-ivory hover:text-white rounded-xs font-label text-label-sm uppercase">
+          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">grid_view</span>
+          <span>2D Studio</span>
+        </a>
+        <a href="../3d-building-workspace/BuildOS3DWorkspace.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-navy-20 border border-navy-20 text-warm-ivory hover:text-white rounded-xs font-label text-label-sm uppercase">
+          <span class="material-symbols-outlined text-[15px]" aria-hidden="true">view_in_ar</span>
+          <span>3D Workspace</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main 3-Column Import & AI Recognition Workspace -->
+    <main class="flex-1 max-w-[1440px] w-full mx-auto p-gutter-md flex flex-col gap-gutter-lg">
+
+      <!-- Top Row: Upload Center + Import History & Error State -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md">
+
+        <!-- Upload Center -->
+        <div class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-xs p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+            <div>
+              <span class="font-label text-label-sm uppercase text-bronze-40 block" data-design-text-token="label-sm">STEP 01 · INGESTION</span>
+              <h1 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Upload Center</h1>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-xs font-mono text-mono-sm">
+              <span class="px-gutter-xs py-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded-xs text-light-on-surface" data-design-text-token="mono-sm">PDF</span>
+              <span class="px-gutter-xs py-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded-xs text-light-on-surface" data-design-text-token="mono-sm">PNG / JPG</span>
+              <span class="px-gutter-xs py-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded-xs text-light-on-surface" data-design-text-token="mono-sm">DWG / DXF / IFC</span>
+            </div>
+          </div>
+
+          <!-- Drag and Drop Zone -->
+          <label id="drop-zone" class="border border-dashed border-light-primary bg-light-surface-container-low hover:bg-light-surface-container rounded-xs p-gutter-lg flex flex-col items-center justify-center text-center gap-gutter-sm cursor-pointer transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[28px] text-light-primary" aria-hidden="true">upload_file</span>
+            <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+              Drag and drop architectural PDFs, blueprint scans, or supported CAD/IFC files
+            </p>
+            <p class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">
+              Supported: .pdf, .png, .jpg, .dwg, .dxf, .ifc (max 150 MB). Proprietary .rvt / .skp formats are not supported in this importer.
+            </p>
+            <input id="file-upload-input" type="file" accept=".pdf,.png,.jpg,.jpeg,.dwg,.dxf,.ifc" class="sr-only">
+          </label>
+
+          <!-- Active Upload Progress & Unsupported Format Test -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span id="upload-filename" class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">Sonoran_Ridge_Permit_Set.pdf · 14.2 MB</span>
+              <div class="flex items-center gap-gutter-sm">
+                <span id="upload-pct" class="font-mono text-mono-sm text-success" data-design-text-token="mono-sm">100% · Verified</span>
+                <button id="simulate-error-btn" type="button" class="font-label text-label-sm uppercase text-error hover:underline">Test Unsupported (.rvt)</button>
+              </div>
+            </div>
+            <div class="w-full h-2 bg-light-surface-container rounded-none overflow-hidden">
+              <div id="upload-bar" class="h-2 bg-light-primary w-full"></div>
+            </div>
+          </div>
+
+          <!-- Clear Error State Banner (Toggled when unsupported file tested) -->
+          <div id="upload-error-banner" hidden class="p-gutter-sm bg-light-surface-container-low border border-error rounded-xs flex items-start justify-between gap-gutter-sm">
+            <div class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-error" aria-hidden="true">error</span>
+              <div>
+                <p class="font-body text-body-sm text-error" data-design-text-token="body-sm">
+                  Unsupported format: Legacy_Model.rvt cannot be parsed directly.
+                </p>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  Export as IFC 4, DWG, or vector PDF before importing into BuildOS.
+                </p>
+              </div>
+            </div>
+            <button id="dismiss-error" type="button" aria-label="Dismiss error" class="text-light-outline hover:text-light-on-surface">
+              <span class="material-symbols-outlined text-[16px]">close</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Import History -->
+        <div class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-xs p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">history</span>
+              <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Import History</h2>
+            </div>
+            <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">3 RECENT</span>
+          </div>
+
+          <div class="flex flex-col divide-y divide-light-outline-variant">
+            <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <div>
+                <p class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Sonoran_Ridge_Permit_Set.pdf</p>
+                <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">4 Sheets · Vector PDF · Today 14:12</span>
+              </div>
+              <span class="px-gutter-xs py-gutter-xs bg-light-surface-container rounded-xs font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">In Review</span>
+            </div>
+            <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <div>
+                <p class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Site_Survey_Topo_Rev02.dwg</p>
+                <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">CAD Layers (12) · Yesterday</span>
+              </div>
+              <span class="px-gutter-xs py-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded-xs font-mono text-mono-sm text-success" data-design-text-token="mono-sm">Converted</span>
+            </div>
+            <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <div>
+                <p class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">MEP_Coordination_Draft.rvt</p>
+                <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">Unsupported Format · Dec 11</span>
+              </div>
+              <span class="px-gutter-xs py-gutter-xs bg-light-surface-container-low border border-error rounded-xs font-mono text-mono-sm text-error" data-design-text-token="mono-sm">Rejected</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Middle Row: Drawing Preview (Left 7 cols) + AI-Assisted Interpretation & Review (Right 5 cols) -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md">
+
+        <!-- Large Drawing Preview -->
+        <div class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-xs flex flex-col overflow-hidden">
+          <!-- Preview Header: File Info, Page Selector & Zoom/Pan -->
+          <div class="px-gutter-md py-gutter-sm bg-light-surface-container-low border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-md">
+              <span class="font-label text-label-md uppercase text-light-on-surface" data-design-text-token="label-md">Drawing Preview</span>
+              <span id="preview-file-info" class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">300 DPI · Scale 1:50</span>
+            </div>
+
+            <!-- Page Selector -->
+            <div class="flex items-center gap-gutter-xs">
+              <button id="prev-page" type="button" aria-label="Previous sheet" class="p-gutter-xs bg-light-surface-container-lowest border border-light-outline-variant rounded-xs hover:border-light-primary">
+                <span class="material-symbols-outlined text-[16px]">chevron_left</span>
+              </button>
+              <span id="page-indicator" class="px-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">Sheet 1 / 4 · A-101</span>
+              <button id="next-page" type="button" aria-label="Next sheet" class="p-gutter-xs bg-light-surface-container-lowest border border-light-outline-variant rounded-xs hover:border-light-primary">
+                <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+              </button>
+            </div>
+
+            <!-- Zoom & Pan -->
+            <div class="flex items-center gap-gutter-xs">
+              <button id="pan-toggle" type="button" aria-pressed="false" class="px-gutter-sm py-gutter-xs bg-light-surface-container-lowest border border-light-outline-variant rounded-xs font-label text-label-sm uppercase inline-flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">pan_tool</span>
+                <span>Pan</span>
+              </button>
+              <div class="flex items-center bg-light-surface-container-lowest border border-light-outline-variant rounded-xs">
+                <button id="bp-zoom-out" type="button" aria-label="Zoom out" class="px-gutter-xs py-gutter-xs hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-[16px]">zoom_out</span></button>
+                <span id="bp-zoom-val" class="px-gutter-xs font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">100%</span>
+                <button id="bp-zoom-in" type="button" aria-label="Zoom in" class="px-gutter-xs py-gutter-xs hover:bg-light-surface-container-low"><span class="material-symbols-outlined text-[16px]">zoom_in</span></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Blueprint Canvas with AI Detection Overlays -->
+          <div class="blueprint-grid bg-light-surface-container-low p-gutter-md flex items-center justify-center overflow-auto min-h-[400px]">
+            <div id="bp-stage" class="w-full max-w-[720px] transition-transform duration-state-change origin-center">
+              <svg viewBox="0 0 800 480" class="w-full h-auto bg-white border border-light-outline-variant">
+                <!-- Blueprint Base Geometry -->
+                <rect x="80" y="70" width="640" height="340" fill="none" stroke="#172A35" stroke-width="2"></rect>
+                <line x1="340" y1="70" x2="340" y2="410" stroke="#172A35" stroke-width="1.5"></line>
+                <line x1="340" y1="240" x2="720" y2="240" stroke="#172A35" stroke-width="1.5"></line>
+
+                <!-- AI Recognized Room Label: Great Room (High Confidence) -->
+                <rect x="92" y="82" width="236" height="316" fill="#2D5A43" fill-opacity="0.06" stroke="#2D5A43" stroke-width="1" stroke-dasharray="4 3"></rect>
+                <text x="210" y="235" text-anchor="middle" font-family="Alata, sans-serif" font-size="12" fill="#172A35">GREAT ROOM (98%)</text>
+                <text x="210" y="253" text-anchor="middle" font-family="Spline Sans Mono, monospace" font-size="10" fill="#2D5A43">64.2 m² · VERIFIED</text>
+
+                <!-- AI Recognized Room Label: Courtyard Gallery -->
+                <rect x="352" y="82" width="356" height="146" fill="#2D5A43" fill-opacity="0.06" stroke="#2D5A43" stroke-width="1" stroke-dasharray="4 3"></rect>
+                <text x="530" y="152" text-anchor="middle" font-family="Alata, sans-serif" font-size="12" fill="#172A35">COURTYARD GALLERY (96%)</text>
+
+                <!-- AI Uncertain Dimension Callout (Flagged in Bronze/Warning) -->
+                <rect x="140" y="396" width="160" height="24" fill="#FFEEDF" stroke="#785832" stroke-width="1.5"></rect>
+                <text x="220" y="412" text-anchor="middle" font-family="Spline Sans Mono, monospace" font-size="10" fill="#785832">GLAZING: 3,800 mm? (64%)</text>
+
+                <!-- AI Recognized Door & Stair Symbols -->
+                <rect x="430" y="398" width="52" height="20" fill="#B18B60" fill-opacity="0.2" stroke="#B18B60" stroke-width="1.5"></rect>
+                <text x="456" y="390" text-anchor="middle" font-family="Spline Sans Mono, monospace" font-size="10" fill="#785832">D-101</text>
+
+                <rect x="610" y="90" width="94" height="52" fill="#EAE4D8" stroke="#172A35" stroke-width="1.2"></rect>
+                <text x="657" y="120" text-anchor="middle" font-family="Spline Sans Mono, monospace" font-size="10" fill="#172A35">ST-101 (97%)</text>
+
+                <!-- Overall Dimension Line -->
+                <line x1="80" y1="45" x2="720" y2="45" stroke="#172A35" stroke-width="1"></line>
+                <rect x="360" y="36" width="80" height="16" fill="#FFFFFF"></rect>
+                <text x="400" y="48" text-anchor="middle" font-family="Spline Sans Mono, monospace" font-size="11" fill="#172A35">14,800 mm</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI-Assisted Interpretation + Review & Correction Panel -->
+        <div class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-xs p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+            <div>
+              <span class="font-label text-label-sm uppercase text-bronze-40 block" data-design-text-token="label-sm">STEP 02 · AI INTERPRETATION</span>
+              <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Review &amp; Correction</h2>
+            </div>
+            <span id="review-summary-badge" class="font-mono text-mono-sm text-bronze-40" data-design-text-token="mono-sm">1 UNCERTAIN · 4 READY</span>
+          </div>
+
+          <!-- Recognition Category Pills -->
+          <div class="flex flex-wrap gap-gutter-xs">
+            <span class="px-gutter-sm py-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded-xs font-label text-label-sm uppercase text-light-on-surface" data-design-text-token="label-sm">Room Labels (3)</span>
+            <span class="px-gutter-sm py-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded-xs font-label text-label-sm uppercase text-light-on-surface" data-design-text-token="label-sm">Dimensions (6)</span>
+            <span class="px-gutter-sm py-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded-xs font-label text-label-sm uppercase text-light-on-surface" data-design-text-token="label-sm">Doors / Windows (4)</span>
+            <span class="px-gutter-sm py-gutter-xs bg-light-surface-container-low border border-light-outline-variant rounded-xs font-label text-label-sm uppercase text-light-on-surface" data-design-text-token="label-sm">Symbols (2)</span>
+          </div>
+
+          <!-- Detected Elements List with Inline Correction & Accept/Reject -->
+          <div id="detected-list" class="flex flex-col gap-gutter-sm">
+            <!-- Uncertain Item (Highlighted clearly) -->
+            <div class="detected-row p-gutter-sm bg-bronze-95 border border-warning rounded-xs flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm uppercase text-warning" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">warning</span>
+                  Uncertain Dimension · 64%
+                </span>
+                <span class="font-mono text-mono-sm text-warning" data-design-text-token="mono-sm">WN-101</span>
+              </div>
+              <div class="grid grid-cols-2 gap-gutter-xs">
+                <input type="text" aria-label="Corrected element label" value="South Curtain Glazing" class="px-gutter-sm py-gutter-xs bg-white border border-light-outline-variant rounded-xs font-body text-body-sm text-light-on-surface focus:ring-0">
+                <input type="text" aria-label="Corrected measurement" value="3,800 mm" class="px-gutter-sm py-gutter-xs bg-white border border-light-outline-variant rounded-xs font-mono text-mono-sm text-light-on-surface focus:ring-0">
+              </div>
+              <div class="flex items-center justify-end gap-gutter-xs pt-gutter-xs">
+                <button type="button" class="reject-btn px-gutter-sm py-gutter-xs bg-white border border-light-outline-variant rounded-xs font-label text-label-sm uppercase text-error hover:border-error">Reject</button>
+                <button type="button" class="accept-btn px-gutter-sm py-gutter-xs bg-light-primary text-light-on-primary rounded-xs font-label text-label-sm uppercase">Accept</button>
+              </div>
+            </div>
+
+            <!-- Verified Item 1 -->
+            <div class="detected-row p-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-xs flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm uppercase text-success" data-design-text-token="label-sm">Room Label · 98%</span>
+                <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">RM-101</span>
+              </div>
+              <div class="grid grid-cols-2 gap-gutter-xs">
+                <input type="text" aria-label="Room label" value="Great Room" class="px-gutter-sm py-gutter-xs bg-white border border-light-outline-variant rounded-xs font-body text-body-sm text-light-on-surface focus:ring-0">
+                <input type="text" aria-label="Room area" value="64.2 m²" class="px-gutter-sm py-gutter-xs bg-white border border-light-outline-variant rounded-xs font-mono text-mono-sm text-light-on-surface focus:ring-0">
+              </div>
+            </div>
+
+            <!-- Verified Item 2 -->
+            <div class="detected-row p-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-xs flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm uppercase text-success" data-design-text-token="label-sm">Door &amp; Symbol · 97%</span>
+                <span class="font-mono text-mono-sm text-light-outline" data-design-text-token="mono-sm">D-101 / ST-101</span>
+              </div>
+              <div class="grid grid-cols-2 gap-gutter-xs">
+                <input type="text" aria-label="Element label" value="Bronze Pivot Entry Door" class="px-gutter-sm py-gutter-xs bg-white border border-light-outline-variant rounded-xs font-body text-body-sm text-light-on-surface focus:ring-0">
+                <input type="text" aria-label="Opening width" value="1,200 mm" class="px-gutter-sm py-gutter-xs bg-white border border-light-outline-variant rounded-xs font-mono text-mono-sm text-light-on-surface focus:ring-0">
+              </div>
+            </div>
+          </div>
+
+          <!-- Convert Action -->
+          <div class="mt-auto pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+            <button id="btn-convert-model" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm bg-light-primary text-light-on-primary rounded-sm border border-light-primary hover:bg-navy-20 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_fix_high</span>
+              <span class="font-label text-label-lg uppercase" data-design-text-token="label-lg">Convert to Editable Model</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Row: Conversion Progress & Resulting 2D Plan + 3D Preview -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xs p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+          <div>
+            <span class="font-label text-label-sm uppercase text-bronze-40 block" data-design-text-token="label-sm">STEP 03 · MODEL CONVERSION</span>
+            <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Resulting 2D Plan &amp; 3D Preview</h2>
+          </div>
+          <span id="conversion-status-text" class="font-mono text-mono-sm text-success" data-design-text-token="mono-sm">Conversion Complete · 15 Editable BIM Elements Created</span>
+        </div>
+
+        <!-- Conversion Progress Bar -->
+        <div class="w-full h-2 bg-light-surface-container rounded-none overflow-hidden">
+          <div id="conversion-bar" class="h-2 bg-success w-full"></div>
+        </div>
+
+        <!-- Side-by-Side Resulting 2D Plan & 3D Preview -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <!-- Resulting 2D Plan -->
+          <div class="bg-light-surface-container-low border border-light-outline-variant rounded-xs p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md uppercase text-light-on-surface" data-design-text-token="label-md">Resulting 2D Floor Plan</span>
+              <a href="../2d-design-studio/BuildOS2DDesignStudio.html" class="font-label text-label-sm uppercase text-bronze-40 hover:underline">Open in 2D Studio</a>
+            </div>
+            <div class="bg-white border border-light-outline-variant p-gutter-sm">
+              <svg viewBox="0 0 400 180" class="w-full h-36">
+                <rect x="40" y="20" width="320" height="140" fill="#F7F6F2" stroke="#172A35" stroke-width="2"></rect>
+                <line x1="170" y1="20" x2="170" y2="160" stroke="#172A35" stroke-width="1.5"></line>
+                <line x1="170" y1="90" x2="360" y2="90" stroke="#172A35" stroke-width="1.5"></line>
+                <line x1="70" y1="160" x2="150" y2="160" stroke="#B18B60" stroke-width="3"></line>
+                <text x="105" y="95" text-anchor="middle" font-family="Alata, sans-serif" font-size="10" fill="#172A35">GREAT ROOM</text>
+                <text x="265" y="60" text-anchor="middle" font-family="Alata, sans-serif" font-size="10" fill="#172A35">GALLERY</text>
+                <text x="265" y="130" text-anchor="middle" font-family="Alata, sans-serif" font-size="10" fill="#172A35">CULINARY</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Resulting 3D Preview -->
+          <div class="bg-light-surface-container-low border border-light-outline-variant rounded-xs p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md uppercase text-light-on-surface" data-design-text-token="label-md">Generated 3D Building Preview</span>
+              <a href="../3d-building-workspace/BuildOS3DWorkspace.html" class="font-label text-label-sm uppercase text-bronze-40 hover:underline">Open in 3D Workspace</a>
+            </div>
+            <div class="border border-light-outline-variant overflow-hidden bg-white">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCGtTqytLaKX5xPeGkkrBENpaVu4Ks_OzMRE5il_y8vaYh6hqk6DuCpYkqNIePYofC4RBis9WrKlu3JMYlqa86tIto8pxvtqG-KjnaPYKbeWvhuz3HHUdYtUYaxuEMBFZLkvcT_z9Qwa_j3HedWZBDDiUbGfjtJetmteMjaTUUDnb09-efbQ3cb6o9O1X3jxMSad4rncdck_9nizP3S5N-4o9q_PcqEplkqx-T1Ag8Il05Mvvw" alt="Generated 3D model preview from imported blueprint" class="w-full h-40 object-cover" data-stitch-original-src="deab6c61fabaed6c===../../images/bim_3d_cutaway.jpg">
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      let bpZoom = 100;
+      let page = 1;
+      const sheets = ['A-101', 'A-102', 'S-201', 'M-101'];
+
+      document.getElementById('bp-zoom-in').addEventListener('click', () => {
+        bpZoom = Math.min(140, bpZoom + 10);
+        document.getElementById('bp-zoom-val').textContent = bpZoom + '%';
+        document.getElementById('bp-stage').style.transform = 'scale(' + (bpZoom / 100) + ')';
+      });
+      document.getElementById('bp-zoom-out').addEventListener('click', () => {
+        bpZoom = Math.max(70, bpZoom - 10);
+        document.getElementById('bp-zoom-val').textContent = bpZoom + '%';
+        document.getElementById('bp-stage').style.transform = 'scale(' + (bpZoom / 100) + ')';
+      });
+
+      document.getElementById('next-page').addEventListener('click', () => {
+        page = page < 4 ? page + 1 : 1;
+        document.getElementById('page-indicator').textContent = 'Sheet ' + page + ' / 4 · ' + sheets[page - 1];
+      });
+      document.getElementById('prev-page').addEventListener('click', () => {
+        page = page > 1 ? page - 1 : 4;
+        document.getElementById('page-indicator').textContent = 'Sheet ' + page + ' / 4 · ' + sheets[page - 1];
+      });
+
+      // Unsupported format error state demo
+      const errBanner = document.getElementById('upload-error-banner');
+      document.getElementById('simulate-error-btn').addEventListener('click', () => { errBanner.hidden = false; });
+      document.getElementById('dismiss-error').addEventListener('click', () => { errBanner.hidden = true; });
+
+      // File input feedback
+      document.getElementById('file-upload-input').addEventListener('change', (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const ext = f.name.split('.').pop().toLowerCase();
+        if (!['pdf', 'png', 'jpg', 'jpeg', 'dwg', 'dxf', 'ifc'].includes(ext)) {
+          errBanner.hidden = false;
+          return;
+        }
+        errBanner.hidden = true;
+        document.getElementById('upload-filename').textContent = f.name + ' · ' + Math.max(1, Math.round(f.size / 1024)) + ' KB';
+        document.getElementById('upload-pct').textContent = '100% · Verified';
+      });
+
+      // Accept / Reject uncertain element
+      document.querySelectorAll('.accept-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const row = btn.closest('.detected-row');
+          row.className = 'detected-row p-gutter-sm bg-light-surface-container-low border border-success rounded-xs flex flex-col gap-gutter-xs';
+          document.getElementById('review-summary-badge').textContent = '0 UNCERTAIN · 5 READY';
+        });
+      });
+      document.querySelectorAll('.reject-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const row = btn.closest('.detected-row');
+          row.style.opacity = '0.45';
+          document.getElementById('review-summary-badge').textContent = '1 REJECTED · 4 READY';
+        });
+      });
+
+      // Convert trigger
+      document.getElementById('btn-convert-model').addEventListener('click', () => {
+        document.getElementById('conversion-status-text').textContent = 'Conversion Complete · 15 Editable BIM Elements Synced to 2D & 3D';
+      });
+    })();
+  </script>
+
+
+
+</body></html>

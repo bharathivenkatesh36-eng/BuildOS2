@@ -1,0 +1,446 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BUILDOS — Contact &amp; Demo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="88a858289ff0b17f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#172A35',
+        'warm-ivory': '#EAE4D8',
+        'muted-bronze': '#B18B60',
+        'soft-stone': '#F7F6F2',
+        'charcoal': '#252B2E',
+        'white': '#FFFFFF',
+        'navy-90': '#D1E5F4',
+        'navy-20': '#20333E',
+        'navy-10': '#0A1E28',
+        'bronze-30': '#5E411C',
+        'bronze-40': '#785832',
+        'bronze-80': '#EABF90',
+        'bronze-95': '#FFEEDF',
+        'ivory-95': '#F6F0E4',
+        'success': '#2D5A43',
+        'on-success': '#FFFFFF',
+        'warning': '#785832',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#172A35',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#20333E',
+        'light-on-primary-container': '#EAE4D8',
+        'light-secondary': '#B18B60',
+        'light-on-secondary': '#172A35',
+        'light-secondary-container': '#FFEEDF',
+        'light-on-secondary-container': '#452B08',
+        'light-surface': '#F7F6F2',
+        'light-on-surface': '#172A35',
+        'light-surface-variant': '#EAE4D8',
+        'light-on-surface-variant': '#252B2E',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F6F2',
+        'light-surface-container': '#EAE4D8',
+        'light-surface-container-high': '#E3E2DF',
+        'light-surface-container-highest': '#CBC6BA',
+        'light-outline': '#5E5F5C',
+        'light-outline-variant': '#C7C7C3',
+        'light-inverse-surface': '#172A35',
+        'light-inverse-on-surface': '#F7F6F2',
+        'dark-primary': '#EAE4D8',
+        'dark-on-primary': '#172A35',
+        'dark-primary-container': '#20333E',
+        'dark-on-primary-container': '#EAE4D8',
+        'dark-secondary': '#CCA477',
+        'dark-on-secondary': '#2B1700',
+        'dark-secondary-container': '#5E411C',
+        'dark-on-secondary-container': '#FFEEDF',
+        'dark-surface': '#172A35',
+        'dark-on-surface': '#F7F6F2',
+        'dark-surface-variant': '#20333E',
+        'dark-on-surface-variant': '#EAE4D8',
+        'dark-surface-container-lowest': '#0A1E28',
+        'dark-surface-container-low': '#172A35',
+        'dark-surface-container': '#20333E',
+        'dark-surface-container-high': '#252B2E',
+        'dark-surface-container-highest': '#364955',
+        'dark-outline': '#8093A1',
+        'dark-outline-variant': '#364955',
+        'dark-inverse-surface': '#F7F6F2',
+        'dark-inverse-on-surface': '#172A35',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Alata"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Alata"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md': ['44px', { lineHeight: '50px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.8px', fontWeight: '400' }],
+        'label-md': ['11px', { lineHeight: '16px', letterSpacing: '1px', fontWeight: '400' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '1.2px', fontWeight: '400' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Playfair:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Shared Shell Header (Verbatim with Contact Active) -->
+    <header class="sticky top-0 z-40 bg-light-primary text-white border-b border-navy-20">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="#hero" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-muted-bronze">
+          <span class="w-6 h-6 border border-muted-bronze flex items-center justify-center rounded-xs">
+            <span class="w-2.5 h-2.5 bg-muted-bronze block"></span>
+          </span>
+          <span class="font-display text-headline-sm tracking-widest uppercase text-white" data-design-text-token="headline-sm">BUILDOS</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-xl">
+          <a href="#hero" class="font-label text-label-md uppercase text-warm-ivory hover:text-muted-bronze transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Showcase</a>
+          <a href="#hero" class="font-label text-label-md uppercase text-warm-ivory hover:text-muted-bronze transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Platform</a>
+          <a href="#enquiries" class="font-label text-label-md uppercase text-warm-ivory hover:text-muted-bronze transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">Solutions</a>
+          <a href="#enquiries" class="font-label text-label-md uppercase text-warm-ivory hover:text-muted-bronze transition-colors duration-state-change ease-state-change" data-design-text-token="label-md">About Us</a>
+          <a href="#contact-form" class="font-label text-label-md uppercase text-bronze-80 border-b border-muted-bronze pb-gutter-xs" data-design-text-token="label-md">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md">
+          <a href="#contact-form" class="hidden sm:inline-flex items-center justify-center px-gutter-md py-gutter-sm text-white hover:text-bronze-80 transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-md uppercase" data-design-text-token="label-md">Sign In</span>
+          </a>
+          <!-- COMPONENT: button-bronze -->
+          <button class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm bg-light-secondary text-light-on-secondary rounded-sm border border-light-secondary hover:bg-bronze-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white transition-colors duration-state-change ease-state-change" data-component-id="button-bronze" data-component-type="button" data-component-variant="secondary" type="button">
+            <span class="font-label text-label-lg uppercase" data-design-text-token="label-lg">Get Started</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Hero with Architectural Background Photography & Minimal Overlay -->
+      <section id="hero" class="relative bg-light-primary text-white overflow-hidden border-b border-navy-20">
+        <div class="relative min-h-[420px] flex items-end">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDx7aamgvjfGtcJDf4r1UoV0789ZXdHIxvD5WJlQkq9VkUIX5inDEifrd4F6vki4PkPxXZW5z3nud9ogQfCExYZ-rRUgJLQOFB1adYBNTDNWRG8u5P1FMSQCMFqvg6SQrDr6JH11OKBy4GQeMuak1qfozX_dOo6n7zjeeArAUzu4ygHnPRx_5lZFga_nf9TvwyHhxpy4hivFmVcCc-SeqA-G3VNYdd63w1RLisyBVofATOXdsoYLF57dw" alt="Contemporary travertine and bronze architectural pavilion at golden hour" class="absolute inset-0 w-full h-full object-cover object-center" data-stitch-original-src="ded44047d1b1a69e===../../images/portfolio_pavilion.jpg">
+          <div class="absolute inset-0 bg-deep-navy/75"></div>
+
+          <div class="relative z-10 w-full max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin py-section">
+            <div class="max-w-3xl flex flex-col gap-gutter-md">
+              <span class="font-label text-label-md uppercase text-bronze-80" data-design-text-token="label-md">CONTACT &amp; DEMONSTRATIONS</span>
+              <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-white text-balance" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg">Let&#39;s Build Something Extraordinary.</h1>
+              <p class="font-body text-body-lg text-warm-ivory max-w-prose text-pretty" data-design-text-token="body-lg">
+                Connect with our architectural technology specialists to schedule a private platform demonstration, discuss enterprise studio deployment, or explore academic partnerships.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Contact Form & Separate Information Sections -->
+      <section class="bg-light-surface py-section">
+        <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+            <!-- Left Column: Accessible Contact & Demo Request Form -->
+            <div id="contact-form" class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-xs p-gutter-lg lg:p-gutter-xl">
+              <div class="border-b border-light-outline-variant pb-gutter-md mb-gutter-lg flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md uppercase text-bronze-40" data-design-text-token="label-md">DIRECT ENQUIRY</span>
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Request a Studio Demonstration</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Share your project discipline and team scope so we can tailor your walkthrough.
+                </p>
+              </div>
+
+              <form id="buildos-enquiry-form" class="flex flex-col gap-gutter-lg" novalidate>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="full-name" class="font-label text-label-md uppercase text-light-on-surface" data-design-text-token="label-md">
+                      Full name <span class="text-bronze-40" aria-hidden="true">*</span>
+                    </label>
+                    <input id="full-name" name="fullName" type="text" required placeholder="Elena Rostova" class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-xs font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+                  </div>
+
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="work-email" class="font-label text-label-md uppercase text-light-on-surface" data-design-text-token="label-md">
+                      Work email <span class="text-bronze-40" aria-hidden="true">*</span>
+                    </label>
+                    <input id="work-email" name="workEmail" type="email" required placeholder="name@studio-domain.com" class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-xs font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="company" class="font-label text-label-md uppercase text-light-on-surface" data-design-text-token="label-md">
+                      Company or organization
+                    </label>
+                    <input id="company" name="company" type="text" placeholder="Studio / Engineering Practice" class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-xs font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+                  </div>
+
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="professional-role" class="font-label text-label-md uppercase text-light-on-surface" data-design-text-token="label-md">
+                      Professional role
+                    </label>
+                    <select id="professional-role" name="professionalRole" class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-xs font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+                      <option value="architect">Architect / Principal</option>
+                      <option value="structural">Structural Engineer</option>
+                      <option value="electrical">Electrical Engineer</option>
+                      <option value="plumbing">Plumbing / MEP Engineer</option>
+                      <option value="interior">Interior Designer</option>
+                      <option value="construction">Construction Manager</option>
+                      <option value="client">Property Owner / Client</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="enquiry-type" class="font-label text-label-md uppercase text-light-on-surface" data-design-text-token="label-md">
+                    Enquiry type
+                  </label>
+                  <select id="enquiry-type" name="enquiryType" class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-xs font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+                    <option value="demo">Product Demonstration</option>
+                    <option value="enterprise">Enterprise Partnership</option>
+                    <option value="educational">Educational Partnership</option>
+                    <option value="general">General Enquiry</option>
+                  </select>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="message" class="font-label text-label-md uppercase text-light-on-surface" data-design-text-token="label-md">
+                    Message
+                  </label>
+                  <textarea id="message" name="message" rows="5" placeholder="Describe your upcoming architectural or engineering project, team size, and coordination goals..." class="w-full px-gutter-md py-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-xs font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"></textarea>
+                </div>
+
+                <div class="pt-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+                  <span class="font-body text-body-sm text-light-outline" data-design-text-token="body-sm">
+                    Typically responded to within one business day.
+                  </span>
+                  <!-- COMPONENT: button-primary -->
+                  <button class="inline-flex items-center justify-center px-gutter-xl py-gutter-sm bg-light-primary text-light-on-primary rounded-sm border border-light-primary hover:bg-navy-20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-muted-bronze transition-colors duration-state-change ease-state-change" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit">
+                    <span class="font-label text-label-lg uppercase" data-design-text-token="label-lg">Request a Demo</span>
+                  </button>
+                </div>
+
+                <!-- Accessible Confirmation Banner (Hidden until submit) -->
+                <div id="form-confirmation" hidden class="p-gutter-md bg-light-surface-container-low border border-success rounded-xs flex items-start gap-gutter-sm" role="status" aria-live="polite">
+                  <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">check_circle</span>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-md uppercase text-success" data-design-text-token="label-md">Enquiry Received</span>
+                    <p class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">
+                      Thank you. A BUILDOS specialist will follow up with proposed demonstration times.
+                    </p>
+                  </div>
+                </div>
+              </form>
+            </div>
+
+            <!-- Right Column: Separate Information Sections & Contact Placeholders -->
+            <div id="enquiries" class="lg:col-span-5 flex flex-col gap-gutter-lg">
+
+              <!-- 1. General Enquiries -->
+              <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xs p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-mono-sm text-bronze-40 uppercase" data-design-text-token="mono-sm">01 · GENERAL</span>
+                  <span class="material-symbols-outlined text-[18px] text-light-on-surface" aria-hidden="true">mail</span>
+                </div>
+                <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">General Enquiries</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Questions regarding BUILDOS capabilities, licensing structure, or media requests.
+                </p>
+                <span class="font-mono text-mono-sm text-light-on-surface pt-gutter-xs border-t border-light-outline-variant" data-design-text-token="mono-sm">
+                  [General Enquiry Email Placeholder]
+                </span>
+              </section>
+
+              <!-- 2. Enterprise Partnerships -->
+              <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xs p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-mono-sm text-bronze-40 uppercase" data-design-text-token="mono-sm">02 · ENTERPRISE</span>
+                  <span class="material-symbols-outlined text-[18px] text-light-on-surface" aria-hidden="true">domain</span>
+                </div>
+                <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Enterprise Partnerships</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Multi-studio deployments, custom BIM standards, and dedicated infrastructure for architecture and engineering firms.
+                </p>
+                <span class="font-mono text-mono-sm text-light-on-surface pt-gutter-xs border-t border-light-outline-variant" data-design-text-token="mono-sm">
+                  [Enterprise Partnerships Email Placeholder]
+                </span>
+              </section>
+
+              <!-- 3. Educational Partnerships -->
+              <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xs p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-mono-sm text-bronze-40 uppercase" data-design-text-token="mono-sm">03 · ACADEMIC</span>
+                  <span class="material-symbols-outlined text-[18px] text-light-on-surface" aria-hidden="true">school</span>
+                </div>
+                <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Educational Partnerships</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Studio seats and curriculum support for accredited schools of architecture, civil engineering, and construction.
+                </p>
+                <span class="font-mono text-mono-sm text-light-on-surface pt-gutter-xs border-t border-light-outline-variant" data-design-text-token="mono-sm">
+                  [Academic Program Email Placeholder]
+                </span>
+              </section>
+
+              <!-- 4. Product Demonstrations -->
+              <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xs p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-mono-sm text-bronze-40 uppercase" data-design-text-token="mono-sm">04 · WALKTHROUGH</span>
+                  <span class="material-symbols-outlined text-[18px] text-light-on-surface" aria-hidden="true">co_present</span>
+                </div>
+                <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Product Demonstrations</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Live technical sessions covering 2D drafting, 3D clash detection, and client finish-approval workflows.
+                </p>
+                <span class="font-mono text-mono-sm text-light-on-surface pt-gutter-xs border-t border-light-outline-variant" data-design-text-token="mono-sm">
+                  [Demo Scheduling Link Placeholder]
+                </span>
+              </section>
+
+              <!-- Office & Direct Contact Placeholders -->
+              <section class="bg-light-surface-container border border-light-outline-variant rounded-xs p-gutter-lg flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-sm uppercase text-bronze-30" data-design-text-token="label-sm">STUDIO CONTACT DETAILS</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">[Studio Street Address Placeholder]</span>
+                  <span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">[City, Region &amp; Postal Code Placeholder]</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">[Direct Telephone Placeholder]</span>
+                </div>
+              </section>
+
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Refined Deep Navy Footer (Verbatim Shell) -->
+    <footer class="bg-light-primary text-light-on-primary border-t border-navy-20">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin py-section">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-navy-20">
+          <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-5 h-5 border border-muted-bronze flex items-center justify-center rounded-xs">
+                <span class="w-2 h-2 bg-muted-bronze block"></span>
+              </span>
+              <span class="font-display text-headline-sm tracking-widest uppercase text-white" data-design-text-token="headline-sm">BUILDOS</span>
+            </div>
+            <p class="font-body text-body-sm text-warm-ivory max-w-xs text-pretty" data-design-text-token="body-sm">
+              Collaborative building design technology connecting architects, engineers, builders, and clients through one shared model.
+            </p>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase text-bronze-80" data-design-text-token="label-sm">Platform</span>
+            <a href="#contact-form" class="font-body text-body-sm text-warm-ivory hover:text-white transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">2D Design Studio</a>
+            <a href="#contact-form" class="font-body text-body-sm text-warm-ivory hover:text-white transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">3D Building Workspace</a>
+            <a href="#contact-form" class="font-body text-body-sm text-warm-ivory hover:text-white transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">AI Building Assistant</a>
+            <a href="#contact-form" class="font-body text-body-sm text-warm-ivory hover:text-white transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">Project Management</a>
+          </div>
+
+          <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase text-bronze-80" data-design-text-token="label-sm">Solutions</span>
+            <a href="#enquiries" class="font-body text-body-sm text-warm-ivory hover:text-white transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">Architecture Studios</a>
+            <a href="#enquiries" class="font-body text-body-sm text-warm-ivory hover:text-white transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">Structural &amp; MEP Teams</a>
+            <a href="#enquiries" class="font-body text-body-sm text-warm-ivory hover:text-white transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">Luxury Builders</a>
+            <a href="#enquiries" class="font-body text-body-sm text-warm-ivory hover:text-white transition-colors duration-state-change ease-state-change" data-design-text-token="body-sm">Property Clients</a>
+          </div>
+
+          <div class="md:col-span-2 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase text-bronze-80" data-design-text-token="label-sm">Contact</span>
+            <span class="font-mono text-mono-sm text-warm-ivory" data-design-text-token="mono-sm">[Contact Email Placeholder]</span>
+            <span class="font-body text-body-sm text-warm-ivory" data-design-text-token="body-sm">[Office Location Placeholder]</span>
+            <div class="flex items-center gap-gutter-md pt-gutter-xs">
+              <a href="#enquiries" class="font-label text-label-sm uppercase text-bronze-80 hover:text-white transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">LinkedIn</a>
+              <a href="#enquiries" class="font-label text-label-sm uppercase text-bronze-80 hover:text-white transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">Instagram</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm">
+          <span class="font-body text-body-sm text-warm-ivory" data-design-text-token="body-sm">© 2026 BUILDOS Architectural Technologies. All rights reserved.</span>
+          <span class="font-mono text-mono-sm text-bronze-80" data-design-text-token="mono-sm">SHARED BUILDING MODEL · v1.0</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('buildos-enquiry-form');
+      const confirmation = document.getElementById('form-confirmation');
+      if (!form || !confirmation) return;
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        confirmation.hidden = false;
+      });
+    })();
+  </script>
+
+
+
+</body></html>
