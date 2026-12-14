@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450">
+  <rect width="600" height="450" fill="#F7F6F2"/>
+  <rect x="24" y="24" width="552" height="402" fill="none" stroke="#172A35" stroke-opacity="0.14"/>
+  <!-- Monolith Island Isometric Elevation -->
+  <polygon points="100,200 410,145 500,190 190,245" fill="#EAE4D8" stroke="#172A35" stroke-width="1.5"/>
+  <polygon points="100,200 190,245 190,320 100,275" fill="#D5C8B3" stroke="#172A35" stroke-width="1.5"/>
+  <polygon points="190,245 500,190 500,265 190,320" fill="#C4B399" stroke="#172A35" stroke-width="1.5"/>
+  <!-- Integrated Brass Tap & Basin -->
+  <polygon points="245,195 330,180 365,197 280,212" fill="#252B2E"/>
+  <path d="M295 192 L295 156 Q295 144 312 144" fill="none" stroke="#B18B60" stroke-width="4"/>
+  <text x="48" y="388" font-family="monospace" font-size="12" fill="#172A35" font-weight="bold">MONOLITH TRAVERTINE ISLAND · 3600mm</text>
+  <text x="48" y="408" font-family="monospace" font-size="10" fill="#8C6A45">MITERED STONE BLOCK · INTEGRATED BRONZE TAP</text>
+</svg>

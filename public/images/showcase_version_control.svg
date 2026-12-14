@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <rect width="800" height="600" fill="#F7F6F2"/>
+  <rect x="36" y="36" width="728" height="528" fill="#FFFFFF" stroke="#172A35" stroke-opacity="0.16" stroke-width="1.5"/>
+  <text x="68" y="84" font-family="monospace" font-size="12" fill="#B18B60" letter-spacing="2">BIM REVISION GRAPH · BRANCH MAIN / STRUCT-REV-04</text>
+  <line x1="68" y1="104" x2="732" y2="104" stroke="#172A35" stroke-opacity="0.12"/>
+  <!-- Main Branch Spine -->
+  <line x1="120" y1="160" x2="120" y2="490" stroke="#172A35" stroke-width="2.5"/>
+  <!-- Feature Branch Curve -->
+  <path d="M120 220 C190 220 190 260 220 280 L220 370 C220 400 180 420 120 420" fill="none" stroke="#B18B60" stroke-width="2.5"/>
+  <!-- Commit Nodes -->
+  <circle cx="120" cy="160" r="10" fill="#172A35"/>
+  <circle cx="120" cy="220" r="10" fill="#172A35"/>
+  <circle cx="220" cy="285" r="10" fill="#B18B60"/>
+  <circle cx="220" cy="365" r="10" fill="#B18B60"/>
+  <circle cx="120" cy="420" r="11" fill="#172A35" stroke="#B18B60" stroke-width="3"/>
+  <circle cx="120" cy="490" r="10" fill="#172A35"/>
+  <!-- Cards -->
+  <g font-family="monospace">
+    <rect x="270" y="138" width="440" height="52" fill="#F7F6F2" stroke="#172A35" stroke-opacity="0.18"/>
+    <text x="290" y="160" font-size="12" fill="#172A35" font-weight="bold">v4.2 · Structural Slab Optimization (-14% Steel)</text>
+    <text x="290" y="178" font-size="10" fill="#8C6A45">SIGNED BY D. KIM · 18 ELEMENTS MODIFIED</text>
+
+    <rect x="270" y="260" width="440" height="58" fill="#EAE4D8" fill-opacity="0.55" stroke="#B18B60"/>
+    <text x="290" y="284" font-size="12" fill="#172A35" font-weight="bold">branch: mep-duct-reroute · CL-204 Resolved</text>
+    <text x="290" y="303" font-size="10" fill="#252B2E">+320mm CLEARANCE ABOVE LEVEL 02 BEAM W24x68</text>
+
+    <rect x="270" y="394" width="440" height="58" fill="#172A35"/>
+    <text x="290" y="418" font-size="12" fill="#EAE4D8" font-weight="bold">v4.3 MERGED · Milestone Ready for Client Sign-Off</text>
+    <text x="290" y="437" font-size="10" fill="#B18B60">SHA 9F42C8 · ZERO HARD CLASHES · IFC 4.3 VERIFIED</text>
+  </g>
+</svg>

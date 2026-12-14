@@ -20,17 +20,24 @@ export default defineConfig(() => {
             return;
           }
           const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
-          const distAssets = path.resolve(distDir, 'src/assets');
-          if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
-            fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          if (!fs.existsSync(distDir)) {
+            return;
+          }
+          const pairs: Array<[string, string]> = [
+            [path.resolve(__dirname, 'src/assets'), path.resolve(distDir, 'src/assets')],
+            [path.resolve(__dirname, 'frontend/src/assets'), path.resolve(distDir, 'frontend/src/assets')],
+          ];
+          for (const [fromDir, toDir] of pairs) {
+            if (fs.existsSync(fromDir)) {
+              fs.cpSync(fromDir, toDir, {recursive: true, force: true});
+            }
           }
         },
       },
     ],
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(__dirname, 'frontend'),
       },
     },
     server: {

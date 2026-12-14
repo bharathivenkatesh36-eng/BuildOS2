@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450">
+  <rect width="600" height="450" fill="#EAE4D8"/>
+  <rect x="70" y="60" width="460" height="290" fill="#DFD5C3" stroke="#B18B60" stroke-width="1.5"/>
+  <!-- Travertine Natural Veining -->
+  <path d="M70 110 Q210 100 320 118 T530 108" fill="none" stroke="#C4B49A" stroke-width="3"/>
+  <path d="M70 162 Q180 175 340 155 T530 168" fill="none" stroke="#B8A487" stroke-width="2"/>
+  <path d="M70 218 Q250 205 390 225 T530 215" fill="none" stroke="#C9B99F" stroke-width="4"/>
+  <path d="M70 278 Q190 290 360 272 T530 284" fill="none" stroke="#B18B60" stroke-opacity="0.45" stroke-width="2"/>
+  <rect x="400" y="304" width="110" height="28" fill="#172A35"/>
+  <text x="455" y="322" text-anchor="middle" font-family="monospace" font-size="10" fill="#EAE4D8">20mm HONED</text>
+  <text x="70" y="388" font-family="monospace" font-size="12" fill="#172A35" font-weight="bold">ROMAN TRAVERTINE · NAVONA VEIN-CUT</text>
+  <text x="70" y="408" font-family="monospace" font-size="10" fill="#8C6A45">2400 × 1200 × 20mm · HONED &amp; UNFILLED</text>
+</svg>
