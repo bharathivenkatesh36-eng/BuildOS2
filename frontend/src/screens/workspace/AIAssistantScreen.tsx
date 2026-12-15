@@ -7,7 +7,9 @@ import type { ConstructionPhaseId, LayerId } from '../../cad/types';
 import { AppShell } from '../../components/AppShell';
 import { ThreeBIMViewport } from '../../components/ThreeBIMViewport';
 import { useBuildOS } from '../../context/BuildOSContext';
+import { useVersionControlStore } from '../../engines/version-control/vcStore';
 import { AssistantMessage, ProposedRoutePayload, ScreenRoute } from '../../types/buildos';
+import { useProjectEstimationData } from '../../workspaces/quantity-cost/estimationWorkspaceHooks';
 
 interface ThreadPreset {
   id: string;
@@ -105,6 +107,7 @@ const SUGGESTED_PROMPTS = [
   'Propose a supply HVAC duct route avoiding structural columns on Level 01.',
   'Summarize active 3D geometry clashes and how to resolve them.',
   'Estimate structural concrete, steel, and MEP route quantities.',
+  'Review current Total Development Cost, pending rates, and value-engineering options.',
 ];
 
 function isRectangularSystem(sys: ProposedRoutePayload['systemType']): boolean {
@@ -130,7 +133,9 @@ export const AIAssistantScreen: React.FC = () => {
   useBuildingStore((s) => s.modelsByProject[s.activeProjectId]);
 
   const model = getActiveModel();
+  const vcState = useVersionControlStore((s) => s.statesByProject[activeProject.id]);
   const takeoff = useMemo(() => computeModelTakeoff(model), [model]);
+  const qsData = useProjectEstimationData();
   const clashes = model.clashes || [];
   const openClashes = clashes.filter((c) => c.status !== 'Resolved');
 
@@ -173,8 +178,21 @@ export const AIAssistantScreen: React.FC = () => {
       .map((c) => `${c.id}[${c.severity}]: ${c.elementAName} vs ${c.elementBName} @${c.gridRef}`)
       .join('; ');
 
+    const activeBranch = vcState?.branches.find((b) => b.id === vcState.activeBranchId);
+    const pendingReviews = (vcState?.reviews || []).filter((r) => r.status === 'Pending Review');
+    const openCrs = (vcState?.changeRequests || []).filter(
+      (c) => c.status !== 'Approved' && c.status !== 'Implemented' && c.status !== 'Rejected'
+    );
+    const vcLine = vcState
+      ? `Version Control: Branch="${activeBranch?.name || 'Main Design'}" (${activeBranch?.isoState || 'WIP'}), Revisions=${vcState.revisions.length}, PendingReviews=${pendingReviews.length}, OpenCRs=${openCrs.map((c) => `${c.id}:${c.status}`).join(', ') || 'none'}`
+      : 'Version Control: Main Design (WIP)';
+
+    const qsLine = `QS Estimation (${qsData.estState.setup.city}, ${qsData.estState.setup.currency}): TotalDevCost=${qsData.formatMoney(qsData.costPlan.totalDevelopmentCost)}, DirectCost=${qsData.formatMoney(qsData.costPlan.directConstructionCost)}, Maturity="${qsData.quality.maturityLevel}", RateCoverage=${qsData.quality.rateCoveragePct}% (Pending=${qsData.quality.pendingRateItemsCount}), Readiness=${qsData.takeoff.quality.readinessScore}%, ProcurementPackages=${qsData.procurementRows.length}`;
+
     return [
       `Project: ${activeProject.name} (${activeProject.id}) · Rev: ${activeProject.revision}`,
+      vcLine,
+      qsLine,
       `Floors (${model.floors.length}): ${model.floors.map((f) => `${f.name}@z=${f.elevationMm}mm`).join(', ')}`,
       `Totals: GFA=${takeoff.grossFloorAreaSqM}m², Walls=${model.walls.length} (${takeoff.wallSurfaceAreaSqM}m²), Doors=${takeoff.doorCount}, Windows=${takeoff.windowCount}, Concrete=${takeoff.concreteVolumeM3}m³, Rebar=${takeoff.rebarWeightKg}kg, Steel=${takeoff.steelWeightTons}t, Pipe=${takeoff.plumbingPipeM}m, Duct=${takeoff.hvacDuctLengthM}m, Conduit/Tray=${(takeoff.electricalConduitM + takeoff.cableTrayM).toFixed(1)}m, EstCost=$${takeoff.totalEstimatedCostUsd.toLocaleString()}`,
       `Rooms (${model.rooms.length}): ${roomsStr || 'none'}`,
@@ -185,7 +203,7 @@ export const AIAssistantScreen: React.FC = () => {
     ]
       .join('\n')
       .slice(0, 7500);
-  }, [activeProject.id, activeProject.name, activeProject.revision, model, openClashes, takeoff]);
+  }, [activeProject.id, activeProject.name, activeProject.revision, model, openClashes, qsData, takeoff, vcState]);
 
   function resolveRefTarget(refLabel: string): ScreenRoute {
     if (refLabel.startsWith('CL-')) return 'clash-detection';

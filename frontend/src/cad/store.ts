@@ -97,7 +97,16 @@ export function hydrateModel(raw: CanonicalBuildingModel): CanonicalBuildingMode
       slabSoffitMm: 3400,
       showZones: true,
     },
-    clashes: raw.clashes || [],
+    clashes: (() => {
+      const seenIds = new Set<string>();
+      const deduped: DetectedClash[] = [];
+      for (const cl of raw.clashes || []) {
+        if (!cl?.id || seenIds.has(cl.id)) continue;
+        seenIds.add(cl.id);
+        deduped.push(cl);
+      }
+      return deduped;
+    })(),
     clashClearanceMm: raw.clashClearanceMm ?? 50,
     clashRules:
       raw.clashRules ||
@@ -220,6 +229,7 @@ export interface BuildingModelStore {
     options?: { isEmptyModel?: boolean; unitMode?: 'metric' | 'imperial' }
   ) => CanonicalBuildingModel;
   getActiveModel: () => CanonicalBuildingModel;
+  replaceActiveModelForBranch: (model: CanonicalBuildingModel, label?: string) => void;
 
   setWorkspaceMode: (mode: WorkspaceViewMode) => void;
   setActiveTool: (tool: ToolId) => void;
@@ -528,12 +538,32 @@ export const useBuildingStore = create<BuildingModelStore>((set, get) => {
           isolatedIds: null,
         });
       }
-      return state.modelsByProject[projectId] || initialDefaultModel;
+      return get().modelsByProject[projectId] || initialDefaultModel;
     },
 
     getActiveModel: () => {
       const state = get();
       return state.modelsByProject[state.activeProjectId] || initialDefaultModel;
+    },
+
+    replaceActiveModelForBranch: (incomingModel, label) => {
+      const state = get();
+      const pid = incomingModel.projectId || state.activeProjectId;
+      const hydrated = hydrateModel(JSON.parse(JSON.stringify(incomingModel)) as CanonicalBuildingModel);
+      const nextModels = { ...state.modelsByProject, [pid]: hydrated };
+      set({
+        modelsByProject: nextModels,
+        historyByProject: {
+          ...state.historyByProject,
+          [pid]: { undoStack: [], redoStack: [] },
+        },
+        lastClashRunSummary: hydrated.lastClashRun || null,
+        selectedIds: hydrated.walls[0] ? [hydrated.walls[0].id] : [],
+        activeClashId: hydrated.clashes[0]?.id || null,
+        isolatedIds: null,
+        lastSavedAt: label ? `Branch · ${label}` : 'Branch Switched',
+      });
+      flushPersistNow(nextModels, state.materialOverrides);
     },
 
     setWorkspaceMode: (mode) => set({ workspaceMode: mode }),

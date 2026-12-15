@@ -1,6 +1,8 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { useBuildingStore } from '../cad/store';
 import { useBuildOS } from '../context/BuildOSContext';
 import { ALL_USER_ROLES, ORGANIZATIONS, ROLE_PERMISSIONS } from '../data/part2Data';
+import { useVersionControlStore } from '../engines/version-control/vcStore';
 import { ScreenRoute } from '../types/buildos';
 import { BrandLogo } from './PublicChrome';
 import { OfflineBanner, PermissionDeniedView } from './UXPrimitives';
@@ -127,8 +129,25 @@ export const AppShell: React.FC<{
   const [notifOpen, setNotifOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
 
+  const activeBimModel = useBuildingStore((s) => s.modelsByProject[activeProject.id]);
+  const ensureProjectVC = useVersionControlStore((s) => s.ensureProjectVC);
+  const vcState = useVersionControlStore((s) => s.statesByProject[activeProject.id]);
+
+  useEffect(() => {
+    if (activeBimModel) {
+      ensureProjectVC(activeProject.id, activeBimModel, user.name || 'Elena Vance, AIA');
+    }
+  }, [activeProject.id, activeBimModel, ensureProjectVC, user.name]);
+
+  const activeBranch = vcState?.branches.find((b) => b.id === vcState.activeBranchId);
+
+  const visibleNotifications = useMemo(() => {
+    const allowed = ROLE_PERMISSIONS[activeRole].allowedRoutes;
+    return notifications.filter((n) => allowed.includes(n.targetRoute));
+  }, [notifications, activeRole]);
+
   const openClashesCount = unifiedClashes.filter((c) => c.status !== 'Resolved').length;
-  const unreadCount = notifications.filter((n) => n.unread).length;
+  const unreadCount = visibleNotifications.filter((n) => n.unread).length;
   const routeMeta = ROUTE_TITLES[route] || { section: 'Workspace', title: 'BUILDOS' };
 
   const visibleGroups = useMemo(() => {
@@ -154,30 +173,37 @@ export const AppShell: React.FC<{
           setSearchQuery('');
         },
       }));
-    const projMatches = projects
-      .filter(
-        (p) =>
-          p.name.toLowerCase().includes(q) ||
-          p.location.toLowerCase().includes(q) ||
-          p.id.toLowerCase().includes(q)
-      )
-      .map((p) => ({
-        kind: 'Project',
-        label: p.name,
-        meta: `${p.location} · ${p.revision}`,
-        onSelect: () => {
-          setActiveProjectId(p.id);
-          navigate('project-overview');
-          setSearchQuery('');
-        },
-      }));
+    const projMatches =
+      activeRole === 'Customer'
+        ? []
+        : projects
+            .filter(
+              (p) =>
+                p.name.toLowerCase().includes(q) ||
+                p.location.toLowerCase().includes(q) ||
+                p.id.toLowerCase().includes(q)
+            )
+            .map((p) => ({
+              kind: 'Project',
+              label: p.name,
+              meta: `${p.location} · ${p.revision}`,
+              onSelect: () => {
+                setActiveProjectId(p.id);
+                navigate('project-overview');
+                setSearchQuery('');
+              },
+            }));
     return [...modMatches, ...projMatches].slice(0, 7);
   }, [searchQuery, activeRole, projects, navigate, setActiveProjectId]);
 
   const authorized = hasAccess(route);
 
   return (
-    <div className="min-h-screen flex bg-soft-stone text-deep-navy">
+    <div
+      className={`${
+        fullBleed ? 'min-h-screen lg:h-screen lg:overflow-hidden' : 'min-h-screen'
+      } flex bg-soft-stone text-deep-navy`}
+    >
       {/* Mobile Sidebar Backdrop */}
       {mobileOpen && (
         <div
@@ -327,9 +353,13 @@ export const AppShell: React.FC<{
       </aside>
 
       {/* Main Content Column */}
-      <div className="flex-1 min-w-0 flex flex-col">
+      <div className="flex-1 min-w-0 min-h-0 flex flex-col">
         {/* Global Workspace Top Bar */}
-        <header className="no-print h-14 bg-white border-b border-light-outline-variant px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-sm sticky top-0 z-30">
+        <header
+          className={`no-print ${
+            fullBleed ? 'h-12' : 'h-14'
+          } bg-white border-b border-light-outline-variant px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-sm sticky top-0 z-30 shrink-0`}
+        >
           <div className="flex items-center gap-gutter-sm min-w-0">
             <button
               type="button"
@@ -478,30 +508,36 @@ export const AppShell: React.FC<{
                     </button>
                   </div>
                   <div className="divide-y divide-light-outline-variant max-h-72 overflow-y-auto">
-                    {notifications.map((n) => (
-                      <button
-                        key={n.id}
-                        type="button"
-                        onClick={() => {
-                          markNotificationRead(n.id);
-                          setNotifOpen(false);
-                          navigate(n.targetRoute);
-                        }}
-                        className={`w-full text-left p-3 hover:bg-soft-stone cursor-pointer ${
-                          n.unread ? 'bg-ivory-95/60' : 'bg-white'
-                        }`}
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-body text-body-sm font-medium text-deep-navy">
-                            {n.title}
-                          </span>
-                          <span className="font-mono text-[10px] text-light-outline shrink-0">
-                            {n.time}
-                          </span>
-                        </div>
-                        <p className="font-body text-body-sm text-charcoal/80 mt-0.5">{n.detail}</p>
-                      </button>
-                    ))}
+                    {visibleNotifications.length === 0 ? (
+                      <div className="p-3 font-body text-body-sm text-light-outline">
+                        No global alerts for your role. Check Client Alerts inside the portal.
+                      </div>
+                    ) : (
+                      visibleNotifications.map((n) => (
+                        <button
+                          key={n.id}
+                          type="button"
+                          onClick={() => {
+                            markNotificationRead(n.id);
+                            setNotifOpen(false);
+                            navigate(n.targetRoute);
+                          }}
+                          className={`w-full text-left p-3 hover:bg-soft-stone cursor-pointer ${
+                            n.unread ? 'bg-ivory-95/60' : 'bg-white'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-body text-body-sm font-medium text-deep-navy">
+                              {n.title}
+                            </span>
+                            <span className="font-mono text-[10px] text-light-outline shrink-0">
+                              {n.time}
+                            </span>
+                          </div>
+                          <p className="font-body text-body-sm text-charcoal/80 mt-0.5">{n.detail}</p>
+                        </button>
+                      ))
+                    )}
                   </div>
                 </div>
               )}
@@ -531,7 +567,11 @@ export const AppShell: React.FC<{
         </header>
 
         {/* Subheader: Back + Breadcrumb + Canonical Model Status Strip */}
-        <div className="no-print bg-ivory-95 border-b border-light-outline-variant px-gutter-md lg:px-gutter-lg py-1.5 flex flex-wrap items-center justify-between gap-2">
+        <div
+          className={`no-print bg-ivory-95 border-b border-light-outline-variant px-gutter-md lg:px-gutter-lg ${
+            fullBleed ? 'py-1' : 'py-1.5'
+          } flex flex-wrap items-center justify-between gap-2 shrink-0`}
+        >
           <div className="flex items-center gap-2 text-body-sm">
             {previousRoute && (
               <button
@@ -555,7 +595,13 @@ export const AppShell: React.FC<{
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-deep-navy">
               <span className="w-1.5 h-1.5 rounded-full bg-success" />
-              SHARED CANONICAL MODEL · {activeProject.name.toUpperCase()} · {activeProject.revision}
+              {activeRole === 'Customer'
+                ? `CLIENT EDITION · ${activeProject.name.toUpperCase()} · ${activeProject.revision}`
+                : `SHARED CANONICAL MODEL · ${activeProject.name.toUpperCase()} · ${activeProject.revision}${
+                    activeBranch
+                      ? ` · BRANCH: ${activeBranch.name.toUpperCase()} (${activeBranch.isoState})`
+                      : ''
+                  }`}
             </span>
           </div>
         </div>
@@ -564,7 +610,11 @@ export const AppShell: React.FC<{
         {offlineMode && <OfflineBanner onRetry={() => setOfflineMode(false)} />}
 
         {/* Main View or RBAC Guard */}
-        <main className={`flex-1 min-w-0 ${fullBleed ? 'flex flex-col' : ''}`}>
+        <main
+          className={`flex-1 min-w-0 min-h-0 ${
+            fullBleed ? 'flex flex-col lg:overflow-hidden' : ''
+          }`}
+        >
           {authorized ? (
             children
           ) : (

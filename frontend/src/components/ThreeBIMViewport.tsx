@@ -25,6 +25,7 @@ import {
 } from '../cad/threeEngine';
 import {
   CameraPresetId,
+  CanonicalBuildingModel,
   DetectedClash,
   LightingPresetId,
   MepRouteNetwork,
@@ -78,6 +79,11 @@ export interface ThreeBIMViewportProps {
   onSelectClash?: (clashId: string) => void;
   maxPhaseOrder?: number;
   compact?: boolean;
+  readOnly?: boolean;
+  modelOverride?: CanonicalBuildingModel;
+  componentColorMap?: Record<string, string>;
+  ghostUncolored?: boolean;
+  focusElementRequest?: { id: string; seq: number } | null;
   onCameraTelemetry?: (label: string) => void;
   onMeasureDistanceMm?: (distMm: number | null) => void;
   onRegisterCapture?: (fn: (() => string | null) | null) => void;
@@ -119,6 +125,13 @@ export const ThreeBIMViewport: React.FC<ThreeBIMViewportProps> = ({
   onSelectClash,
   maxPhaseOrder,
   compact = false,
+  readOnly = false,
+  modelOverride,
+  componentColorMap,
+  ghostUncolored = false,
+  focusElementRequest = null,
+  selectedId,
+  onSelect,
   onCameraTelemetry,
   onMeasureDistanceMm,
   onRegisterCapture,
@@ -137,7 +150,8 @@ export const ThreeBIMViewport: React.FC<ThreeBIMViewportProps> = ({
     moveWallNodes,
   } = useBuildingStore();
 
-  const model = modelsByProject[activeProjectId] || Object.values(modelsByProject)[0];
+  const model = modelOverride || modelsByProject[activeProjectId] || Object.values(modelsByProject)[0];
+  const effectiveSelectedIds = selectedId !== undefined ? (selectedId ? [selectedId] : []) : selectedIds;
   const effectiveRebar = showRebar !== undefined ? showRebar : rebarOverlayVisible;
   const effectivePhaseOrder = maxPhaseOrder !== undefined ? maxPhaseOrder : activePhaseOrder;
   const effectiveClashId = focusClashId !== undefined ? focusClashId : storeClashId;
@@ -145,8 +159,12 @@ export const ThreeBIMViewport: React.FC<ThreeBIMViewportProps> = ({
     isolatedOverrideIds !== undefined ? isolatedOverrideIds : isolatedIds;
 
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const selectedIdsRef = useRef(selectedIds);
-  selectedIdsRef.current = selectedIds;
+  const selectedIdsRef = useRef(effectiveSelectedIds);
+  selectedIdsRef.current = effectiveSelectedIds;
+  const onSelectRef = useRef(onSelect);
+  onSelectRef.current = onSelect;
+  const readOnlyRef = useRef(readOnly);
+  readOnlyRef.current = readOnly;
   const xformToolRef = useRef(xformTool);
   xformToolRef.current = xformTool;
   const walkthroughRef = useRef(walkthrough);
@@ -717,10 +735,18 @@ export const ThreeBIMViewport: React.FC<ThreeBIMViewportProps> = ({
         }
         const hitId = hits[0].object.userData.bimId as string | undefined;
         if (hitId) {
-          setSelectedIds(e.shiftKey ? [...selectedIdsRef.current, hitId] : [hitId]);
+          if (onSelectRef.current) {
+            onSelectRef.current(hitId);
+          } else {
+            setSelectedIds(e.shiftKey ? [...selectedIdsRef.current, hitId] : [hitId]);
+          }
         }
       } else {
-        setSelectedIds([]);
+        if (onSelectRef.current) {
+          onSelectRef.current('');
+        } else {
+          setSelectedIds([]);
+        }
       }
     };
 
@@ -1072,7 +1098,7 @@ export const ThreeBIMViewport: React.FC<ThreeBIMViewportProps> = ({
     proposedRoutePreview,
   ]);
 
-  // Apply non-corrupting clash pair highlight (Component A crimson / Component B sky blue) & ghosting
+  // Apply non-corrupting clash pair highlight OR revision diff componentColorMap & ghosting
   useEffect(() => {
     const eng = engineRef.current;
     if (!eng) return;
@@ -1083,31 +1109,34 @@ export const ThreeBIMViewport: React.FC<ThreeBIMViewportProps> = ({
     });
     tempMatOverridesRef.current.clear();
 
-    if (!highlightPair && !ghostNonHighlighted) {
+    const hasColorMap = Boolean(componentColorMap && Object.keys(componentColorMap).length > 0);
+    if (!highlightPair && !ghostNonHighlighted && !hasColorMap && !ghostUncolored) {
       eng.requestRender();
       return;
     }
 
     const tintMaterial = (
       base: THREE.Material,
-      mode: 'a' | 'b' | 'ghost'
+      colorHex: string | null,
+      ghost: boolean
     ): THREE.Material => {
       const cloned = base.clone();
-      if (mode === 'ghost') {
+      if (ghost) {
         cloned.transparent = true;
         cloned.opacity = 0.16;
         cloned.depthWrite = false;
-      } else {
+      } else if (colorHex) {
         cloned.transparent = false;
         cloned.opacity = 1;
         cloned.depthWrite = true;
         if ('emissive' in cloned && cloned.emissive instanceof THREE.Color) {
-          cloned.emissive.set(mode === 'a' ? '#DC2626' : '#0284C7');
+          cloned.emissive.set(colorHex);
           if ('emissiveIntensity' in cloned) {
-            (cloned as THREE.MeshStandardMaterial).emissiveIntensity = 0.42;
+            (cloned as THREE.MeshStandardMaterial).emissiveIntensity = 0.48;
           }
-        } else if ('color' in cloned && cloned.color instanceof THREE.Color) {
-          cloned.color.set(mode === 'a' ? '#DC2626' : '#0284C7');
+        }
+        if ('color' in cloned && cloned.color instanceof THREE.Color) {
+          cloned.color.lerp(new THREE.Color(colorHex), 0.55);
         }
       }
       return cloned;
@@ -1116,24 +1145,27 @@ export const ThreeBIMViewport: React.FC<ThreeBIMViewportProps> = ({
     eng.componentNodes.forEach((node) => {
       const isA = highlightPair && node.id === highlightPair.aId;
       const isB = highlightPair && node.id === highlightPair.bId;
-      const mode: 'a' | 'b' | 'ghost' | null = isA
-        ? 'a'
-        : isB
-          ? 'b'
-          : ghostNonHighlighted
-            ? 'ghost'
-            : null;
-      if (!mode) return;
+      const mappedHex = componentColorMap ? componentColorMap[node.id] : undefined;
+
+      let targetHex: string | null = null;
+      let shouldGhost = false;
+
+      if (isA) targetHex = '#DC2626';
+      else if (isB) targetHex = '#0284C7';
+      else if (mappedHex) targetHex = mappedHex;
+      else if (ghostNonHighlighted || (ghostUncolored && hasColorMap)) shouldGhost = true;
+
+      if (!targetHex && !shouldGhost) return;
 
       node.group.traverse((child) => {
         if (!(child instanceof THREE.Mesh)) return;
         const orig = child.material;
         if (Array.isArray(orig)) {
-          const clones = orig.map((m) => tintMaterial(m, mode));
+          const clones = orig.map((m) => tintMaterial(m, targetHex, shouldGhost));
           tempMatOverridesRef.current.set(child, { orig, clones });
           child.material = clones;
         } else if (orig) {
-          const clone = tintMaterial(orig, mode);
+          const clone = tintMaterial(orig, targetHex, shouldGhost);
           tempMatOverridesRef.current.set(child, { orig, clones: [clone] });
           child.material = clone;
         }
@@ -1144,6 +1176,8 @@ export const ThreeBIMViewport: React.FC<ThreeBIMViewportProps> = ({
   }, [
     highlightPair,
     ghostNonHighlighted,
+    componentColorMap,
+    ghostUncolored,
     model,
     effectiveIsolatedIds,
     renderMode,
@@ -1157,7 +1191,7 @@ export const ThreeBIMViewport: React.FC<ThreeBIMViewportProps> = ({
     const eng = engineRef.current;
     if (!eng) return;
 
-    const primaryId = selectedIds[0];
+    const primaryId = effectiveSelectedIds[0];
     let targetObj: THREE.Object3D | null = null;
     if (primaryId) {
       for (const node of eng.componentNodes.values()) {
@@ -1177,6 +1211,7 @@ export const ThreeBIMViewport: React.FC<ThreeBIMViewportProps> = ({
 
     if (
       targetObj &&
+      !readOnly &&
       !walkthrough &&
       (xformTool === 'Move' || xformTool === 'Rotate' || xformTool === 'Scale')
     ) {
@@ -1191,7 +1226,7 @@ export const ThreeBIMViewport: React.FC<ThreeBIMViewportProps> = ({
     }
 
     eng.requestRender();
-  }, [selectedIds, xformTool, walkthrough, model]);
+  }, [effectiveSelectedIds, xformTool, walkthrough, readOnly, model]);
 
   // Sync Section Clipping Plane
   useEffect(() => {
@@ -1344,6 +1379,30 @@ export const ThreeBIMViewport: React.FC<ThreeBIMViewportProps> = ({
     eng.requestRender();
   }, [effectiveClashId, focusClashSeq, model.clashes]);
 
+  // Focus Camera smoothly onto requested element ID (used by Version Control Diff Inspector)
+  useEffect(() => {
+    const eng = engineRef.current;
+    if (!eng || !focusElementRequest || focusElementRequest.seq === 0) return;
+    for (const node of eng.componentNodes.values()) {
+      if (node.id === focusElementRequest.id) {
+        const box = new THREE.Box3().setFromObject(node.group);
+        if (!box.isEmpty()) {
+          const tgt = new THREE.Vector3();
+          box.getCenter(tgt);
+          const size = new THREE.Vector3();
+          box.getSize(size);
+          const dist = Math.max(3.8, size.length() * 1.45);
+          const pos = tgt.clone().add(new THREE.Vector3(dist * 0.72, dist * 0.56, dist * 0.78));
+          eng.camTransition.target.copy(tgt);
+          eng.camTransition.pos.copy(pos);
+          eng.camTransition.active = true;
+          eng.requestRender();
+        }
+        break;
+      }
+    }
+  }, [focusElementRequest]);
+
   // Zoom +/- Command
   useEffect(() => {
     const eng = engineRef.current;
@@ -1368,7 +1427,7 @@ export const ThreeBIMViewport: React.FC<ThreeBIMViewportProps> = ({
   return (
     <div
       ref={containerRef}
-      className={`w-full h-full ${compact ? 'min-h-[210px]' : 'min-h-[460px]'} relative select-none cursor-grab active:cursor-grabbing`}
+      className={`w-full h-full ${compact ? 'min-h-[200px]' : 'min-h-[280px]'} relative select-none cursor-grab active:cursor-grabbing`}
       aria-label={`Interactive Three.js 3D BIM model of ${model.projectName}`}
     />
   );

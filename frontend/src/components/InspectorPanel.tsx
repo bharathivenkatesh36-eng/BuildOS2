@@ -126,9 +126,9 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
   };
 
   return (
-    <aside className="bg-light-surface-container-lowest border-t lg:border-t-0 lg:border-l border-light-outline-variant flex flex-col h-full overflow-hidden">
+    <aside className="bg-light-surface-container-lowest border-t lg:border-t-0 lg:border-l border-light-outline-variant flex flex-col h-full min-h-0 overflow-hidden">
       {/* Inspector Header Tabs */}
-      <div className="px-gutter-md py-gutter-sm border-b border-light-outline-variant flex items-center justify-between gap-2 shrink-0">
+      <div className="px-3 py-1.5 border-b border-light-outline-variant flex items-center justify-between gap-2 shrink-0">
         <div className="inline-flex border border-light-outline-variant rounded-xs overflow-hidden">
           {(['Properties', 'Materials', 'Layers'] as const).map((t) => (
             <button
@@ -153,7 +153,7 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({
       </div>
 
       {/* Scrollable Body */}
-      <div className="p-gutter-md flex flex-col gap-gutter-md overflow-y-auto flex-1">
+      <div className="p-3 flex flex-col gap-2.5 overflow-y-auto flex-1 min-h-0">
         {tab === 'Properties' && (
           <>
             {/* Multi-selection batch inspector */}

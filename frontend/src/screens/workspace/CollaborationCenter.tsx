@@ -1,11 +1,15 @@
-import React, { FormEvent, useState } from 'react';
+import React, { FormEvent, useEffect, useState } from 'react';
+import { useBuildingStore } from '../../cad/store';
 import { AppShell } from '../../components/AppShell';
 import { ImageWithFallback } from '../../components/ImageWithFallback';
 import { EmptyStatePanel } from '../../components/UXPrimitives';
 import { useBuildOS } from '../../context/BuildOSContext';
 import { PART2_IMAGES } from '../../data/part2Data';
+import type { ChangeRequestStatus } from '../../engines/version-control/types';
+import { useVersionControlStore } from '../../engines/version-control/vcStore';
+import { mapUserRoleToReviewRole } from '../../services/versionControlService';
 
-type ReviewStatus = 'Draft' | 'Submitted' | 'In review' | 'Approved' | 'Rejected';
+type ReviewStatus = ChangeRequestStatus;
 
 interface ChangeRequest {
   id: string;
@@ -31,39 +35,6 @@ interface ThreadItem {
   attachment?: string;
   reply?: { author: string; text: string };
 }
-
-const INITIAL_CRS: ChangeRequest[] = [
-  {
-    id: 'CR-048',
-    title: 'Increase South Curtain Mullion Depth to 150 mm (WN-101)',
-    reviewer: 'David Kim, PE',
-    status: 'In review',
-  },
-  {
-    id: 'CR-049',
-    title: 'Relocate DALI-2 Lighting Driver Hatch to Utility Soffit',
-    reviewer: 'Elena Vance, AIA',
-    status: 'Submitted',
-  },
-  {
-    id: 'CR-046',
-    title: 'Align Limestone Coursing with W14x90 Grid B-2',
-    reviewer: 'David Kim, PE',
-    status: 'Approved',
-  },
-  {
-    id: 'CR-050',
-    title: 'Upgrade Primary Suite Terrace Guardrail to 19 mm Low-Iron',
-    reviewer: 'Sofia Laurent',
-    status: 'Draft',
-  },
-  {
-    id: 'CR-044',
-    title: 'Reduce Great Room Acoustic Slab Isolation Layer',
-    reviewer: 'Elena Vance, AIA',
-    status: 'Rejected',
-  },
-];
 
 const INITIAL_COLLAB_NOTES: CollabNotification[] = [
   {
@@ -115,19 +86,38 @@ const WORKFLOW_STAGES: Array<'All' | ReviewStatus> = [
   'All',
   'Draft',
   'Submitted',
-  'In review',
+  'In Review',
+  'Clarification Needed',
   'Approved',
+  'Implemented',
   'Rejected',
 ];
 
 export const CollaborationCenter: React.FC = () => {
   const { navigate, activeProject, activeRole, user } = useBuildOS();
 
+  const activeBimModel = useBuildingStore(
+    (s) => s.modelsByProject[activeProject.id] || s.getActiveModel()
+  );
+  const ensureProjectVC = useVersionControlStore((s) => s.ensureProjectVC);
+  const vcState = useVersionControlStore((s) => s.statesByProject[activeProject.id]);
+  const updateChangeRequestStatus = useVersionControlStore((s) => s.updateChangeRequestStatus);
+
+  useEffect(() => {
+    ensureProjectVC(activeProject.id, activeBimModel, user.name || 'Elena Vance, AIA');
+  }, [activeProject.id, activeBimModel, ensureProjectVC, user.name]);
+
   const [workflowFilter, setWorkflowFilter] = useState<'All' | ReviewStatus>('All');
-  const [changeRequests, setChangeRequests] = useState<ChangeRequest[]>(INITIAL_CRS);
   const [notifications, setNotifications] = useState<CollabNotification[]>(INITIAL_COLLAB_NOTES);
   const [threads, setThreads] = useState<ThreadItem[]>(INITIAL_COLLAB_THREADS);
   const [replyInput, setReplyInput] = useState('');
+
+  const changeRequests: ChangeRequest[] = (vcState?.changeRequests || []).map((cr) => ({
+    id: cr.id,
+    title: cr.title,
+    reviewer: cr.assignedReviewer,
+    status: cr.status,
+  }));
 
   const visibleRequests =
     workflowFilter === 'All'
@@ -137,14 +127,24 @@ export const CollaborationCenter: React.FC = () => {
   const unreadCount = notifications.filter((n) => !n.read).length;
 
   function handleApprove(id: string) {
-    setChangeRequests((prev) =>
-      prev.map((cr) => (cr.id === id ? { ...cr, status: 'Approved' } : cr))
+    updateChangeRequestStatus(
+      activeProject.id,
+      id,
+      'Approved',
+      user.name || activeRole,
+      mapUserRoleToReviewRole(activeRole),
+      'Approved via Collaboration Center'
     );
   }
 
   function handleSubmitDraft(id: string) {
-    setChangeRequests((prev) =>
-      prev.map((cr) => (cr.id === id ? { ...cr, status: 'Submitted' } : cr))
+    updateChangeRequestStatus(
+      activeProject.id,
+      id,
+      'Submitted',
+      user.name || activeRole,
+      mapUserRoleToReviewRole(activeRole),
+      'Submitted via Collaboration Center'
     );
   }
 
@@ -175,11 +175,13 @@ export const CollaborationCenter: React.FC = () => {
 
   function getStatusBadgeClass(status: ReviewStatus): string {
     switch (status) {
-      case 'In review':
+      case 'In Review':
+      case 'Clarification Needed':
         return 'px-gutter-xs py-gutter-xs bg-bronze-95 border border-warning rounded-xs font-mono text-mono-sm text-warning';
       case 'Submitted':
         return 'px-gutter-xs py-gutter-xs bg-light-surface-container rounded-xs font-mono text-mono-sm text-light-on-surface';
       case 'Approved':
+      case 'Implemented':
         return 'px-gutter-xs py-gutter-xs bg-light-surface-container-low border border-success rounded-xs font-mono text-mono-sm text-success';
       case 'Rejected':
         return 'px-gutter-xs py-gutter-xs bg-light-surface-container-low border border-error rounded-xs font-mono text-mono-sm text-error';
@@ -514,7 +516,7 @@ export const CollaborationCenter: React.FC = () => {
                             <span className={getStatusBadgeClass(cr.status)}>{cr.status}</span>
                           </td>
                           <td className="px-gutter-sm py-gutter-sm text-right">
-                            {cr.status === 'In review' || cr.status === 'Submitted' ? (
+                            {cr.status === 'In Review' || cr.status === 'Submitted' || cr.status === 'Clarification Needed' ? (
                               <button
                                 type="button"
                                 onClick={() => handleApprove(cr.id)}
@@ -530,9 +532,9 @@ export const CollaborationCenter: React.FC = () => {
                               >
                                 Submit
                               </button>
-                            ) : cr.status === 'Approved' ? (
-                              <span className="font-mono text-mono-sm text-light-outline">
-                                Signed
+                            ) : cr.status === 'Approved' || cr.status === 'Implemented' ? (
+                              <span className="font-mono text-mono-sm text-success">
+                                {cr.status === 'Implemented' ? 'Revision Linked' : 'Signed'}
                               </span>
                             ) : (
                               <span className="font-mono text-mono-sm text-error">Closed</span>

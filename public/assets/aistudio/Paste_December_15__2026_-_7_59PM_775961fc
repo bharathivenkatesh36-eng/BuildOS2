@@ -1,0 +1,1382 @@
+# BUILDOS – PROFESSIONAL BIM QUANTITY TAKEOFF, QUANTITY SURVEYING & COST ESTIMATION CENTER
+
+## ROLE
+
+Act as a senior Quantity Surveyor, BIM Cost Manager, Construction Estimation Engineer, Civil Engineering Software Architect, BIM Automation Specialist and Senior Frontend Developer.
+
+Transform the existing BUILDOS Quantity and Cost Estimation page into a professional, intelligent, accurate and dynamic construction quantity surveying and cost management platform.
+
+Inspect the existing:
+
+buildos_quantity_and_cost_estimation/code.html
+
+buildos_master_design_system.md
+
+Also inspect the existing:
+- 2D Design Studio.
+- 3D Building Workspace.
+- Engineering Workspace.
+- Clash Detection Center.
+- AI Building Assistant.
+- Version Control Center.
+- Project Reports.
+
+Preserve the existing BuildOS design identity and improve the existing page rather than creating an unrelated application.
+
+IMPORTANT:
+
+The current implementation contains hardcoded quantities, hardcoded material prices, static material breakdowns, fixed floor costs and predefined revision comparisons.
+
+Replace these with real calculation logic and shared project data.
+
+Do not display fabricated construction quantities or market rates as actual results.
+
+This task focuses on the frontend and functional calculation workflows. Backend and MongoDB implementation will be handled separately.
+
+Prepare typed service interfaces for future integration.
+
+---
+
+# PART 1 – PROFESSIONAL QUANTITY SURVEYING WORKSPACE
+
+Transform the existing page into a comprehensive professional estimation environment.
+
+Maintain the current BuildOS visual identity:
+
+- Deep Navy #172A35.
+- Warm Ivory #EAE4D8.
+- Muted Bronze #B18B60.
+- Soft Stone #F7F6F2.
+- Charcoal #252B2E.
+
+Typography:
+- Playfair.
+- Alata.
+- Spline Sans Mono.
+
+Maintain the premium architectural aesthetic.
+
+Improve the information hierarchy and make the page suitable for architects, quantity surveyors, civil engineers, contractors and project managers.
+
+## Main navigation
+
+Create the following workspace tabs:
+
+1. Overview.
+2. Quantity Takeoff.
+3. Bill of Quantities.
+4. Cost Estimation.
+5. Rate Analysis.
+6. Material Planning.
+7. Labour & Equipment.
+8. Cost Optimization.
+9. Revision Comparison.
+10. Actual vs Estimated.
+11. Reports & Exports.
+
+Each section must have functional interactions.
+
+Do not create decorative or inactive navigation elements.
+
+---
+
+# PART 2 – PROJECT ESTIMATION SETUP
+
+Before generating an estimate, allow users to configure the project.
+
+Collect:
+
+- Project name.
+- Project location.
+- Country.
+- State.
+- City.
+- Project type.
+- Building category.
+- Number of floors.
+- Total built-up area.
+- Construction stage.
+- Project start date.
+- Expected completion date.
+- Project currency.
+- Measurement unit system.
+- Applicable rate schedule.
+- Estimate date.
+
+Project categories:
+
+- Residential.
+- Commercial.
+- Industrial.
+- Institutional.
+- Healthcare.
+- Educational.
+- Hospitality.
+- Mixed-use.
+- Infrastructure.
+
+## Indian market configuration
+
+For Indian projects:
+
+- Default currency: INR (₹).
+- Default measurement system: SI metric.
+- Area: m².
+- Volume: m³.
+- Length: m.
+- Weight: kg or tonnes.
+- Count: Nos.
+- Labour: person-day or specified productivity unit.
+
+Support alternative units and currencies for international projects.
+
+Do not assume every Indian project uses the same state schedule of rates.
+
+Select the appropriate state or departmental schedule based on project location and the user's configuration.
+
+Support:
+- CPWD DSR.
+- State PWD Schedule of Rates.
+- Karnataka PWD Schedule of Rates.
+- Project-specific schedules.
+- Custom contractor rates.
+- Supplier quotations.
+- User-defined market rates.
+
+Always identify the edition, effective date, geographical applicability and source of each rate.
+
+---
+
+# PART 3 – REAL BIM-BASED QUANTITY TAKEOFF
+
+THIS IS THE HIGHEST PRIORITY.
+
+Connect the estimation system directly to the shared BUILDOS building model.
+
+Do not create a separate fake building model.
+
+The same building model used by the 2D Design Studio, 3D Building Workspace and Engineering Workspace must supply the estimation data.
+
+Support:
+
+- Architectural geometry.
+- Structural geometry.
+- Electrical components.
+- Plumbing components.
+- HVAC components.
+- Interior components.
+- Site and landscape components.
+
+## A. Architectural quantities
+
+Automatically calculate:
+
+- Built-up floor area.
+- Carpet area where defined.
+- Room-wise area.
+- Wall length.
+- Wall surface area.
+- Wall volume.
+- Partition quantities.
+- Door quantities.
+- Door dimensions.
+- Window quantities.
+- Window dimensions.
+- Glazing area.
+- Floor finish area.
+- Ceiling area.
+- Roof area.
+- Staircase quantities.
+- Railing quantities.
+- Skirting length.
+- Plaster area.
+- Painting area.
+- Waterproofing area.
+
+Account for openings and deductions according to the selected measurement standard.
+
+Distinguish gross and net quantities.
+
+## B. Structural quantities
+
+Calculate:
+
+- Excavation volume.
+- Foundation concrete.
+- Footing concrete.
+- Column concrete.
+- Beam concrete.
+- Slab concrete.
+- Staircase concrete.
+- Reinforcement steel.
+- Structural steel.
+- Formwork area.
+- Masonry quantities.
+- Structural component counts.
+
+For reinforcement:
+
+Support reinforcement schedules where the required bar data exists.
+
+Calculate:
+- Bar diameter.
+- Bar length.
+- Number of bars.
+- Cutting length.
+- Bending allowance according to configured rules.
+- Total bar weight.
+- Reinforcement schedule.
+
+Do not estimate reinforcement steel solely from an arbitrary kg/m³ assumption and label it as a detailed measured quantity.
+
+If reinforcement geometry is unavailable, show it as an approximate allowance.
+
+## C. Electrical quantities
+
+Extract:
+
+- Cable lengths.
+- Conduit lengths.
+- Cable tray lengths.
+- Switch counts.
+- Socket counts.
+- Lighting fixture counts.
+- Distribution boards.
+- Electrical equipment.
+- Accessories.
+- Circuit-related quantities where modeled.
+
+Calculate quantities by floor and electrical system.
+
+## D. Plumbing quantities
+
+Extract:
+
+- Water supply pipe lengths.
+- Drainage pipe lengths.
+- Pipe diameters.
+- Fittings.
+- Valves.
+- Pumps.
+- Sanitary fixtures.
+- Tanks.
+- Plumbing equipment.
+- Connections.
+
+Separate systems and pipe sizes.
+
+## E. HVAC quantities
+
+Extract:
+
+- Duct lengths.
+- Duct surface area.
+- Duct dimensions.
+- Duct fittings.
+- Dampers.
+- Diffusers.
+- Grilles.
+- HVAC equipment.
+- Insulation area.
+- Refrigerant pipe lengths.
+- Supporting components where modeled.
+
+## F. Interior quantities
+
+Extract:
+
+- Flooring.
+- Wall finishes.
+- Ceiling finishes.
+- Paint.
+- Wallpaper.
+- Joinery.
+- Furniture.
+- Cabinetry.
+- Countertops.
+- Doors.
+- Glass partitions.
+- Decorative elements.
+
+## G. Site and landscape quantities
+
+Support:
+
+- Site excavation.
+- Filling.
+- Paving.
+- Driveways.
+- Boundary walls.
+- Landscaping.
+- Drainage.
+- Retaining walls.
+- External lighting.
+- Swimming pools.
+- Outdoor structures.
+
+---
+
+# PART 4 – MEASUREMENT RULE ENGINE
+
+Create a dedicated measurement rules engine.
+
+Use applicable Indian measurement standards, including relevant parts of IS 1200, and allow alternative measurement methods such as RICS NRM where configured.
+
+Each BOQ item must have a defined:
+
+- Measurement method.
+- Unit.
+- Formula.
+- Deduction rules.
+- Inclusion rules.
+- Exclusion rules.
+- Rounding precision.
+- Applicable standard.
+- Standard edition or reference.
+
+Support:
+
+- Length-based calculations.
+- Area-based calculations.
+- Volume-based calculations.
+- Weight-based calculations.
+- Number-based calculations.
+- Composite quantities.
+- Item-based quantities.
+
+Allow project-specific measurement rules.
+
+Important:
+
+Do not apply one universal measurement formula to all construction items.
+
+For example:
+
+Concrete volume:
+Length × Width × Height.
+
+Wall area:
+Measured wall surface area minus applicable openings and deductions.
+
+Flooring:
+Measured net floor area according to the selected measurement rules.
+
+Pipe quantity:
+Actual centerline length, with appropriate treatment of fittings and accessories.
+
+Paint:
+Applicable measured surface area, with the selected coating specification.
+
+Every quantity must be traceable to its underlying geometry or measurement record.
+
+---
+
+# PART 5 – MODEL QUALITY AND QUANTITY VALIDATION
+
+Before generating the final quantity report, inspect the model.
+
+Identify:
+
+- Missing dimensions.
+- Missing component properties.
+- Unclassified elements.
+- Components without material specifications.
+- Duplicate components.
+- Invalid geometry.
+- Missing reinforcement information.
+- Incomplete MEP systems.
+- Missing floor associations.
+- Unconnected engineering components.
+- Unreliable quantity information.
+
+Create a Model Readiness Score.
+
+Classify quantities as:
+
+1. Directly measured from BIM geometry.
+2. Extracted from model quantity properties.
+3. Calculated from supplied dimensions.
+4. Manually entered.
+5. Approximate or assumed.
+6. Not measurable due to missing information.
+
+Display a warning wherever data is incomplete.
+
+Never silently replace missing information with guessed quantities.
+
+---
+
+# PART 6 – DRAWING-BASED QUANTITY TAKEOFF
+
+Not every project will have a complete BIM model.
+
+Support quantity extraction from:
+
+- PDF drawings.
+- CAD drawings.
+- Imported 2D plans.
+- Structural drawings.
+- MEP drawings.
+- Uploaded measurement sheets.
+
+Provide a drawing-based takeoff workspace.
+
+Allow users to:
+
+1. Open a drawing.
+2. Calibrate its scale.
+3. Select measurement units.
+4. Measure distances.
+5. Measure areas.
+6. Calculate volumes using supplied dimensions.
+7. Count components.
+8. Create measurement annotations.
+9. Associate measurements with BOQ items.
+10. Save measurement records.
+
+For scanned drawings, support OCR and AI-assisted interpretation.
+
+Require users to confirm extracted dimensions before they become approved measurement inputs.
+
+Do not treat visual estimates from an uncalibrated image as accurate quantities.
+
+Show the source drawing, page, scale and measurement evidence for every drawing-derived quantity.
+
+---
+
+# PART 7 – PROFESSIONAL BILL OF QUANTITIES
+
+Create a proper BOQ generation workspace.
+
+Organize BOQ items by:
+
+- Work section.
+- Building element.
+- Discipline.
+- Floor.
+- Location.
+- Construction package.
+
+Suggested BOQ sections:
+
+1. Preliminaries.
+2. Site preparation.
+3. Earthwork.
+4. Foundations.
+5. Concrete works.
+6. Reinforcement.
+7. Structural steel.
+8. Masonry.
+9. Roofing.
+10. Doors and windows.
+11. Flooring.
+12. Plastering.
+13. Painting and finishes.
+14. Waterproofing.
+15. Plumbing.
+16. Electrical.
+17. HVAC.
+18. Fire protection.
+19. Interior works.
+20. External works.
+21. Landscaping.
+22. Testing and commissioning.
+
+Each BOQ item must contain:
+
+- Item number.
+- Item code.
+- Description.
+- Specification.
+- Location.
+- Floor.
+- Discipline.
+- Unit.
+- Quantity.
+- Rate.
+- Amount.
+- Measurement reference.
+- Rate source.
+- Notes.
+
+Allow:
+
+- Add item.
+- Edit item.
+- Delete item.
+- Duplicate item.
+- Group items.
+- Reorder items.
+- Add custom items.
+- Import BOQ.
+- Export BOQ.
+- Add measurement sheets.
+- Add item specifications.
+
+Support professional BOQ summaries and detailed measurement sheets.
+
+---
+
+# PART 8 – MATERIAL RATE DATABASE
+
+Create a searchable material and construction rate database.
+
+Categories:
+
+- Cement.
+- Steel.
+- Sand.
+- Aggregate.
+- Concrete.
+- Bricks.
+- Blocks.
+- Timber.
+- Glass.
+- Aluminium.
+- Tiles.
+- Flooring.
+- Paint.
+- Waterproofing.
+- Electrical materials.
+- Plumbing materials.
+- HVAC materials.
+- Finishing materials.
+
+Each rate record must contain:
+
+- Material name.
+- Material specification.
+- Brand or grade where applicable.
+- Unit.
+- Unit rate.
+- Currency.
+- Supplier.
+- Location.
+- Source.
+- Effective date.
+- Last updated date.
+- Tax inclusion status.
+- Delivery inclusion status.
+- Rate validity.
+- Supporting quotation or document.
+
+Support:
+
+- Official schedule rates.
+- Supplier quotations.
+- Contractor rates.
+- Manually entered market rates.
+- Historical rates.
+
+Never invent live market prices.
+
+When a rate is unavailable, request a user input or clearly mark it as missing.
+
+Allow importing supplier price lists and quotations.
+
+Provide a rate comparison interface.
+
+---
+
+# PART 9 – RATE ANALYSIS ENGINE
+
+Create a proper construction rate analysis module.
+
+For each work item, calculate the unit rate using a transparent resource breakdown.
+
+Possible components:
+
+1. Material cost.
+2. Labour cost.
+3. Equipment and machinery.
+4. Transportation.
+5. Loading and unloading.
+6. Material wastage.
+7. Consumables.
+8. Subcontracting.
+9. Applicable overheads.
+10. Contractor profit.
+
+Formula:
+
+Unit Rate =
+Material Cost
++ Labour Cost
++ Equipment Cost
++ Transportation
++ Other Applicable Direct Costs
++ Allocated Overheads
++ Contractor Profit.
+
+For material cost:
+
+Net material quantity × Material unit price.
+
+Where applicable:
+
+Procurement quantity =
+Net required quantity × (1 + Wastage Percentage).
+
+For labour:
+
+Labour cost =
+Required person-days × Daily wage.
+
+For equipment:
+
+Equipment cost =
+Equipment hours × Hourly rate.
+
+Allow users to configure:
+
+- Resource quantities.
+- Resource units.
+- Material rates.
+- Labour wages.
+- Productivity.
+- Equipment rates.
+- Wastage.
+- Transportation.
+- Overhead.
+- Profit.
+
+Important:
+
+Prevent double counting when using composite schedule rates that already include labour, transport, overhead or other components.
+
+Allow users to inspect the complete rate build-up.
+
+---
+
+# PART 10 – LABOUR AND EQUIPMENT PLANNING
+
+Create a dedicated labour and machinery estimation module.
+
+Labour categories:
+
+- Mason.
+- Carpenter.
+- Electrician.
+- Plumber.
+- Painter.
+- Steel fixer.
+- Welder.
+- Concrete worker.
+- General labourer.
+- Equipment operator.
+- Specialist technicians.
+
+For each work item calculate:
+
+- Estimated quantity.
+- Productivity rate.
+- Required person-days.
+- Labour cost.
+- Number of workers.
+- Estimated duration.
+
+Equipment categories:
+
+- Excavators.
+- Concrete mixers.
+- Concrete pumps.
+- Cranes.
+- Lifting equipment.
+- Compactors.
+- Welding equipment.
+- Generators.
+- Transport vehicles.
+
+Calculate equipment requirements using configured productivity and utilization assumptions.
+
+Allow adjustment of labour productivity and equipment rates.
+
+Show the effect of productivity changes on estimated cost and duration.
+
+Do not use arbitrary productivity values as authoritative rates.
+
+---
+
+# PART 11 – COMPLETE PROJECT COST ESTIMATION
+
+Transform the cost summary into a professional project cost plan.
+
+Separate the following:
+
+A. Direct construction costs.
+
+B. Material costs.
+
+C. Labour costs.
+
+D. Equipment costs.
+
+E. Subcontract costs.
+
+F. Transportation and logistics.
+
+G. Site preliminaries.
+
+H. Contractor overheads.
+
+I. Contractor profit.
+
+J. Design and consultant fees where applicable.
+
+K. Statutory and other project costs where applicable.
+
+L. Risk and contingency allowances.
+
+M. Construction price escalation.
+
+N. Applicable taxes.
+
+Clearly explain what is included and excluded from each cost category.
+
+Do not combine everything into one unexplained percentage.
+
+Support configurable tax treatment and distinguish recoverable taxes from actual project costs where relevant.
+
+Provide:
+
+- Base estimate.
+- Direct cost.
+- Indirect cost.
+- Contingency.
+- Escalation.
+- Tax.
+- Total estimated project cost.
+
+Clearly distinguish construction contract cost from total development cost.
+
+Avoid double counting allowances.
+
+---
+
+# PART 12 – LOCATION-BASED COST INTELLIGENCE
+
+Create a location-sensitive cost estimation engine.
+
+The same project may have different costs in different cities.
+
+Allow location selection by:
+
+- Country.
+- State.
+- City.
+- District.
+- Project site.
+
+Support regional adjustments using:
+
+- Applicable official cost indices.
+- Local schedules of rates.
+- Verified supplier quotations.
+- Local labour rates.
+- Transportation distances.
+- Site accessibility.
+- Material availability.
+
+For Indian projects:
+
+Support Karnataka PWD, CPWD and other state-specific rate schedules where applicable.
+
+Allow users to select the applicable schedule and edition.
+
+Do not blindly apply Delhi rates to Bengaluru or other cities.
+
+Show the source and effective date of regional adjustments.
+
+Do not claim live market integration unless an actual data provider has been connected.
+
+---
+
+# PART 13 – MATERIAL WASTAGE AND PROCUREMENT PLANNING
+
+Create a material procurement calculator.
+
+Calculate:
+
+- Net quantity required.
+- Wastage allowance.
+- Gross procurement quantity.
+- Packaging or batch requirements.
+- Available stock.
+- Required additional quantity.
+- Estimated procurement cost.
+
+Support material-specific wastage rules.
+
+Allow users to override the default allowance.
+
+Display the reason for the allowance.
+
+Do not apply the same wastage percentage to concrete, tiles, steel, paint and electrical cables.
+
+Support:
+
+- Material demand by floor.
+- Material demand by discipline.
+- Procurement schedule.
+- Required delivery date.
+- Supplier information.
+- Material shortage alerts.
+- Purchase order references.
+
+---
+
+# PART 14 – FLOOR-WISE AND DISCIPLINE-WISE COST BREAKDOWN
+
+Upgrade the existing floor-wise cost breakdown.
+
+Display actual calculated costs for:
+
+- Basement.
+- Ground floor.
+- Upper floors.
+- Roof.
+- External site.
+- Landscape.
+
+Allow configurable floor names.
+
+Provide discipline-wise breakdown:
+
+- Architecture.
+- Structure.
+- Electrical.
+- Plumbing.
+- HVAC.
+- Interior.
+- External works.
+
+Support:
+
+- Material cost.
+- Labour cost.
+- Equipment cost.
+- Direct cost.
+- Total cost.
+
+Provide interactive charts and drill-down tables.
+
+All values must be derived from the current estimate.
+
+---
+
+# PART 15 – COST OPTIMIZATION AND ALTERNATIVE ANALYSIS
+
+Create an intelligent cost optimization workspace.
+
+Allow users to compare design and material alternatives.
+
+Examples:
+
+- Different flooring materials.
+- Different wall construction systems.
+- Alternative glazing specifications.
+- Different roof systems.
+- Different structural alternatives supplied by the engineer.
+- Alternative MEP equipment.
+- Different finish grades.
+
+For each alternative display:
+
+- Original quantity.
+- Alternative quantity.
+- Original rate.
+- Alternative rate.
+- Total cost difference.
+- Percentage difference.
+- Maintenance considerations where data exists.
+- Performance considerations.
+- Assumptions.
+- Potential risks.
+
+Allow users to compare:
+
+Option A.
+Option B.
+Option C.
+
+Provide AI-assisted suggestions for possible cost savings.
+
+Do not recommend reducing structural safety, fire safety, waterproofing or regulatory compliance to save money.
+
+Never automatically modify the approved building model.
+
+Create proposed changes that require professional approval.
+
+---
+
+# PART 16 – AI QUANTITY AND COST ASSISTANT
+
+Integrate with the BUILDOS AI Building Assistant.
+
+Support questions such as:
+
+- What is the total concrete requirement?
+- How much reinforcement steel is required?
+- What is the estimated flooring cost?
+- Which floor has the highest construction cost?
+- Which materials contribute most to the budget?
+- What happens if we change the flooring material?
+- How much will the cost change if the wall specification changes?
+- Which BOQ items have missing rates?
+- Which quantities have low confidence?
+- Which material prices have expired?
+- Which components are missing from the takeoff?
+
+AI must use actual estimation records.
+
+Every answer must show:
+
+- Calculation inputs.
+- Formula.
+- Source quantities.
+- Rate source.
+- Assumptions.
+- Result.
+- Confidence classification.
+
+Do not let AI invent measurements or market rates.
+
+---
+
+# PART 17 – REVISION-BASED QUANTITY AND COST COMPARISON
+
+Integrate with the BUILDOS Version Control Center.
+
+Compare two actual building revisions.
+
+Identify:
+
+- Added components.
+- Removed components.
+- Modified components.
+- Changed dimensions.
+- Changed materials.
+- Changed quantities.
+- Changed labour requirements.
+- Changed equipment requirements.
+- Changed estimated costs.
+
+Show:
+
+Original Revision.
+New Revision.
+Quantity Difference.
+Rate Difference.
+Cost Difference.
+Percentage Change.
+
+Example:
+
+A wall is removed from Level 01.
+
+Automatically identify:
+
+- Reduced wall quantity.
+- Reduced masonry requirement.
+- Reduced plaster quantity where applicable.
+- Reduced painting quantity where applicable.
+- Changed flooring or finish quantities if affected.
+- Associated labour differences.
+- Revised BOQ amounts.
+
+Do not assume every removed wall creates savings in every associated work item.
+
+Recalculate only the items affected by the actual model change and applicable measurement rules.
+
+Provide a revision cost impact report.
+
+---
+
+# PART 18 – ACTUAL VS ESTIMATED COST TRACKING
+
+Create a dedicated project cost monitoring section.
+
+Allow users to enter or import:
+
+- Purchase orders.
+- Supplier invoices.
+- Contractor bills.
+- Labour expenses.
+- Equipment expenses.
+- Material consumption.
+- Subcontractor payments.
+
+Compare:
+
+- Original budget.
+- Current approved estimate.
+- Committed cost.
+- Actual expenditure.
+- Remaining budget.
+- Forecast final cost.
+
+Show:
+
+- Budget variance.
+- Cost overrun.
+- Cost savings.
+- Cost by floor.
+- Cost by discipline.
+- Cost by work package.
+- Material price variance.
+- Labour cost variance.
+
+Clearly distinguish committed costs from actual paid costs.
+
+Support invoice and quotation references.
+
+Do not claim real accounting integration without a connected system.
+
+---
+
+# PART 19 – ESTIMATE ACCURACY AND CONFIDENCE
+
+Create an estimate quality panel.
+
+Every estimate must display its maturity level.
+
+Suggested levels:
+
+1. Conceptual estimate.
+2. Preliminary estimate.
+3. Developed design estimate.
+4. Detailed quantity estimate.
+5. Tender-ready BOQ.
+
+These levels must reflect the actual available project information, not merely a manually selected label.
+
+Display:
+
+- Model completeness.
+- Drawing completeness.
+- Quantity coverage.
+- Rate coverage.
+- Missing specifications.
+- Assumptions.
+- Unverified quantities.
+- Expired rates.
+- Measurement exceptions.
+
+Provide a confidence classification:
+
+- High: verified inputs and complete measurement evidence.
+- Medium: partially verified inputs.
+- Low: incomplete or assumed inputs.
+
+Do not claim a universal accuracy percentage without a validated methodology and sufficient evidence.
+
+Provide an uncertainty range only when a documented estimation method supports it.
+
+---
+
+# PART 20 – PROFESSIONAL REPORT GENERATION
+
+Make Export Report functional.
+
+Generate professional reports containing:
+
+1. Project information.
+2. Estimate date.
+3. Selected building revision.
+4. Project location.
+5. Applicable measurement standards.
+6. Rate schedule and edition.
+7. Quantity summary.
+8. Detailed BOQ.
+9. Measurement sheets.
+10. Material breakdown.
+11. Labour breakdown.
+12. Equipment breakdown.
+13. Rate analysis.
+14. Floor-wise cost.
+15. Discipline-wise cost.
+16. Contingency and risk allowances.
+17. Tax treatment.
+18. Assumptions and exclusions.
+19. Missing information.
+20. Estimate confidence and limitations.
+
+Support:
+
+- PDF export.
+- Excel export.
+- CSV export.
+- Printable BOQ.
+- Detailed quantity sheets.
+- Cost summary.
+- Procurement schedule.
+
+Use proper formatting, page numbering, units, currency and calculation traceability.
+
+---
+
+# PART 21 – DYNAMIC USER INTERFACE
+
+Preserve the existing premium BuildOS design.
+
+Improve the current dashboard with the following layout:
+
+TOP HEADER:
+- Project selector.
+- Building revision selector.
+- Location.
+- Currency.
+- Estimate status.
+- Export report.
+
+OVERVIEW:
+- Total built-up area.
+- Total estimated cost.
+- Direct construction cost.
+- Material cost.
+- Labour cost.
+- Pending rate items.
+- Quantity confidence.
+
+MAIN WORKSPACE:
+- Quantity takeoff.
+- BOQ.
+- Cost planning.
+- Rate analysis.
+
+RIGHT-SIDE INSPECTOR:
+- Selected component.
+- Component dimensions.
+- Quantity calculation.
+- Measurement source.
+- Material specification.
+- Unit rate.
+- Rate source.
+- Estimated amount.
+
+BOTTOM:
+- Floor-wise cost.
+- Discipline-wise cost.
+- Material breakdown.
+- Cost trends.
+- Revision comparison.
+
+Add meaningful empty states, error states, loading states and confirmation dialogs.
+
+All dashboard statistics must update when quantities, rates, floors, revisions or assumptions change.
+
+---
+
+# PART 22 – FRONTEND ARCHITECTURE
+
+Use the existing application architecture where possible.
+
+Preferred stack:
+
+- React.
+- TypeScript.
+- Vite.
+- Tailwind CSS.
+- Zustand.
+- Three.js or existing shared BIM model infrastructure.
+
+Suggested structure:
+
+src/
+  workspaces/
+    quantity-cost/
+      QuantityCostCenter.tsx
+      EstimationOverview.tsx
+      QuantityTakeoff.tsx
+      DrawingTakeoff.tsx
+      BOQWorkspace.tsx
+      CostEstimation.tsx
+      RateAnalysis.tsx
+      MaterialPlanning.tsx
+      LabourEquipment.tsx
+      CostOptimization.tsx
+      RevisionComparison.tsx
+      ActualVsEstimated.tsx
+      EstimationReports.tsx
+
+  engines/
+    quantity/
+      quantityEngine.ts
+      architecturalTakeoff.ts
+      structuralTakeoff.ts
+      electricalTakeoff.ts
+      plumbingTakeoff.ts
+      hvacTakeoff.ts
+      interiorTakeoff.ts
+      measurementRules.ts
+      quantityValidation.ts
+
+    costing/
+      costEngine.ts
+      rateAnalysis.ts
+      materialCost.ts
+      labourCost.ts
+      equipmentCost.ts
+      regionalAdjustment.ts
+      taxCalculation.ts
+      costComparison.ts
+
+  services/
+    buildingModelService.ts
+    quantityService.ts
+    rateService.ts
+    boqService.ts
+    costService.ts
+    reportService.ts
+
+  state/
+    estimationStore.ts
+    quantityStore.ts
+    costStore.ts
+
+  types/
+    quantity.ts
+    boq.ts
+    rates.ts
+    estimation.ts
+    project.ts
+
+Separate calculation logic from UI components.
+
+All calculations must be testable independently.
+
+---
+
+# PART 23 – FUTURE BACKEND AND DATABASE INTEGRATION
+
+Prepare typed interfaces for future backend services.
+
+Support future persistence of:
+
+- Projects.
+- Building revisions.
+- Model components.
+- Measurement records.
+- Quantity takeoffs.
+- BOQ items.
+- Material catalogues.
+- Rate schedules.
+- Supplier quotations.
+- Labour rates.
+- Equipment rates.
+- Rate analyses.
+- Cost estimates.
+- Procurement plans.
+- Actual expenses.
+- Estimate reports.
+- Approval records.
+
+Prepare the frontend for MongoDB-backed services.
+
+Do not implement backend functionality in this task.
+
+Do not mix demonstration data with real calculation results.
+
+Allow demo mode and real project mode to be clearly distinguished.
+
+---
+
+# PART 24 – TESTING AND VALIDATION
+
+Create calculation tests with known inputs and expected outputs.
+
+Test:
+
+1. Wall volume calculation.
+2. Wall area with openings.
+3. Floor area calculation.
+4. Concrete volume.
+5. Reinforcement weight.
+6. Steel quantity.
+7. Flooring quantity.
+8. Painting quantity.
+9. Pipe length.
+10. Duct quantity.
+11. Material wastage.
+12. Labour productivity.
+13. Equipment cost.
+14. Composite rate analysis.
+15. Regional rate adjustment.
+16. Tax calculations.
+17. Revision cost differences.
+18. BOQ totals.
+19. Budget variance.
+20. Exported report calculations.
+
+Test different unit systems.
+
+Test rounding and decimal precision.
+
+Prevent:
+- Duplicate quantities.
+- Missing units.
+- Invalid rates.
+- Negative quantities.
+- Duplicate BOQ items.
+- Double-counted materials.
+- Double-counted overheads.
+- Stale revision calculations.
+
+Verify that every displayed total reconciles with its underlying BOQ line items.
+
+---
+
+# PART 25 – FINAL ACCEPTANCE CRITERIA
+
+The upgraded Quantity and Cost Estimation Center is complete only when:
+
+1. It reads the actual shared building model.
+2. It extracts real quantities from building geometry.
+3. It supports architectural and structural quantities.
+4. It supports electrical, plumbing and HVAC quantities.
+5. It supports drawing-based measurement.
+6. It has a functional measurement rules engine.
+7. It produces a structured BOQ.
+8. It supports editable material rates.
+9. It performs transparent rate analysis.
+10. It calculates labour and equipment requirements.
+11. It accounts for configurable material wastage.
+12. It provides location-sensitive estimation.
+13. It calculates a complete cost plan.
+14. It compares actual model revisions.
+15. It tracks estimate versus actual expenditure.
+16. It identifies missing information.
+17. It displays measurement sources and confidence.
+18. It generates functional PDF and Excel reports.
+19. It shares building data with the other BuildOS workspaces.
+20. It never presents fabricated data as actual project information.
+
+## IMPLEMENTATION PRIORITY
+
+Do not attempt to implement all features simultaneously.
+
+Phase 1: Shared BIM model integration and actual quantity extraction.
+
+Phase 2: Measurement rules and quantity validation.
+
+Phase 3: Professional BOQ generation.
+
+Phase 4: Material database and rate analysis.
+
+Phase 5: Labour, equipment and complete cost planning.
+
+Phase 6: Regional rates, procurement and cost optimization.
+
+Phase 7: Revision comparison and actual-versus-estimated tracking.
+
+Phase 8: Reports and AI integration.
+
+Begin by inspecting the existing source code.
+
+Identify every hardcoded quantity, rate, material breakdown, floor cost and revision comparison.
+
+Replace these systematically.
+
+Preserve the existing BuildOS design identity.
+
+Do not claim any feature is complete until the calculations have been implemented and verified against test cases.

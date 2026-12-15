@@ -93,6 +93,9 @@ export const Workspace3D: React.FC = () => {
   const [capturedSnapshotUrl, setCapturedSnapshotUrl] = useState<string | null>(null);
   const [exportToast, setExportToast] = useState<string | null>(null);
   const [showClashes, setShowClashes] = useState(true);
+  const [hierarchyOpen, setHierarchyOpen] = useState(true);
+  const [quickAddOpen, setQuickAddOpen] = useState(true);
+  const [inspectorOpen, setInspectorOpen] = useState(true);
   const captureFnRef = useRef<(() => string | null) | null>(null);
 
   const activeFloor = useMemo(
@@ -303,32 +306,32 @@ export const Workspace3D: React.FC = () => {
 
   return (
     <AppShell fullBleed>
-      <div className="flex-1 flex flex-col bg-light-surface text-light-on-surface font-body min-h-0">
+      <div className="flex-1 flex flex-col bg-light-surface text-light-on-surface font-body min-h-0 lg:overflow-hidden">
         {/* Top Technical 3D Toolbar */}
-        <header className="bg-light-primary text-light-on-primary border-b border-navy-20 px-gutter-md py-gutter-xs flex flex-wrap items-center justify-between gap-gutter-sm shrink-0">
-          <div className="flex items-center gap-gutter-sm">
-            <span className="font-mono text-mono-sm text-bronze-80 uppercase">
-              {workspaceMode === 'split' ? '2D + 3D SPLIT STUDIO' : '3D BIM VIEWPORT'}
+        <header className="bg-light-primary text-light-on-primary border-b border-navy-20 px-3 py-1 flex flex-wrap items-center justify-between gap-1.5 shrink-0">
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-[11px] text-bronze-80 uppercase tracking-wide">
+              {workspaceMode === 'split' ? '2D + 3D SPLIT' : '3D BIM VIEWPORT'}
             </span>
-            <span className="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-navy-20 rounded-xs font-mono text-mono-sm text-warm-ivory">
+            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-navy-20 rounded-xs font-mono text-[10px] text-warm-ivory">
               <span className="w-1.5 h-1.5 rounded-full bg-bronze-80" />
               {lastSavedAt}
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-gutter-xs">
+          <div className="flex flex-wrap items-center gap-1">
             {workspaceMode !== 'split' && (
               <>
-                <div className="flex items-center border-r border-navy-20 pr-gutter-sm mr-gutter-xs gap-gutter-xs">
+                <div className="flex items-center border-r border-navy-20 pr-1.5 mr-0.5 gap-0.5">
                   <button
                     type="button"
                     onClick={undo}
                     disabled={!canUndo()}
                     aria-label="Undo"
                     title="Undo"
-                    className="p-gutter-xs rounded-xs text-warm-ivory hover:bg-navy-20 hover:text-white disabled:opacity-40 cursor-pointer"
+                    className="p-1 rounded-xs text-warm-ivory hover:bg-navy-20 hover:text-white disabled:opacity-40 cursor-pointer"
                   >
-                    <span className="material-symbols-outlined text-[18px]">undo</span>
+                    <span className="material-symbols-outlined text-[16px]">undo</span>
                   </button>
                   <button
                     type="button"
@@ -336,14 +339,14 @@ export const Workspace3D: React.FC = () => {
                     disabled={!canRedo()}
                     aria-label="Redo"
                     title="Redo"
-                    className="p-gutter-xs rounded-xs text-warm-ivory hover:bg-navy-20 hover:text-white disabled:opacity-40 cursor-pointer"
+                    className="p-1 rounded-xs text-warm-ivory hover:bg-navy-20 hover:text-white disabled:opacity-40 cursor-pointer"
                   >
-                    <span className="material-symbols-outlined text-[18px]">redo</span>
+                    <span className="material-symbols-outlined text-[16px]">redo</span>
                   </button>
                 </div>
 
                 {/* Transform + Measure Tools */}
-                <div className="flex flex-wrap items-center gap-gutter-xs border-r border-navy-20 pr-gutter-sm mr-gutter-xs">
+                <div className="flex flex-wrap items-center gap-1 border-r border-navy-20 pr-1.5 mr-0.5">
                   {(
                     [
                       ['Select', 'near_me'],
@@ -362,23 +365,24 @@ export const Workspace3D: React.FC = () => {
                           setXformTool(tool);
                           if (tool !== 'Measure') setMeasuredDistanceMm(null);
                         }}
-                        className={`inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs font-label text-label-sm uppercase cursor-pointer ${
+                        className={`inline-flex items-center gap-1 px-2 py-1 rounded-xs font-label text-[10px] uppercase cursor-pointer ${
                           active
                             ? 'bg-light-secondary text-light-on-secondary'
                             : 'bg-navy-20 text-warm-ivory hover:text-white'
                         }`}
                       >
-                        <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                        <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
                           {icon}
                         </span>
-                        <span>{tool}</span>
+                        <span className="hidden xl:inline">{tool}</span>
+                        <span className="xl:hidden">{tool === 'Measure' ? 'Meas' : tool}</span>
                       </button>
                     );
                   })}
                 </div>
 
                 {/* Projection Toggle + Render Snapshot + Walkthrough */}
-                <div className="flex flex-wrap items-center gap-gutter-xs">
+                <div className="flex flex-wrap items-center gap-1">
                   <button
                     type="button"
                     onClick={() =>
@@ -387,18 +391,18 @@ export const Workspace3D: React.FC = () => {
                       )
                     }
                     title="Toggle Perspective vs Orthographic Projection"
-                    className="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-navy-20 border border-navy-20 text-warm-ivory hover:text-white rounded-xs font-label text-label-sm uppercase cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2 py-1 bg-navy-20 border border-navy-20 text-warm-ivory hover:text-white rounded-xs font-label text-[10px] uppercase cursor-pointer"
                   >
-                    <span className="material-symbols-outlined text-[15px]">deployed_code</span>
+                    <span className="material-symbols-outlined text-[14px]">deployed_code</span>
                     <span>{cameraProjection === 'perspective' ? 'Persp' : 'Ortho'}</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={handleOpenRender}
-                    className="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-navy-20 border border-navy-20 text-warm-ivory hover:text-white rounded-xs font-label text-label-sm uppercase cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2 py-1 bg-navy-20 border border-navy-20 text-warm-ivory hover:text-white rounded-xs font-label text-[10px] uppercase cursor-pointer"
                   >
-                    <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                    <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
                       photo_camera
                     </span>
                     <span>Render</span>
@@ -408,16 +412,16 @@ export const Workspace3D: React.FC = () => {
                     type="button"
                     aria-pressed={walkthrough}
                     onClick={() => setWalkthrough((w) => !w)}
-                    className={`inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs font-label text-label-sm uppercase cursor-pointer border ${
+                    className={`inline-flex items-center gap-1 px-2 py-1 rounded-xs font-label text-[10px] uppercase cursor-pointer border ${
                       walkthrough
                         ? 'bg-light-secondary text-light-on-secondary border-light-secondary'
                         : 'bg-navy-20 border-navy-20 text-warm-ivory hover:text-white'
                     }`}
                   >
-                    <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                    <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
                       directions_walk
                     </span>
-                    <span>Walkthrough</span>
+                    <span className="hidden sm:inline">Walk</span>
                   </button>
                 </div>
               </>
@@ -426,9 +430,9 @@ export const Workspace3D: React.FC = () => {
             <button
               type="button"
               onClick={handleExport}
-              className="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-navy-20 border border-warm-ivory/30 text-warm-ivory hover:text-white rounded-xs font-label text-label-sm uppercase cursor-pointer"
+              className="inline-flex items-center gap-1 px-2 py-1 bg-navy-20 border border-warm-ivory/30 text-warm-ivory hover:text-white rounded-xs font-label text-[10px] uppercase cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+              <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
                 ios_share
               </span>
               <span>Export</span>
@@ -482,241 +486,248 @@ export const Workspace3D: React.FC = () => {
             onInspect3DOnly={() => setWorkspaceMode('3d')}
           />
         ) : (
-          <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 bg-light-surface min-h-0">
-            {/* Left Panel: BIM Add + Dynamic Scene Hierarchy + Floor Visibility */}
-            <aside className="lg:col-span-2 bg-light-surface-container-lowest border-b lg:border-b-0 lg:border-r border-light-outline-variant flex flex-col min-h-0">
-              <div className="p-gutter-sm border-b border-light-outline-variant flex flex-col gap-gutter-xs shrink-0">
-                <div className="flex items-center justify-between px-gutter-xs">
-                  <span className="font-label text-label-sm uppercase text-light-outline">
-                    Quick Add in 3D
-                  </span>
-                  <span className="font-mono text-mono-sm text-bronze-40">
-                    {activeFloor.shortLabel}
-                  </span>
-                </div>
-                <div className="grid grid-cols-3 gap-gutter-xs">
-                  {(
-                    [
-                      ['wall', 'architecture', '+ Wall'],
-                      ['column', 'view_column', '+ Col'],
-                      ['door', 'door_front', '+ Door'],
-                      ['window', 'window', '+ Win'],
-                      ['slab', 'layers', '+ Slab'],
-                      ['stair', 'stairs', '+ Stair'],
-                      ['roof', 'roofing', '+ Roof'],
-                      ['furniture', 'chair', '+ Furn'],
-                      ['mep', 'plumbing', '+ MEP'],
-                    ] as const
-                  ).map(([kind, icon, label]) => (
+          <div className="flex-1 flex flex-col lg:flex-row bg-light-surface min-h-0 lg:overflow-hidden">
+            {/* Left Panel: Collapsible BIM Add + Dynamic Scene Hierarchy + Floor Visibility */}
+            {hierarchyOpen && (
+              <aside className="w-full lg:w-[224px] xl:w-[244px] shrink-0 lg:h-full bg-light-surface-container-lowest border-b lg:border-b-0 lg:border-r border-light-outline-variant flex flex-col min-h-0 overflow-hidden">
+                <div className="px-2.5 py-1.5 border-b border-light-outline-variant flex flex-col gap-1.5 shrink-0">
+                  <div className="flex items-center justify-between">
                     <button
-                      key={kind}
                       type="button"
-                      title={`Add ${kind} to ${activeFloor.shortLabel}`}
-                      onClick={() => quickCreateIn3D(kind)}
-                      className="p-1.5 rounded-xs border border-light-outline-variant hover:border-muted-bronze hover:bg-light-surface-container-low flex flex-col items-center justify-center gap-0.5 cursor-pointer"
+                      onClick={() => setQuickAddOpen((v) => !v)}
+                      className="flex items-center gap-1 font-label text-[10px] uppercase text-light-outline hover:text-deep-navy cursor-pointer"
                     >
-                      <span className="material-symbols-outlined text-[16px] text-light-primary">
-                        {icon}
+                      <span className="material-symbols-outlined text-[14px]">
+                        {quickAddOpen ? 'expand_less' : 'expand_more'}
                       </span>
-                      <span className="font-mono text-[9px] text-light-outline">{label}</span>
+                      <span>Quick Add · {activeFloor.shortLabel}</span>
                     </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="px-gutter-md py-gutter-xs border-b border-light-outline-variant flex items-center justify-between shrink-0">
-                <span className="font-label text-label-sm uppercase text-light-on-surface">
-                  Scene Hierarchy
-                </span>
-                <select
-                  aria-label="Filter hierarchy"
-                  value={hierarchyCategory}
-                  onChange={(e) =>
-                    setHierarchyCategory(
-                      e.target.value as
-                        | 'all'
-                        | 'walls'
-                        | 'openings'
-                        | 'rooms'
-                        | 'structure'
-                        | 'interior'
-                    )
-                  }
-                  className="bg-light-surface-container-low border border-light-outline-variant rounded-xs font-mono text-[10px] px-1 py-0.5"
-                >
-                  <option value="all">All ({model.walls.length + model.openings.length + model.rooms.length + model.objects.length})</option>
-                  <option value="walls">Walls ({model.walls.length})</option>
-                  <option value="openings">Doors/Win ({model.openings.length})</option>
-                  <option value="rooms">Rooms ({model.rooms.length})</option>
-                  <option value="structure">Structure</option>
-                  <option value="interior">Interior/MEP</option>
-                </select>
-              </div>
-
-              <nav
-                aria-label="3D scene hierarchy"
-                className="p-gutter-sm flex flex-col gap-1 overflow-y-auto flex-1 max-h-[300px] lg:max-h-none"
-              >
-                {hierarchyRows.map((item) => {
-                  const active = selectedIds.includes(item.id);
-                  return (
                     <button
-                      key={item.id}
                       type="button"
-                      onClick={() => setSelectedIds([item.id])}
-                      className={`px-2 py-1.5 rounded-xs flex items-center justify-between text-left cursor-pointer ${
-                        active
-                          ? 'bg-light-surface-container border border-muted-bronze'
-                          : 'hover:bg-light-surface-container-low border border-transparent'
-                      }`}
+                      onClick={() => setHierarchyOpen(false)}
+                      title="Collapse Hierarchy Panel"
+                      aria-label="Collapse Hierarchy Panel"
+                      className="p-0.5 text-light-outline hover:text-deep-navy rounded-xs cursor-pointer"
                     >
-                      <span className="flex items-center gap-1.5 min-w-0">
-                        <span
-                          className={`material-symbols-outlined text-[15px] ${
-                            active ? 'text-bronze-40' : 'text-light-primary'
-                          }`}
+                      <span className="material-symbols-outlined text-[15px]">left_panel_close</span>
+                    </button>
+                  </div>
+                  {quickAddOpen && (
+                    <div className="grid grid-cols-5 lg:grid-cols-3 gap-1">
+                      {(
+                        [
+                          ['wall', 'architecture', '+Wall'],
+                          ['column', 'view_column', '+Col'],
+                          ['door', 'door_front', '+Door'],
+                          ['window', 'window', '+Win'],
+                          ['slab', 'layers', '+Slab'],
+                          ['stair', 'stairs', '+Stair'],
+                          ['roof', 'roofing', '+Roof'],
+                          ['furniture', 'chair', '+Furn'],
+                          ['mep', 'plumbing', '+MEP'],
+                        ] as const
+                      ).map(([kind, icon, label]) => (
+                        <button
+                          key={kind}
+                          type="button"
+                          title={`Add ${kind} to ${activeFloor.shortLabel}`}
+                          onClick={() => quickCreateIn3D(kind)}
+                          className="px-1 py-1 rounded-xs border border-light-outline-variant hover:border-muted-bronze hover:bg-light-surface-container-low flex flex-col items-center justify-center gap-0.5 cursor-pointer"
                         >
-                          {item.icon}
-                        </span>
-                        <span className="font-body text-[12px] text-light-on-surface truncate">
-                          {item.label}
-                        </span>
-                      </span>
-                      <span
-                        className={`font-mono text-[10px] shrink-0 ${
-                          active ? 'text-bronze-40' : 'text-light-outline'
+                          <span className="material-symbols-outlined text-[14px] text-light-primary">
+                            {icon}
+                          </span>
+                          <span className="font-mono text-[9px] leading-none text-light-outline">
+                            {label}
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                <div className="px-2.5 py-1 border-b border-light-outline-variant flex items-center justify-between gap-1 shrink-0">
+                  <span className="font-label text-[10px] uppercase text-light-on-surface">
+                    Hierarchy
+                  </span>
+                  <select
+                    aria-label="Filter hierarchy"
+                    value={hierarchyCategory}
+                    onChange={(e) =>
+                      setHierarchyCategory(
+                        e.target.value as
+                          | 'all'
+                          | 'walls'
+                          | 'openings'
+                          | 'rooms'
+                          | 'structure'
+                          | 'interior'
+                      )
+                    }
+                    className="bg-light-surface-container-low border border-light-outline-variant rounded-xs font-mono text-[10px] px-1 py-0.5 max-w-[110px]"
+                  >
+                    <option value="all">
+                      All ({model.walls.length + model.openings.length + model.rooms.length + model.objects.length})
+                    </option>
+                    <option value="walls">Walls ({model.walls.length})</option>
+                    <option value="openings">Openings ({model.openings.length})</option>
+                    <option value="rooms">Rooms ({model.rooms.length})</option>
+                    <option value="structure">Structure</option>
+                    <option value="interior">Interior/MEP</option>
+                  </select>
+                </div>
+
+                <nav
+                  aria-label="3D scene hierarchy"
+                  className="p-1.5 flex flex-col gap-0.5 overflow-y-auto flex-1 min-h-0 max-h-[220px] lg:max-h-none"
+                >
+                  {hierarchyRows.map((item) => {
+                    const active = selectedIds.includes(item.id);
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => setSelectedIds([item.id])}
+                        className={`px-2 py-1 rounded-xs flex items-center justify-between text-left cursor-pointer shrink-0 ${
+                          active
+                            ? 'bg-light-surface-container border border-muted-bronze'
+                            : 'hover:bg-light-surface-container-low border border-transparent'
                         }`}
                       >
-                        {item.code}
-                      </span>
-                    </button>
-                  );
-                })}
-              </nav>
+                        <span className="flex items-center gap-1.5 min-w-0">
+                          <span
+                            className={`material-symbols-outlined text-[14px] ${
+                              active ? 'text-bronze-40' : 'text-light-primary'
+                            }`}
+                          >
+                            {item.icon}
+                          </span>
+                          <span className="font-body text-[11px] text-light-on-surface truncate">
+                            {item.label}
+                          </span>
+                        </span>
+                        <span
+                          className={`font-mono text-[9px] shrink-0 ${
+                            active ? 'text-bronze-40' : 'text-light-outline'
+                          }`}
+                        >
+                          {item.code}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </nav>
 
-              {/* Floor Visibility & Isolation */}
-              <div className="mt-auto p-gutter-md border-t border-light-outline-variant bg-light-surface-container-low flex flex-col gap-1.5 shrink-0">
-                <div className="flex items-center justify-between">
-                  <span className="font-label text-label-sm uppercase text-bronze-40">
-                    FLOOR VISIBILITY
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => isolateFloor(null)}
-                    className="font-mono text-[10px] text-light-primary hover:underline cursor-pointer"
-                  >
-                    Show All
-                  </button>
-                </div>
-                {model.floors.map((fl) => (
-                  <div
-                    key={fl.id}
-                    className="flex items-center justify-between py-0.5 gap-1"
-                  >
+                {/* Floor Visibility & Isolation */}
+                <div className="mt-auto px-2.5 py-2 border-t border-light-outline-variant bg-light-surface-container-low flex flex-col gap-1 shrink-0">
+                  <div className="flex items-center justify-between">
+                    <span className="font-label text-[10px] uppercase text-bronze-40">
+                      FLOOR VISIBILITY
+                    </span>
                     <button
                       type="button"
-                      onClick={() => setActiveFloor(fl.id)}
-                      className={`text-left font-body text-[12px] truncate flex-1 cursor-pointer ${
-                        model.activeFloorId === fl.id
-                          ? 'text-bronze-40 font-semibold'
-                          : 'text-light-on-surface'
-                      }`}
+                      onClick={() => isolateFloor(null)}
+                      className="font-mono text-[10px] text-light-primary hover:underline cursor-pointer"
                     >
-                      {fl.name}
+                      Show All
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => isolateFloor(fl.id)}
-                      title="Isolate floor"
-                      className="px-1 border border-light-outline-variant rounded-xs font-mono text-[9px] cursor-pointer"
-                    >
-                      Iso
-                    </button>
-                    <input
-                      type="checkbox"
-                      aria-label={`Toggle ${fl.name} visibility`}
-                      checked={fl.visible}
-                      onChange={() => toggleFloorVisibility(fl.id)}
-                      className="rounded-xs border-light-outline text-light-primary focus:ring-0 cursor-pointer"
-                    />
                   </div>
-                ))}
-              </div>
-            </aside>
-
-            {/* Center: View Tabs + Lighting/Section/Render Controls + Three.js Viewport */}
-            <main className="lg:col-span-7 relative flex flex-col overflow-hidden bg-light-surface min-h-[540px]">
-              {/* View Tabs + Render Mode Strip */}
-              <div className="bg-light-surface-container border-b border-light-outline-variant px-gutter-sm pt-gutter-xs flex flex-wrap items-center justify-between gap-gutter-xs shrink-0">
-                <div className="flex flex-wrap items-center gap-gutter-xs">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setWorkspaceMode('2d');
-                      navigate('studio-2d');
-                    }}
-                    className="px-gutter-md py-gutter-xs bg-light-surface-container-low border border-b-0 border-light-outline-variant rounded-t-xs font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface cursor-pointer"
-                  >
-                    1. {activeFloor.shortLabel} — Floor Plan
-                  </button>
-                  <span className="px-gutter-md py-gutter-xs bg-light-surface-container-lowest border border-b-0 border-muted-bronze rounded-t-xs font-body text-body-sm text-light-on-surface">
-                    3D BIM Model
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setWorkspaceMode('split')}
-                    className="px-gutter-md py-gutter-xs bg-light-surface-container-low border border-b-0 border-light-outline-variant rounded-t-xs font-body text-body-sm text-light-outline hover:text-light-on-surface cursor-pointer"
-                  >
-                    2D + 3D Split
-                  </button>
-                </div>
-
-                {/* Viewport Render Mode: Material | Wireframe | X-Ray */}
-                <div className="inline-flex border border-light-outline-variant rounded-xs overflow-hidden mb-1">
-                  {(
-                    [
-                      ['material', 'Material'],
-                      ['wireframe', 'Wireframe'],
-                      ['xray', 'X-Ray'],
-                    ] as const
-                  ).map(([mode, lbl]) => (
-                    <button
-                      key={mode}
-                      type="button"
-                      onClick={() => setRenderMode(mode)}
-                      className={`px-gutter-sm py-0.5 font-mono text-mono-sm uppercase cursor-pointer ${
-                        renderMode === mode
-                          ? 'bg-light-primary text-white'
-                          : 'bg-white text-light-outline hover:text-light-on-surface'
-                      }`}
+                  {model.floors.map((fl) => (
+                    <div
+                      key={fl.id}
+                      className="flex items-center justify-between py-0.5 gap-1"
                     >
-                      {lbl}
-                    </button>
+                      <button
+                        type="button"
+                        onClick={() => setActiveFloor(fl.id)}
+                        className={`text-left font-body text-[11px] truncate flex-1 cursor-pointer ${
+                          model.activeFloorId === fl.id
+                            ? 'text-bronze-40 font-semibold'
+                            : 'text-light-on-surface'
+                        }`}
+                      >
+                        {fl.name}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => isolateFloor(fl.id)}
+                        title="Isolate floor"
+                        className="px-1 border border-light-outline-variant rounded-xs font-mono text-[9px] cursor-pointer"
+                      >
+                        Iso
+                      </button>
+                      <input
+                        type="checkbox"
+                        aria-label={`Toggle ${fl.name} visibility`}
+                        checked={fl.visible}
+                        onChange={() => toggleFloorVisibility(fl.id)}
+                        className="rounded-xs border-light-outline text-light-primary focus:ring-0 cursor-pointer"
+                      />
+                    </div>
                   ))}
                 </div>
-              </div>
+              </aside>
+            )}
 
-              {/* Section Cut, Exploded & 5 Lighting Presets Control Strip */}
-              <div className="px-gutter-md py-gutter-xs bg-light-surface-container-low border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm shrink-0">
-                <div className="flex flex-wrap items-center gap-gutter-xs">
+            {/* Center: Single Compact Viewport Control Bar + Full-Height Three.js Viewport */}
+            <main className="flex-1 min-w-0 min-h-[360px] lg:min-h-0 relative flex flex-col overflow-hidden bg-light-surface">
+              {/* Consolidated Compact Render / Section / Coordination / Lighting Strip */}
+              <div className="px-2.5 py-1 bg-light-surface-container-low border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-1.5 shrink-0">
+                <div className="flex flex-wrap items-center gap-1">
+                  {!hierarchyOpen && (
+                    <button
+                      type="button"
+                      onClick={() => setHierarchyOpen(true)}
+                      title="Show Scene Hierarchy"
+                      className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-white border border-light-outline-variant hover:border-muted-bronze rounded-xs font-label text-[10px] uppercase text-deep-navy cursor-pointer"
+                    >
+                      <span className="material-symbols-outlined text-[14px]">left_panel_open</span>
+                      <span>Hierarchy</span>
+                    </button>
+                  )}
+
+                  {/* Viewport Render Mode: Material | Wireframe | X-Ray */}
+                  <div className="inline-flex border border-light-outline-variant rounded-xs overflow-hidden">
+                    {(
+                      [
+                        ['material', 'Material'],
+                        ['wireframe', 'Wireframe'],
+                        ['xray', 'X-Ray'],
+                      ] as const
+                    ).map(([mode, lbl]) => (
+                      <button
+                        key={mode}
+                        type="button"
+                        onClick={() => setRenderMode(mode)}
+                        className={`px-2 py-0.5 font-mono text-[10px] uppercase cursor-pointer ${
+                          renderMode === mode
+                            ? 'bg-light-primary text-white'
+                            : 'bg-white text-light-outline hover:text-light-on-surface'
+                        }`}
+                      >
+                        {lbl}
+                      </button>
+                    ))}
+                  </div>
+
                   <button
                     type="button"
                     aria-pressed={sectionConfig.enabled}
                     onClick={() =>
                       setSectionConfig((s) => ({ ...s, enabled: !s.enabled }))
                     }
-                    className={`inline-flex items-center gap-1 px-2 py-1 rounded-xs font-label text-[10px] uppercase cursor-pointer border ${
+                    className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-xs font-label text-[10px] uppercase cursor-pointer border ${
                       sectionConfig.enabled
                         ? 'bg-light-surface-container border-muted-bronze text-light-on-surface'
                         : 'bg-white border-light-outline-variant text-light-on-surface'
                     }`}
                   >
-                    <span className="material-symbols-outlined text-[15px]">content_cut</span>
+                    <span className="material-symbols-outlined text-[14px]">content_cut</span>
                     <span>Section</span>
                   </button>
 
                   {sectionConfig.enabled && (
-                    <div className="inline-flex items-center gap-1.5 bg-white border border-light-outline-variant rounded-xs px-2 py-0.5">
+                    <div className="inline-flex items-center gap-1 bg-white border border-light-outline-variant rounded-xs px-1.5 py-0.5">
                       <select
                         aria-label="Section axis"
                         value={sectionConfig.axis}
@@ -744,7 +755,7 @@ export const Workspace3D: React.FC = () => {
                             offsetM: parseFloat(e.target.value),
                           }))
                         }
-                        className="w-20 accent-muted-bronze cursor-pointer"
+                        className="w-16 accent-muted-bronze cursor-pointer"
                       />
                       <span className="font-mono text-[10px] text-bronze-40 tabular-nums">
                         {sectionConfig.offsetM.toFixed(1)}m
@@ -756,13 +767,13 @@ export const Workspace3D: React.FC = () => {
                     type="button"
                     aria-pressed={exploded}
                     onClick={() => setExploded((v) => !v)}
-                    className={`inline-flex items-center gap-1 px-2 py-1 rounded-xs font-label text-[10px] uppercase cursor-pointer border ${
+                    className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-xs font-label text-[10px] uppercase cursor-pointer border ${
                       exploded
                         ? 'bg-light-surface-container border-muted-bronze text-light-on-surface'
                         : 'bg-white border-light-outline-variant hover:border-light-primary text-light-on-surface'
                     }`}
                   >
-                    <span className="material-symbols-outlined text-[15px]">unfold_more</span>
+                    <span className="material-symbols-outlined text-[14px]">unfold_more</span>
                     <span>Explode</span>
                   </button>
 
@@ -770,13 +781,13 @@ export const Workspace3D: React.FC = () => {
                     type="button"
                     aria-pressed={rebarOverlayVisible}
                     onClick={() => setRebarOverlayVisible(!rebarOverlayVisible)}
-                    className={`inline-flex items-center gap-1 px-2 py-1 rounded-xs font-label text-[10px] uppercase cursor-pointer border ${
+                    className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-xs font-label text-[10px] uppercase cursor-pointer border ${
                       rebarOverlayVisible
                         ? 'bg-light-surface-container border-muted-bronze text-deep-navy'
                         : 'bg-white border-light-outline-variant text-light-outline'
                     }`}
                   >
-                    <span className="material-symbols-outlined text-[15px]">foundation</span>
+                    <span className="material-symbols-outlined text-[14px]">foundation</span>
                     <span>Rebar</span>
                   </button>
 
@@ -786,7 +797,7 @@ export const Workspace3D: React.FC = () => {
                     onClick={() =>
                       updateCeilingCoordination({ enabled: !model.ceilingCoordination.enabled })
                     }
-                    className={`inline-flex items-center gap-1 px-2 py-1 rounded-xs font-label text-[10px] uppercase cursor-pointer border ${
+                    className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-xs font-label text-[10px] uppercase cursor-pointer border ${
                       model.ceilingCoordination.enabled
                         ? 'bg-light-surface-container border-muted-bronze text-deep-navy'
                         : 'bg-white border-light-outline-variant text-light-outline'
@@ -802,7 +813,7 @@ export const Workspace3D: React.FC = () => {
                       if (!showClashes) runClashCheck();
                       setShowClashes((v) => !v);
                     }}
-                    className={`inline-flex items-center gap-1 px-2 py-1 rounded-xs font-label text-[10px] uppercase cursor-pointer border ${
+                    className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-xs font-label text-[10px] uppercase cursor-pointer border ${
                       showClashes
                         ? 'bg-amber-50 border-muted-bronze text-deep-navy'
                         : 'bg-white border-light-outline-variant text-light-outline'
@@ -811,7 +822,7 @@ export const Workspace3D: React.FC = () => {
                     <span>Clashes</span>
                   </button>
 
-                  <label className="inline-flex items-center gap-1.5 px-2 py-0.5 bg-white border border-light-outline-variant rounded-xs font-mono text-[10px] text-deep-navy">
+                  <label className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-white border border-light-outline-variant rounded-xs font-mono text-[10px] text-deep-navy">
                     <span>4D P{activePhaseOrder}</span>
                     <input
                       type="range"
@@ -821,40 +832,72 @@ export const Workspace3D: React.FC = () => {
                       title={CONSTRUCTION_PHASES[activePhaseOrder - 1]?.label}
                       value={activePhaseOrder}
                       onChange={(e) => setActivePhaseOrder(Number(e.target.value))}
-                      className="w-16 accent-muted-bronze cursor-pointer"
+                      className="w-12 accent-muted-bronze cursor-pointer"
                     />
                   </label>
                 </div>
 
-                {/* 5 Lighting Presets */}
-                <div className="inline-flex border border-light-outline-variant rounded-xs overflow-hidden bg-white">
-                  {(
-                    [
-                      ['morning', 'Morning'],
-                      ['afternoon', 'Afternoon'],
-                      ['sunset', 'Sunset'],
-                      ['twilight', 'Twilight'],
-                      ['night', 'Night'],
-                    ] as const
-                  ).map(([id, lbl]) => (
-                    <button
-                      key={id}
-                      type="button"
-                      onClick={() => setLightingPreset(id)}
-                      className={`px-2 py-1 font-mono text-[10px] border-r last:border-r-0 border-light-outline-variant cursor-pointer ${
-                        lightingPreset === id
-                          ? 'bg-deep-navy text-white'
-                          : 'text-deep-navy hover:bg-light-surface-container-low'
-                      }`}
-                    >
-                      {lbl}
-                    </button>
-                  ))}
+                {/* Lighting Presets + Inspector Collapse Toggle */}
+                <div className="flex items-center gap-1.5">
+                  <div className="hidden 2xl:inline-flex border border-light-outline-variant rounded-xs overflow-hidden bg-white">
+                    {(
+                      [
+                        ['morning', 'Morning'],
+                        ['afternoon', 'Afternoon'],
+                        ['sunset', 'Sunset'],
+                        ['twilight', 'Twilight'],
+                        ['night', 'Night'],
+                      ] as const
+                    ).map(([id, lbl]) => (
+                      <button
+                        key={id}
+                        type="button"
+                        onClick={() => setLightingPreset(id)}
+                        className={`px-2 py-0.5 font-mono text-[10px] border-r last:border-r-0 border-light-outline-variant cursor-pointer ${
+                          lightingPreset === id
+                            ? 'bg-deep-navy text-white'
+                            : 'text-deep-navy hover:bg-light-surface-container-low'
+                        }`}
+                      >
+                        {lbl}
+                      </button>
+                    ))}
+                  </div>
+
+                  <select
+                    aria-label="Lighting preset"
+                    value={lightingPreset}
+                    onChange={(e) => setLightingPreset(e.target.value as LightingPresetId)}
+                    className="2xl:hidden px-1.5 py-0.5 bg-white border border-light-outline-variant rounded-xs font-mono text-[10px] text-deep-navy cursor-pointer"
+                  >
+                    <option value="morning">Sun: Morning</option>
+                    <option value="afternoon">Sun: Afternoon</option>
+                    <option value="sunset">Sun: Sunset</option>
+                    <option value="twilight">Sun: Twilight</option>
+                    <option value="night">Sun: Night</option>
+                  </select>
+
+                  <button
+                    type="button"
+                    onClick={() => setInspectorOpen((v) => !v)}
+                    title={inspectorOpen ? 'Hide Inspector Panel' : 'Show Inspector Panel'}
+                    aria-label={inspectorOpen ? 'Hide Inspector Panel' : 'Show Inspector Panel'}
+                    className={`inline-flex items-center gap-1 px-1.5 py-0.5 border rounded-xs font-label text-[10px] uppercase cursor-pointer ${
+                      inspectorOpen
+                        ? 'bg-white border-light-outline-variant text-deep-navy hover:border-muted-bronze'
+                        : 'bg-deep-navy border-deep-navy text-white'
+                    }`}
+                  >
+                    <span className="material-symbols-outlined text-[14px]">
+                      {inspectorOpen ? 'right_panel_close' : 'right_panel_open'}
+                    </span>
+                    <span className="hidden sm:inline">Inspector</span>
+                  </button>
                 </div>
               </div>
 
               {/* Interactive WebGL Viewport */}
-              <div className="relative flex-1 min-h-[500px] overflow-hidden bg-light-surface-container-low">
+              <div className="relative flex-1 min-h-0 overflow-hidden bg-light-surface-container-low">
                 {/* Top-Left Telemetry & Active Measure Badge */}
                 <div className="absolute top-3 left-3 flex flex-wrap items-center gap-2 z-10">
                   <div className="px-2.5 py-1 bg-white border border-light-outline-variant rounded-xs flex items-center gap-2">
@@ -1009,10 +1052,12 @@ export const Workspace3D: React.FC = () => {
               </div>
             </main>
 
-            {/* Right Unified Inspector */}
-            <div className="lg:col-span-3 min-h-0">
-              <InspectorPanel onRequest3DFit={() => triggerCamera('fit')} />
-            </div>
+            {/* Right Unified Inspector (independently scrollable so 3D viewport stays pinned) */}
+            {inspectorOpen && (
+              <div className="w-full lg:w-[292px] xl:w-[316px] shrink-0 min-h-0 lg:h-full overflow-hidden">
+                <InspectorPanel onRequest3DFit={() => triggerCamera('fit')} />
+              </div>
+            )}
           </div>
         )}
 
@@ -1070,17 +1115,17 @@ export const Workspace3D: React.FC = () => {
         )}
 
         {/* Bottom Technical CAD Status Strip */}
-        <footer className="bg-light-primary text-light-on-primary border-t border-navy-20 px-gutter-md py-gutter-xs flex flex-wrap items-center justify-between gap-gutter-sm shrink-0">
-          <div className="flex flex-wrap items-center gap-gutter-md font-mono text-mono-sm text-warm-ivory">
+        <footer className="bg-light-primary text-light-on-primary border-t border-navy-20 px-3 py-1 flex flex-wrap items-center justify-between gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] text-warm-ivory">
             <span>Tool: {xformTool}</span>
             <span>Lighting: {lightingPreset.toUpperCase()}</span>
             <span>Mode: {renderMode.toUpperCase()}</span>
             <span>
-              Floors Visible: {model.floors.filter((f) => f.visible).length}/{model.floors.length}
+              Floors: {model.floors.filter((f) => f.visible).length}/{model.floors.length}
             </span>
           </div>
-          <span className="font-mono text-mono-sm text-bronze-80">
-            CANONICAL MODEL: {activeProject.name.toUpperCase()} · {model.walls.length} WALLS ·{' '}
+          <span className="font-mono text-[11px] text-bronze-80">
+            {activeProject.name.toUpperCase()} · {model.walls.length} WALLS ·{' '}
             {model.openings.length} OPENINGS · {model.rooms.length} ROOMS
           </span>
         </footer>

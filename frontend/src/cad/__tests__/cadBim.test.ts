@@ -496,6 +496,12 @@ describe('BUILDOS Canonical 2D CAD & 3D BIM Engine', () => {
       createClashRulePreset('full-6-discipline', 50)
     );
     expect(report.totals.total).toBe(movedModel.clashes.length);
+
+    // Ensure repeated clash runs never produce duplicate clash IDs or CL-codes
+    const rerun1 = runGeometricClashDetection(movedModel, 50);
+    const rerun2 = runGeometricClashDetection({ ...movedModel, clashes: rerun1 }, 75);
+    expect(new Set(rerun2.map((c) => c.id)).size).toBe(rerun2.length);
+    expect(new Set(rerun2.map((c) => c.code)).size).toBe(rerun2.length);
   });
 });
 

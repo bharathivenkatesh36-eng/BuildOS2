@@ -52,6 +52,7 @@ export interface CadCanvas2DProps {
   onCursorCoordsChange?: (pt: Point2D) => void;
   onInspectIn3D?: () => void;
   compact?: boolean;
+  readOnly?: boolean;
   furniturePreset?: BuildingObjectComponent['furnitureType'];
   roofPreset?: BuildingObjectComponent['roofStyle'];
   mepDevicePreset?: MepDevicePreset;
@@ -113,6 +114,7 @@ export const CadCanvas2D: React.FC<CadCanvas2DProps> = ({
   onCursorCoordsChange,
   onInspectIn3D,
   compact = false,
+  readOnly = false,
   furniturePreset = 'dining-table',
   roofPreset = 'cantilever',
   mepDevicePreset,
@@ -345,6 +347,13 @@ export const CadCanvas2D: React.FC<CadCanvas2DProps> = ({
       if (e.code === 'Space') {
         e.preventDefault();
         setSpacePressed(true);
+        return;
+      }
+
+      if (readOnly) {
+        if (e.key === 'Escape') {
+          setSelectedIds([]);
+        }
         return;
       }
 
@@ -776,8 +785,8 @@ export const CadCanvas2D: React.FC<CadCanvas2DProps> = ({
   const handlePointerDown = (e: React.PointerEvent<SVGSVGElement>) => {
     setContextMenu(null);
 
-    // Middle mouse, Space+left, or activeTool === 'pan' initiates viewport pan
-    if (e.button === 1 || spacePressed || activeTool === 'pan') {
+    // Middle mouse, Space+left, activeTool === 'pan', or readOnly background initiates viewport pan
+    if (e.button === 1 || spacePressed || activeTool === 'pan' || (readOnly && e.button === 0)) {
       e.preventDefault();
       setDragState({
         kind: 'pan',
@@ -788,7 +797,7 @@ export const CadCanvas2D: React.FC<CadCanvas2DProps> = ({
       return;
     }
 
-    if (e.button !== 0) return;
+    if (readOnly || e.button !== 0) return;
 
     const rawMm = clientToWorldMm(e.clientX, e.clientY);
     const snap = updateSnapForCursor(rawMm, e.shiftKey);
@@ -1239,6 +1248,11 @@ export const CadCanvas2D: React.FC<CadCanvas2DProps> = ({
     e.stopPropagation();
     setContextMenu(null);
 
+    if (readOnly) {
+      setSelectedIds([id]);
+      return;
+    }
+
     if (activeTool === 'split' && clickMm) {
       splitWall(id, clickMm);
       return;
@@ -1376,6 +1390,7 @@ export const CadCanvas2D: React.FC<CadCanvas2DProps> = ({
             onPointerUp={handlePointerUp}
             onWheel={handleWheel}
             onDoubleClick={() => {
+              if (readOnly) return;
               if (isRouteTool && polyPoints.length >= 2) {
                 commitDraftRoute(polyPoints);
                 return;
@@ -1388,6 +1403,7 @@ export const CadCanvas2D: React.FC<CadCanvas2DProps> = ({
             }}
             onContextMenu={(e) => {
               e.preventDefault();
+              if (readOnly) return;
               const rect = containerRef.current?.getBoundingClientRect();
               if (rect) {
                 setContextMenu({
@@ -1397,7 +1413,9 @@ export const CadCanvas2D: React.FC<CadCanvas2DProps> = ({
               }
             }}
             className={`w-full h-full select-none touch-none ${
-              spacePressed || activeTool === 'pan' || dragState.kind === 'pan'
+              readOnly
+                ? 'cursor-grab active:cursor-grabbing'
+                : spacePressed || activeTool === 'pan' || dragState.kind === 'pan'
                 ? 'cursor-grab active:cursor-grabbing'
                 : activeTool === 'select'
                 ? 'cursor-default'
@@ -1543,7 +1561,7 @@ export const CadCanvas2D: React.FC<CadCanvas2DProps> = ({
                     onMouseEnter={() => setHoveredId(obj.id)}
                     onMouseLeave={() => setHoveredId(null)}
                     onPointerDown={(e) => {
-                      if (activeTool !== 'select' || obj.locked) return;
+                      if (readOnly || activeTool !== 'select' || obj.locked) return;
                       e.stopPropagation();
                       if (!selectedIds.includes(obj.id) && !e.shiftKey) setSelectedIds([obj.id]);
                       const raw = clientToWorldMm(e.clientX, e.clientY);
@@ -1652,7 +1670,7 @@ export const CadCanvas2D: React.FC<CadCanvas2DProps> = ({
                   onMouseEnter={() => setHoveredId(w.id)}
                   onMouseLeave={() => setHoveredId(null)}
                   onPointerDown={(e) => {
-                    if (activeTool !== 'select' || w.locked) return;
+                    if (readOnly || activeTool !== 'select' || w.locked) return;
                     e.stopPropagation();
                     if (!selectedIds.includes(w.id) && !e.shiftKey) setSelectedIds([w.id]);
                     const raw = clientToWorldMm(e.clientX, e.clientY);
@@ -1750,7 +1768,7 @@ export const CadCanvas2D: React.FC<CadCanvas2DProps> = ({
                   onMouseEnter={() => setHoveredId(op.id)}
                   onMouseLeave={() => setHoveredId(null)}
                   onPointerDown={(e) => {
-                    if (activeTool !== 'select' || op.locked) return;
+                    if (readOnly || activeTool !== 'select' || op.locked) return;
                     e.stopPropagation();
                     setSelectedIds([op.id]);
                     setDragState({
@@ -1851,7 +1869,7 @@ export const CadCanvas2D: React.FC<CadCanvas2DProps> = ({
                     onMouseEnter={() => setHoveredId(obj.id)}
                     onMouseLeave={() => setHoveredId(null)}
                     onPointerDown={(e) => {
-                      if (activeTool !== 'select' || obj.locked) return;
+                      if (readOnly || activeTool !== 'select' || obj.locked) return;
                       e.stopPropagation();
                       if (!selectedIds.includes(obj.id) && !e.shiftKey) setSelectedIds([obj.id]);
                       const raw = clientToWorldMm(e.clientX, e.clientY);
@@ -2364,7 +2382,7 @@ export const CadCanvas2D: React.FC<CadCanvas2DProps> = ({
             })}
 
             {/* 7. Selected Wall Handles (Start / End / Midpoint Drag) */}
-            {selectedWall && !selectedWall.locked && activeTool === 'select' && (() => {
+            {!readOnly && selectedWall && !selectedWall.locked && activeTool === 'select' && (() => {
               const ew = getWallEffective(selectedWall);
               const mid = {
                 x: (ew.startMm.x + ew.endMm.x) / 2,

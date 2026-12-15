@@ -94,9 +94,9 @@ export const WorkspaceSplitView: React.FC<WorkspaceSplitViewProps> = ({
   ];
 
   return (
-    <div className="flex-1 flex flex-col min-h-0 bg-light-surface">
+    <div className="flex-1 flex flex-col min-h-0 overflow-hidden bg-light-surface">
       {/* Split Workspace Sub-Toolbar */}
-      <div className="px-gutter-md py-gutter-xs bg-light-surface-container border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm shrink-0">
+      <div className="px-3 py-1 bg-light-surface-container border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-1.5 shrink-0">
         <div className="flex flex-wrap items-center gap-gutter-xs">
           <button
             type="button"
@@ -251,10 +251,10 @@ export const WorkspaceSplitView: React.FC<WorkspaceSplitViewProps> = ({
       </div>
 
       {/* Main Split Body + Right Inspector */}
-      <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 min-h-0">
+      <div className="flex-1 flex flex-col lg:flex-row min-h-0 overflow-hidden">
         <div
           ref={splitContainerRef}
-          className="lg:col-span-9 flex flex-col lg:flex-row min-h-[540px] overflow-hidden relative"
+          className="flex-1 flex flex-col lg:flex-row min-w-0 min-h-[360px] lg:min-h-0 overflow-hidden relative"
         >
           {/* Left Pane: 2D CAD */}
           <div
@@ -401,7 +401,7 @@ export const WorkspaceSplitView: React.FC<WorkspaceSplitViewProps> = ({
         </div>
 
         {/* Unified Live Inspector */}
-        <div className="lg:col-span-3 min-h-0">
+        <div className="w-full lg:w-[290px] xl:w-[310px] shrink-0 min-h-0 lg:h-full overflow-hidden">
           <InspectorPanel
             onRequest3DFit={() => {
               setCameraPreset('fit');

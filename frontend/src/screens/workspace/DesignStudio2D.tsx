@@ -429,9 +429,9 @@ export const DesignStudio2D: React.FC = () => {
             }}
           />
         ) : (
-          <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 bg-light-surface min-h-0">
+          <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 bg-light-surface min-h-0 lg:overflow-hidden">
             {/* Left Tools Sidebar */}
-            <aside className="lg:col-span-2 bg-light-surface-container-lowest border-b lg:border-b-0 lg:border-r border-light-outline-variant flex flex-col min-h-0">
+            <aside className="lg:col-span-2 lg:h-full overflow-hidden bg-light-surface-container-lowest border-b lg:border-b-0 lg:border-r border-light-outline-variant flex flex-col min-h-0">
               <div className="px-gutter-md py-gutter-sm border-b border-light-outline-variant flex items-center justify-between shrink-0">
                 <span className="font-label text-label-md uppercase text-light-on-surface">
                   Drafting Tools
@@ -662,7 +662,7 @@ export const DesignStudio2D: React.FC = () => {
             </aside>
 
             {/* Center Interactive Vector CAD Canvas */}
-            <main className="lg:col-span-7 bg-light-surface-container-lowest relative flex flex-col overflow-hidden min-h-[540px]">
+            <main className="lg:col-span-7 bg-light-surface-container-lowest relative flex flex-col overflow-hidden min-h-[360px] lg:min-h-0">
               <div className="px-gutter-md py-gutter-xs bg-light-surface-container-low border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm shrink-0">
                 <div className="flex items-center gap-gutter-md">
                   <span className="font-label text-label-sm uppercase text-light-outline">
@@ -744,7 +744,7 @@ export const DesignStudio2D: React.FC = () => {
             </main>
 
             {/* Right Inspector */}
-            <div className="lg:col-span-3 min-h-0">
+            <div className="lg:col-span-3 min-h-0 lg:h-full overflow-hidden">
               <InspectorPanel />
             </div>
           </div>

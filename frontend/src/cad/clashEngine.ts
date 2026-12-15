@@ -448,7 +448,14 @@ export function runGeometricClashDetectionWithSummary(
 
   const pairDedupe = new Set<string>();
   const detected: DetectedClash[] = [];
-  let seq = 101;
+  const usedIds = new Set<string>();
+  const usedCodes = new Set<string>();
+  let maxExistingSeq = 100;
+  for (const prev of model.clashes || []) {
+    const m = /^CL-(\d+)$/.exec(prev.code || '');
+    if (m) maxExistingSeq = Math.max(maxExistingSeq, Number(m[1]));
+  }
+  let seq = maxExistingSeq + 1;
   let broadPhasePairs = 0;
   let narrowPhaseChecks = 0;
 
@@ -488,11 +495,22 @@ export function runGeometricClashDetectionWithSummary(
     };
 
     const prev = previousMap.get(`${a.id}::${b.id}`);
-    const code = prev?.code || `CL-${seq++}`;
+    let code = prev?.code;
+    let id = prev?.id;
+    if (!code || usedCodes.has(code) || !id || usedIds.has(id)) {
+      while (usedCodes.has(`CL-${seq}`) || usedIds.has(`CL-${seq}`)) {
+        seq++;
+      }
+      code = `CL-${seq++}`;
+      id = code;
+    }
+    usedCodes.add(code);
+    usedIds.add(id);
+
     const floor = floorMap.get(a.floorId);
 
     detected.push({
-      id: prev?.id || code,
+      id,
       code,
       severity,
       severityTier,
