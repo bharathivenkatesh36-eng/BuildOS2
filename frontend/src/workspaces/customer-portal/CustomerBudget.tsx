@@ -39,7 +39,7 @@ export const CustomerBudget: React.FC = () => {
   return (
     <div className="flex flex-col gap-gutter-lg">
       {/* Header & Financial Confidentiality Notice */}
-      <section className="bg-white border border-light-outline-variant rounded-xs p-gutter-lg flex flex-col gap-gutter-md">
+      <section className="bg-white border border-light-outline-variant border-t-2 border-t-muted-bronze rounded-xs p-gutter-lg flex flex-col gap-gutter-md">
         <div className="flex flex-wrap items-start justify-between gap-gutter-md">
           <div>
             <span className="font-label text-label-sm uppercase text-bronze-40 block">

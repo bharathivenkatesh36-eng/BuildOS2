@@ -3,11 +3,17 @@ import { AppShell } from '../../components/AppShell';
 import { ConfirmModal } from '../../components/UXPrimitives';
 import { useBuildOS } from '../../context/BuildOSContext';
 import {
+  type CloudClientShareLink,
+  type CloudProjectInvite,
+  loadClientShareLinksCloud,
+  loadProjectInvitesCloud,
+} from '../../services/cloudSyncService';
+import {
   localOrgSettingsService,
   validateOrgProfile,
 } from '../../services/orgSettingsService';
 import { useOrgSettingsStore } from '../../state/orgSettingsStore';
-import type { ScreenRoute } from '../../types/buildos';
+import type { ScreenRoute, UserRole } from '../../types/buildos';
 import type {
   MemberAccessStatus,
   OrgAdminSectionId,
@@ -40,7 +46,38 @@ const ADMIN_SECTIONS: Array<{ id: OrgAdminSectionId; label: string; icon: string
 ];
 
 export const OrgSettingsScreen: React.FC = () => {
-  const { navigate, activeOrg, projects, user, activeRole } = useBuildOS();
+  const {
+    navigate,
+    activeOrg,
+    projects,
+    user,
+    activeRole,
+    firebaseUser,
+    activeProject,
+    activeCloudProjectId,
+    inviteProjectMember,
+    inviteProjectMemberByEmail,
+    createProjectShareLink,
+    revokeProjectShareLink,
+  } = useBuildOS();
+  const [collabUid, setCollabUid] = useState('');
+  const [collabFeedback, setCollabFeedback] = useState<string | null>(null);
+  const [cloudInvites, setCloudInvites] = useState<CloudProjectInvite[]>([]);
+  const [cloudShareLinks, setCloudShareLinks] = useState<CloudClientShareLink[]>([]);
+
+  useEffect(() => {
+    if (!activeCloudProjectId || !firebaseUser?.emailVerified) {
+      setCloudInvites([]);
+      setCloudShareLinks([]);
+      return;
+    }
+    loadProjectInvitesCloud(activeCloudProjectId)
+      .then(setCloudInvites)
+      .catch(() => {});
+    loadClientShareLinksCloud(activeCloudProjectId)
+      .then(setCloudShareLinks)
+      .catch(() => {});
+  }, [activeCloudProjectId, firebaseUser]);
 
   const ensureOrg = useOrgSettingsStore((s) => s.ensureOrg);
   const orgSlugKey = useMemo(
@@ -132,6 +169,29 @@ export const OrgSettingsScreen: React.FC = () => {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
+
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return;
+    const elements = ADMIN_SECTIONS.map((s) => document.getElementById(s.id)).filter(
+      (el): el is HTMLElement => Boolean(el)
+    );
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]?.target?.id) {
+          setActiveNav(visible[0].target.id as OrgAdminSectionId);
+        }
+      },
+      { rootMargin: '-96px 0px -55% 0px', threshold: 0.05 }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 
   function guardedNavigate(route: ScreenRoute) {
     if (unsavedChanges) {
@@ -267,7 +327,7 @@ export const OrgSettingsScreen: React.FC = () => {
     orgState.members.find((m) => m.id === selectedMemberId) || null;
 
   return (
-    <AppShell fullBleed>
+    <AppShell>
       <div className="flex-1 flex flex-col bg-light-surface text-light-on-surface">
         {/* Sub-header toolbar */}
         <div className="bg-light-primary text-light-on-primary border-b border-navy-20 px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
@@ -369,12 +429,17 @@ export const OrgSettingsScreen: React.FC = () => {
         <div className="flex-1 grid grid-cols-1 lg:grid-cols-12">
           <aside
             className={`${
-              mobileMenuOpen ? 'block' : 'hidden'
-            } lg:block lg:col-span-3 bg-light-surface-container-lowest border-b lg:border-b-0 lg:border-r border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm`}
+              mobileMenuOpen ? 'flex' : 'hidden'
+            } lg:flex lg:col-span-3 bg-light-surface-container-lowest border-b lg:border-b-0 lg:border-r border-light-outline-variant p-gutter-md flex-col gap-gutter-sm lg:sticky lg:top-[56px] lg:self-start lg:max-h-[calc(100vh-56px)] lg:overflow-y-auto arch-scroll`}
           >
-            <span className="font-label text-label-md uppercase text-light-outline">
-              Administration (8)
-            </span>
+            <div className="flex items-center justify-between pb-1 border-b border-light-outline-variant/60">
+              <span className="font-label text-label-md uppercase text-bronze-40">
+                Administration
+              </span>
+              <span className="font-mono text-[10px] text-light-outline tabular-nums">
+                8 SECTIONS
+              </span>
+            </div>
             <nav aria-label="Organization Settings Navigation" className="flex flex-col gap-gutter-xs">
               {ADMIN_SECTIONS.map((sec) => {
                 const active = activeNav === sec.id;
@@ -383,10 +448,10 @@ export const OrgSettingsScreen: React.FC = () => {
                     key={sec.id}
                     type="button"
                     onClick={() => jumpTo(sec.id)}
-                    className={`w-full text-left px-gutter-sm py-gutter-xs rounded-xs inline-flex items-center gap-gutter-sm font-body text-body-sm text-light-on-surface border cursor-pointer ${
+                    className={`w-full text-left px-gutter-sm py-2 rounded-xs inline-flex items-center gap-gutter-sm font-body text-body-sm text-light-on-surface border-l-2 transition-colors cursor-pointer ${
                       active
-                        ? 'bg-ivory-95 border-light-secondary'
-                        : 'bg-light-surface-container-low border-light-outline-variant hover:border-light-secondary'
+                        ? 'bg-ivory-95 border-l-muted-bronze border-y border-r border-y-light-outline-variant/60 border-r-light-outline-variant/60 font-medium text-deep-navy'
+                        : 'bg-light-surface-container-low/60 border-l-transparent border border-light-outline-variant/60 hover:border-light-secondary'
                     }`}
                   >
                     <span
@@ -397,7 +462,7 @@ export const OrgSettingsScreen: React.FC = () => {
                     >
                       {sec.icon}
                     </span>
-                    <span>{sec.label}</span>
+                    <span className="truncate">{sec.label}</span>
                   </button>
                 );
               })}
@@ -417,6 +482,50 @@ export const OrgSettingsScreen: React.FC = () => {
                 </span>
               )}
             </div>
+
+            {firebaseUser && (
+              <div className="p-gutter-sm bg-ivory-95 border border-muted-bronze/40 rounded-xs flex flex-col gap-1.5">
+                <span className="font-label text-[10px] uppercase text-bronze-40">
+                  Cloud Collaboration UID
+                </span>
+                <span className="font-mono text-[10px] text-deep-navy break-all">
+                  {firebaseUser.uid}
+                </span>
+                <form
+                  onSubmit={async (e) => {
+                    e.preventDefault();
+                    if (!collabUid.trim()) return;
+                    try {
+                      await inviteProjectMember(collabUid.trim());
+                      setCollabFeedback(`Added member to ${activeProject.name}`);
+                      setCollabUid('');
+                    } catch (err) {
+                      setCollabFeedback(
+                        err instanceof Error ? err.message : 'Unable to add member.'
+                      );
+                    }
+                  }}
+                  className="flex gap-1 pt-1"
+                >
+                  <input
+                    type="text"
+                    value={collabUid}
+                    onChange={(e) => setCollabUid(e.target.value)}
+                    placeholder="Teammate UID..."
+                    className="flex-1 min-w-0 px-2 py-1 bg-white border border-light-outline-variant rounded-xs font-mono text-[10px]"
+                  />
+                  <button
+                    type="submit"
+                    className="px-2 py-1 bg-deep-navy text-white rounded-xs font-mono text-[10px] uppercase cursor-pointer"
+                  >
+                    Add
+                  </button>
+                </form>
+                {collabFeedback && (
+                  <span className="font-mono text-[10px] text-bronze-40">{collabFeedback}</span>
+                )}
+              </div>
+            )}
           </aside>
 
           <div className="lg:col-span-9 p-gutter-md md:p-gutter-lg bg-light-surface flex flex-col gap-gutter-lg">
@@ -486,13 +595,54 @@ export const OrgSettingsScreen: React.FC = () => {
               roles={orgState.roles}
               projects={projects}
               canManage={canAdminOrg}
+              cloudInvites={cloudInvites}
+              activeCloudProjectId={activeCloudProjectId}
               onCreateInvite={(payload) => {
                 const res = createInvitation(activeOrg, payload, user.name, activeRole);
                 if (res.ok) {
-                  showNotice(
-                    'success',
-                    `Invitation queued for ${payload.email} (expires ${payload.expiresAt.slice(0, 10)}).`
-                  );
+                  if (firebaseUser?.emailVerified && activeCloudProjectId) {
+                    const roleDef = orgState.roles.find((r) => r.id === payload.orgRoleId);
+                    const roleName = roleDef?.name || 'Architect';
+                    const mappedRole: UserRole =
+                      roleName === 'Project Administrator' ||
+                      roleName === 'Architect' ||
+                      roleName === 'Structural Engineer' ||
+                      roleName === 'MEP Engineer' ||
+                      roleName === 'Contractor' ||
+                      roleName === 'Customer'
+                        ? (roleName as UserRole)
+                        : payload.discipline === 'Structural'
+                        ? 'Structural Engineer'
+                        : payload.discipline === 'Electrical' ||
+                          payload.discipline === 'Plumbing' ||
+                          payload.discipline === 'HVAC'
+                        ? 'MEP Engineer'
+                        : payload.permissionScope === 'Client Review'
+                        ? 'Customer'
+                        : 'Architect';
+
+                    inviteProjectMemberByEmail(payload.email, mappedRole)
+                      .then((created) => {
+                        setCloudInvites((prev) => [created, ...prev]);
+                        showNotice(
+                          'success',
+                          `Cloud email invite issued for ${payload.email} (auto-claims on verified Google sign-in).`
+                        );
+                      })
+                      .catch((err) => {
+                        showNotice(
+                          'warning',
+                          `Saved local invite, but cloud invite failed: ${
+                            err instanceof Error ? err.message : 'Network error'
+                          }`
+                        );
+                      });
+                  } else {
+                    showNotice(
+                      'success',
+                      `Invitation queued for ${payload.email} (expires ${payload.expiresAt.slice(0, 10)}).`
+                    );
+                  }
                 }
                 return res;
               }}
@@ -544,6 +694,18 @@ export const OrgSettingsScreen: React.FC = () => {
               sharedLinks={orgState.sharedLinks}
               projects={projects}
               canManageSecurity={canAdminOrg}
+              cloudShareLinks={cloudShareLinks}
+              activeCloudProjectId={activeCloudProjectId}
+              onRevokeCloudShareLink={(tokenId) => {
+                revokeProjectShareLink(tokenId)
+                  .then(() => {
+                    setCloudShareLinks((prev) =>
+                      prev.map((l) => (l.id === tokenId ? { ...l, active: false } : l))
+                    );
+                    showNotice('warning', 'Revoked cloud client review link.');
+                  })
+                  .catch(() => showNotice('error', 'Failed to revoke cloud client link.'));
+              }}
               onRevokeSession={(sessionId) => {
                 revokeSession(activeOrg, sessionId, user.name, activeRole);
                 showNotice('warning', 'Session revoked.');
@@ -554,7 +716,21 @@ export const OrgSettingsScreen: React.FC = () => {
               }}
               onCreateSharedLink={(link) => {
                 createSharedLink(activeOrg, link, user.name, activeRole);
-                showNotice('success', `Created shared link "${link.name}".`);
+                if (firebaseUser?.emailVerified && activeCloudProjectId) {
+                  createProjectShareLink(link.name)
+                    .then((created) => {
+                      setCloudShareLinks((prev) => [created, ...prev]);
+                      showNotice(
+                        'success',
+                        `Created live cloud review link "${link.name}" — copy its client URL below.`
+                      );
+                    })
+                    .catch(() =>
+                      showNotice('success', `Created shared link "${link.name}" locally.`)
+                    );
+                } else {
+                  showNotice('success', `Created shared link "${link.name}".`);
+                }
               }}
               onRequestRevokeLink={(lnk) => setLinkToRevoke(lnk)}
             />

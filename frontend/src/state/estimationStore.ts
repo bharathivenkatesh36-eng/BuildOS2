@@ -251,6 +251,18 @@ interface EstimationStore {
     builtUpAreaSqM: number;
     floorsCount: number;
   }) => ProjectEstimationState;
+  hydrateEstimationFromCloud: (
+    projectId: string,
+    cloudPatch: {
+      currency?: string;
+      regionalProfileId?: string;
+      approvedBudgetBase?: number;
+      boqRateOverrides?: Record<string, { rate: number | null; notes?: string }>;
+      customBoqItems?: BoqLineItem[];
+      deletedBoqIds?: string[];
+      costConfig?: Partial<CostPlanConfig>;
+    }
+  ) => void;
 
   updateSetup: (projectId: string, patch: Partial<ProjectEstimationSetup>) => void;
   applyRegionalScheduleProfile: (projectId: string, profileId: string, resetRatesToSchedule?: boolean) => void;
@@ -365,6 +377,34 @@ export const useEstimationStore = create<EstimationStore>((set, get) => {
       persistProjectState(params.projectId, initial);
       return initial;
     },
+
+    hydrateEstimationFromCloud: (projectId, cloudPatch) =>
+      commitProject(projectId, (prev) => ({
+        ...prev,
+        regionalProfileId: cloudPatch.regionalProfileId || prev.regionalProfileId,
+        setup: {
+          ...prev.setup,
+          ...(cloudPatch.currency ? { currency: cloudPatch.currency as CurrencyCode } : {}),
+          ...(typeof cloudPatch.approvedBudgetBase === 'number'
+            ? { approvedBudgetBase: cloudPatch.approvedBudgetBase }
+            : {}),
+        },
+        boqRateOverrides: {
+          ...prev.boqRateOverrides,
+          ...(cloudPatch.boqRateOverrides || {}),
+        },
+        customBoqItems:
+          cloudPatch.customBoqItems && cloudPatch.customBoqItems.length > 0
+            ? cloudPatch.customBoqItems
+            : prev.customBoqItems,
+        deletedBoqIds:
+          cloudPatch.deletedBoqIds && cloudPatch.deletedBoqIds.length > 0
+            ? cloudPatch.deletedBoqIds
+            : prev.deletedBoqIds,
+        costConfig: cloudPatch.costConfig
+          ? { ...prev.costConfig, ...cloudPatch.costConfig }
+          : prev.costConfig,
+      })),
 
     updateSetup: (projectId, patch) =>
       commitProject(projectId, (prev) => {

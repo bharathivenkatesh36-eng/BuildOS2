@@ -1,13 +1,34 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { useBuildOS } from '../../context/BuildOSContext';
+import {
+  createPortalUpdateCloud,
+  subscribeProjectPortalUpdates,
+  type CloudPortalUpdate,
+} from '../../services/cloudSyncService';
 import { sanitizeTextInput } from '../../services/customerPortalService';
 import { useCustomerPortalStore } from '../../state/customerPortalStore';
 import { useCustomerPortalData } from './customerPortalHooks';
 
 export const CustomerMessages: React.FC = () => {
+  const { authReady, firebaseUser, activeCloudProjectId } = useBuildOS();
   const { activeProject, portalState, accessCtx } = useCustomerPortalData();
   const addMessageReply = useCustomerPortalStore((s) => s.addMessageReply);
   const createMessageThread = useCustomerPortalStore((s) => s.createMessageThread);
   const markThreadRead = useCustomerPortalStore((s) => s.markThreadRead);
+  const [cloudMessages, setCloudMessages] = useState<CloudPortalUpdate[]>([]);
+
+  const isCloudLive = Boolean(authReady && firebaseUser && firebaseUser.emailVerified && activeCloudProjectId);
+
+  useEffect(() => {
+    if (!isCloudLive || !activeCloudProjectId) {
+      setCloudMessages([]);
+      return;
+    }
+    const unsub = subscribeProjectPortalUpdates(activeCloudProjectId, (items) => {
+      setCloudMessages(items.filter((i) => i.kind === 'message'));
+    });
+    return () => unsub();
+  }, [isCloudLive, activeCloudProjectId]);
 
   const [selectedThreadId, setSelectedThreadId] = useState<string>(
     portalState.threads[0]?.id || ''
@@ -52,6 +73,15 @@ export const CustomerMessages: React.FC = () => {
       clean,
       attachmentLabel || undefined
     );
+    if (isCloudLive && activeCloudProjectId && firebaseUser) {
+      void createPortalUpdateCloud(activeCloudProjectId, firebaseUser.uid, {
+        authorName: accessCtx.userName,
+        kind: 'message',
+        title: activeThread.subject,
+        detail: clean,
+        status: 'pending',
+      }).catch(() => {});
+    }
     setReplyText('');
     setAttachmentLabel('');
   };
@@ -72,6 +102,15 @@ export const CustomerMessages: React.FC = () => {
       senderName: accessCtx.userName,
       body: cleanBody,
     });
+    if (isCloudLive && activeCloudProjectId && firebaseUser) {
+      void createPortalUpdateCloud(activeCloudProjectId, firebaseUser.uid, {
+        authorName: accessCtx.userName,
+        kind: 'message',
+        title: cleanSub,
+        detail: cleanBody,
+        status: 'pending',
+      }).catch(() => {});
+    }
     setNewSubject('');
     setNewLinkedContext('');
     setNewBody('');
@@ -217,6 +256,21 @@ export const CustomerMessages: React.FC = () => {
                     )}
                   </div>
                 ))}
+                {cloudMessages.length > 0 && (
+                  <div className="p-gutter-sm bg-ivory-95/80 border border-muted-bronze/40 rounded-xs">
+                    <span className="font-mono text-[10px] uppercase text-bronze-40 block mb-1">
+                      Live Cloud Thread Feed ({cloudMessages.length})
+                    </span>
+                    <div className="space-y-1">
+                      {cloudMessages.slice(0, 3).map((cm) => (
+                        <div key={cm.id} className="font-body text-body-sm text-deep-navy">
+                          <span className="font-mono text-[10px] text-bronze-40">{cm.authorName}:</span>{' '}
+                          {cm.detail || cm.title}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
 
               <form

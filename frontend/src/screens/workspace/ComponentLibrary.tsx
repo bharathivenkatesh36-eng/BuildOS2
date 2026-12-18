@@ -188,7 +188,7 @@ export const ComponentLibrary: React.FC = () => {
   };
 
   return (
-    <AppShell fullBleed>
+    <AppShell>
       <div className="flex-1 flex flex-col bg-light-surface text-light-on-surface">
         {/* Compact Library Ribbon */}
         <header className="bg-light-primary text-light-on-primary border-b border-navy-20 h-12 px-gutter-md flex items-center justify-between gap-gutter-md">
@@ -249,12 +249,12 @@ export const ComponentLibrary: React.FC = () => {
       {/* Main 3-Pane Library */}
       <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 bg-light-surface">
         {/* Left: 7 Disciplines */}
-        <aside className="lg:col-span-3 xl:col-span-2 bg-light-surface-container-lowest border-b lg:border-b-0 lg:border-r border-light-outline-variant flex flex-col">
-          <div className="px-gutter-md py-gutter-sm border-b border-light-outline-variant flex items-center justify-between">
+        <aside className="lg:col-span-3 xl:col-span-2 bg-light-surface-container-lowest border-b lg:border-b-0 lg:border-r border-light-outline-variant flex flex-col lg:sticky lg:top-[56px] lg:self-start lg:max-h-[calc(100vh-56px)] lg:overflow-y-auto arch-scroll">
+          <div className="px-gutter-md py-gutter-sm border-b border-light-outline-variant flex items-center justify-between bg-ivory-95/60">
             <span className="font-label text-label-md uppercase text-light-on-surface">
               Disciplines
             </span>
-            <span className="font-mono text-mono-sm text-light-outline">7 GROUPS</span>
+            <span className="font-mono text-mono-sm text-bronze-40">7 GROUPS</span>
           </div>
 
           <nav
@@ -272,18 +272,18 @@ export const ComponentLibrary: React.FC = () => {
                   key={disc}
                   type="button"
                   onClick={() => setActiveDisc(disc)}
-                  className={`text-left px-gutter-sm py-gutter-sm rounded-xs flex items-center justify-between shrink-0 border cursor-pointer ${
+                  className={`text-left px-gutter-sm py-gutter-sm rounded-xs flex items-center justify-between shrink-0 border-l-2 transition-colors cursor-pointer ${
                     active
-                      ? 'bg-light-surface-container border-muted-bronze'
-                      : 'border-transparent hover:bg-light-surface-container-low'
+                      ? 'bg-ivory-95 border-l-muted-bronze border-y border-r border-y-light-outline-variant/60 border-r-light-outline-variant/60 font-medium'
+                      : 'border-l-transparent border border-transparent hover:bg-light-surface-container-low'
                   }`}
                 >
                   <span className="font-body text-body-sm text-light-on-surface">
                     {disc === 'All' ? 'All Disciplines' : disc}
                   </span>
                   <span
-                    className={`font-mono text-mono-sm ${
-                      active ? 'text-bronze-40' : 'text-light-outline'
+                    className={`font-mono text-mono-sm tabular-nums ${
+                      active ? 'text-bronze-30' : 'text-light-outline'
                     }`}
                   >
                     {count}
@@ -349,10 +349,10 @@ export const ComponentLibrary: React.FC = () => {
                     setSelectedId(c.id);
                     setAddedToast(false);
                   }}
-                  className={`cursor-pointer bg-light-surface-container-lowest border rounded-xs p-gutter-md flex flex-col gap-gutter-sm transition-colors duration-state-change ${
+                  className={`cursor-pointer bg-light-surface-container-lowest border rounded-xs p-gutter-md flex flex-col gap-gutter-sm transition-all duration-state-change ${
                     isSel
-                      ? 'border-muted-bronze'
-                      : 'border-light-outline-variant hover:border-light-primary'
+                      ? 'border-muted-bronze shadow-sm ring-1 ring-muted-bronze/30'
+                      : 'border-light-outline-variant hover:border-deep-navy/40 hover:shadow-xs'
                   }`}
                 >
                   <div className="h-28 bg-light-surface border border-light-outline-variant rounded-xs flex items-center justify-center relative">
@@ -399,8 +399,8 @@ export const ComponentLibrary: React.FC = () => {
 
         {/* Right Inspector */}
         {selected && (
-          <aside className="lg:col-span-3 bg-light-surface-container-lowest border-t lg:border-t-0 lg:border-l border-light-outline-variant flex flex-col">
-            <div className="px-gutter-md py-gutter-sm border-b border-light-outline-variant flex items-center justify-between">
+          <aside className="lg:col-span-3 bg-light-surface-container-lowest border-t lg:border-t-0 lg:border-l border-light-outline-variant flex flex-col lg:sticky lg:top-[56px] lg:self-start lg:max-h-[calc(100vh-56px)] lg:overflow-y-auto arch-scroll">
+            <div className="px-gutter-md py-gutter-sm border-b border-light-outline-variant flex items-center justify-between bg-ivory-95/60">
               <span className="font-label text-label-md uppercase text-light-on-surface">
                 Component Inspector
               </span>

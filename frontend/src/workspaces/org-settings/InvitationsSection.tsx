@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import type { CloudProjectInvite } from '../../services/cloudSyncService';
 import type { ProjectRecord } from '../../types/buildos';
 import type {
   OrgInvitation,
@@ -11,6 +12,8 @@ interface InvitationsSectionProps {
   roles: OrgRoleDefinition[];
   projects: ProjectRecord[];
   canManage: boolean;
+  cloudInvites?: CloudProjectInvite[];
+  activeCloudProjectId?: string | null;
   onCreateInvite: (payload: {
     email: string;
     orgRoleId: string;
@@ -30,6 +33,8 @@ export const InvitationsSection: React.FC<InvitationsSectionProps> = ({
   roles,
   projects,
   canManage,
+  cloudInvites = [],
+  activeCloudProjectId = null,
   onCreateInvite,
   onResendInvite,
   onRevokeInvite,
@@ -233,6 +238,72 @@ export const InvitationsSection: React.FC<InvitationsSectionProps> = ({
             </div>
           )}
         </form>
+      )}
+
+      {activeCloudProjectId && (
+        <div className="bg-ivory-95/70 border border-muted-bronze/50 rounded-xs p-gutter-sm flex flex-col gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span className="font-label text-[10px] uppercase text-bronze-40 block">
+                LIVE FIRESTORE EMAIL INVITATIONS · AUTO-CLAIM ON SIGN-IN
+              </span>
+              <p className="font-body text-[12px] text-charcoal/80">
+                Recipients signing in with a matching verified Google email automatically join this cloud project, or can open their invite link directly.
+              </p>
+            </div>
+            <span className="font-mono text-[10px] text-deep-navy tabular-nums">
+              {cloudInvites.length} CLOUD INVITES
+            </span>
+          </div>
+          {cloudInvites.length > 0 && (
+            <div className="divide-y divide-light-outline-variant bg-white border border-light-outline-variant rounded-xs">
+              {cloudInvites.map((ci) => (
+                <div
+                  key={ci.id}
+                  className="px-3 py-2 flex flex-wrap items-center justify-between gap-2"
+                >
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span className="font-body text-body-sm font-medium text-deep-navy">
+                        {ci.email}
+                      </span>
+                      <span
+                        className={`px-1.5 py-0.5 rounded-xs font-mono text-[10px] uppercase border ${
+                          ci.status === 'accepted'
+                            ? 'bg-success/10 border-success/40 text-success'
+                            : 'bg-ivory-95 border-muted-bronze text-bronze-40'
+                        }`}
+                      >
+                        {ci.status}
+                      </span>
+                    </div>
+                    <span className="font-mono text-[10px] text-light-outline block">
+                      {ci.role} · Project {ci.projectName}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      const joinUrl = `${window.location.origin}/?inviteProject=${encodeURIComponent(
+                        activeCloudProjectId
+                      )}&inviteId=${encodeURIComponent(ci.id)}`;
+                      try {
+                        await navigator.clipboard.writeText(joinUrl);
+                        setCopyNotice(`Copied cloud invite URL for ${ci.email}`);
+                        setTimeout(() => setCopyNotice(null), 2800);
+                      } catch {
+                        setCopyNotice(joinUrl);
+                      }
+                    }}
+                    className="px-2.5 py-1 bg-deep-navy text-white hover:bg-navy-20 rounded-xs font-label text-[10px] uppercase cursor-pointer"
+                  >
+                    Copy Join URL
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
       )}
 
       {/* Invitation list */}

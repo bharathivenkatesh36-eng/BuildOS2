@@ -3,6 +3,8 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { TransformControls } from 'three/examples/jsm/controls/TransformControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js';
+import { OBJExporter } from 'three/examples/jsm/exporters/OBJExporter.js';
 import { wallLengthMm } from '../cad/geometry';
 import { useBuildingStore } from '../cad/store';
 import {
@@ -86,7 +88,21 @@ export interface ThreeBIMViewportProps {
   focusElementRequest?: { id: string; seq: number } | null;
   onCameraTelemetry?: (label: string) => void;
   onMeasureDistanceMm?: (distMm: number | null) => void;
+  measureResetSeq?: number;
   onRegisterCapture?: (fn: (() => string | null) | null) => void;
+  onRegisterExportGlb?: (fn: (() => Promise<void>) | null) => void;
+  onRegisterExport3D?: (
+    fn:
+      | ((
+          format: 'glb' | 'gltf' | 'obj'
+        ) => Promise<{ blob: Blob; filename: string; byteLength: number }>)
+      | null
+  ) => void;
+  sunPathConfig?: {
+    enabled: boolean;
+    timeHour: number;
+    azimuthDeg: number;
+  };
 }
 
 const _projVec = new THREE.Vector3();
@@ -134,7 +150,11 @@ export const ThreeBIMViewport: React.FC<ThreeBIMViewportProps> = ({
   onSelect,
   onCameraTelemetry,
   onMeasureDistanceMm,
+  measureResetSeq = 0,
   onRegisterCapture,
+  onRegisterExportGlb,
+  onRegisterExport3D,
+  sunPathConfig,
 }) => {
   const {
     modelsByProject,
@@ -209,6 +229,8 @@ export const ThreeBIMViewport: React.FC<ThreeBIMViewportProps> = ({
     hemiLight: THREE.HemisphereLight;
     interiorLights: THREE.PointLight[];
     clipPlane: THREE.Plane;
+    sectionFrameGroup: THREE.Group;
+    clearMeasure: () => void;
     camTransition: { active: boolean; pos: THREE.Vector3; target: THREE.Vector3 };
     targetExplode: number;
     requestRender: () => void;
@@ -307,6 +329,10 @@ export const ThreeBIMViewport: React.FC<ThreeBIMViewportProps> = ({
     sunLight.shadow.normalBias = 0.02;
     scene.add(sunLight);
 
+    const rimLight = new THREE.DirectionalLight('#DCE8F4', 0.52);
+    rimLight.position.set(-16, 12, -14);
+    scene.add(rimLight);
+
     const interior1 = new THREE.PointLight('#FFDFBA', 0.25, 18, 1.4);
     interior1.position.set(-2.5, 2.7, 0.2);
     scene.add(interior1);
@@ -319,10 +345,37 @@ export const ThreeBIMViewport: React.FC<ThreeBIMViewportProps> = ({
     interior3.position.set(-2.0, 5.8, -0.4);
     scene.add(interior3);
 
-    // Site Plinth & Grid
+    // Site Plinth, Radial Contact Shadow & Grid
     const siteGrid = new THREE.GridHelper(36, 36, '#B18B60', '#D0CBC0');
     siteGrid.position.y = -0.245;
     scene.add(siteGrid);
+
+    const contactCanvas = document.createElement('canvas');
+    contactCanvas.width = 256;
+    contactCanvas.height = 256;
+    const cctx = contactCanvas.getContext('2d');
+    if (cctx) {
+      const grad = cctx.createRadialGradient(128, 128, 18, 128, 128, 122);
+      grad.addColorStop(0, 'rgba(23, 42, 53, 0.28)');
+      grad.addColorStop(0.55, 'rgba(23, 42, 53, 0.10)');
+      grad.addColorStop(1, 'rgba(23, 42, 53, 0.0)');
+      cctx.fillStyle = grad;
+      cctx.fillRect(0, 0, 256, 256);
+    }
+    const contactTex = new THREE.CanvasTexture(contactCanvas);
+    contactTex.colorSpace = THREE.SRGBColorSpace;
+    const contactMat = new THREE.MeshBasicMaterial({
+      map: contactTex,
+      transparent: true,
+      depthWrite: false,
+      polygonOffset: true,
+      polygonOffsetFactor: -1,
+      polygonOffsetUnits: -1,
+    });
+    const contactPlane = new THREE.Mesh(new THREE.PlaneGeometry(24, 18), contactMat);
+    contactPlane.rotation.x = -Math.PI / 2;
+    contactPlane.position.set(0, -0.242, 0);
+    scene.add(contactPlane);
 
     const groundMat = new THREE.MeshStandardMaterial({
       color: '#ECE7DC',
@@ -342,6 +395,24 @@ export const ThreeBIMViewport: React.FC<ThreeBIMViewportProps> = ({
 
     const measureGroup = new THREE.Group();
     scene.add(measureGroup);
+
+    const sectionFrameGroup = new THREE.Group();
+    const secGeo = new THREE.PlaneGeometry(24, 18);
+    const secMat = new THREE.MeshBasicMaterial({
+      color: '#B18B60',
+      transparent: true,
+      opacity: 0.09,
+      side: THREE.DoubleSide,
+      depthWrite: false,
+    });
+    const secFill = new THREE.Mesh(secGeo, secMat);
+    const secEdgeGeo = new THREE.EdgesGeometry(secGeo);
+    const secEdgeMat = new THREE.LineBasicMaterial({ color: '#B18B60' });
+    const secBorder = new THREE.LineSegments(secEdgeGeo, secEdgeMat);
+    sectionFrameGroup.add(secFill);
+    sectionFrameGroup.add(secBorder);
+    sectionFrameGroup.visible = false;
+    scene.add(sectionFrameGroup);
 
     const boxHelper = new THREE.BoxHelper(new THREE.Object3D(), 0xb18b60);
     boxHelper.visible = false;
@@ -599,9 +670,9 @@ export const ThreeBIMViewport: React.FC<ThreeBIMViewportProps> = ({
               yMm: pt.y,
               zMm: Math.max(-500, zMm),
               rotationDeg: rotDeg,
-              widthMm: Math.round(obj.widthMm * attached.scale.x),
-              depthMm: Math.round(obj.depthMm * attached.scale.z),
-              heightMm: Math.round(obj.heightMm * attached.scale.y),
+              widthMm: Math.max(80, Math.round(obj.widthMm * attached.scale.x)),
+              depthMm: Math.max(80, Math.round(obj.depthMm * attached.scale.z)),
+              heightMm: Math.max(80, Math.round(obj.heightMm * attached.scale.y)),
             });
             attached.scale.set(1, 1, 1);
           } else if (dragWallOrigStart && dragWallOrigEnd) {
@@ -624,7 +695,12 @@ export const ThreeBIMViewport: React.FC<ThreeBIMViewportProps> = ({
       requestRender();
     });
 
-    transformControls.addEventListener('change', () => requestRender());
+    transformControls.addEventListener('change', () => {
+      if (transformControls.object && boxHelper.visible) {
+        boxHelper.setFromObject(transformControls.object);
+      }
+      requestRender();
+    });
 
     controls.addEventListener('start', () => {
       camTransition.active = false;
@@ -787,6 +863,14 @@ export const ThreeBIMViewport: React.FC<ThreeBIMViewportProps> = ({
     });
     resizeObserver.observe(container);
 
+    const clearMeasure = () => {
+      measurePts.length = 0;
+      disposeGroup(measureGroup);
+      measureGroup.clear();
+      onMeasureRef.current?.(null);
+      requestRender();
+    };
+
     engineRef.current = {
       renderer,
       scene,
@@ -806,6 +890,8 @@ export const ThreeBIMViewport: React.FC<ThreeBIMViewportProps> = ({
       hemiLight,
       interiorLights: [interior1, interior2, interior3],
       clipPlane,
+      sectionFrameGroup,
+      clearMeasure,
       camTransition,
       targetExplode: 0,
       requestRender,
@@ -831,6 +917,13 @@ export const ThreeBIMViewport: React.FC<ThreeBIMViewportProps> = ({
       transformControls.dispose();
       controls.dispose();
       materialCache.dispose();
+      contactTex.dispose();
+      contactMat.dispose();
+      contactPlane.geometry.dispose();
+      secGeo.dispose();
+      secMat.dispose();
+      secEdgeGeo.dispose();
+      secEdgeMat.dispose();
       groundMat.dispose();
       groundMesh.geometry.dispose();
       envTarget.dispose();
@@ -867,6 +960,81 @@ export const ThreeBIMViewport: React.FC<ThreeBIMViewportProps> = ({
     });
     return () => onRegisterCapture(null);
   }, [onRegisterCapture]);
+
+  // Register GLTF (.glb) 3D model exporter
+  useEffect(() => {
+    if (!onRegisterExportGlb) return;
+    onRegisterExportGlb(async () => {
+      const eng = engineRef.current;
+      if (!eng) return;
+      const exporter = new GLTFExporter();
+      await new Promise<void>((resolve, reject) => {
+        exporter.parse(
+          eng.modelRoot,
+          (result) => {
+            const blob =
+              result instanceof ArrayBuffer
+                ? new Blob([result], { type: 'model/gltf-binary' })
+                : new Blob([JSON.stringify(result, null, 2)], {
+                    type: 'model/gltf+json',
+                  });
+            const ext = result instanceof ArrayBuffer ? 'glb' : 'gltf';
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${modelRef.current.projectId}-3d-bim.${ext}`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            resolve();
+          },
+          (err) => reject(err),
+          { binary: true }
+        );
+      });
+    });
+    return () => onRegisterExportGlb(null);
+  }, [onRegisterExportGlb]);
+
+  // Register structured 3D Blob Exporter (.glb / .gltf / .obj) for built-in preview & downloads
+  useEffect(() => {
+    if (!onRegisterExport3D) return;
+    onRegisterExport3D(async (format) => {
+      const eng = engineRef.current;
+      if (!eng) throw new Error('3D viewport engine is not ready.');
+      const pid = modelRef.current.projectId || 'buildos-model';
+
+      if (format === 'obj') {
+        const objExporter = new OBJExporter();
+        const objText = objExporter.parse(eng.modelRoot);
+        const blob = new Blob([objText], { type: 'text/plain;charset=utf-8' });
+        return { blob, filename: `${pid}-3d-bim.obj`, byteLength: blob.size };
+      }
+
+      const gltfExporter = new GLTFExporter();
+      return await new Promise<{ blob: Blob; filename: string; byteLength: number }>(
+        (resolve, reject) => {
+          gltfExporter.parse(
+            eng.modelRoot,
+            (result) => {
+              const isBin = result instanceof ArrayBuffer;
+              const blob = isBin
+                ? new Blob([result], { type: 'model/gltf-binary' })
+                : new Blob([JSON.stringify(result, null, 2)], {
+                    type: 'model/gltf+json',
+                  });
+              const ext = isBin ? 'glb' : 'gltf';
+              resolve({ blob, filename: `${pid}-3d-bim.${ext}`, byteLength: blob.size });
+            },
+            (err) => reject(err),
+            { binary: format === 'glb' }
+          );
+        }
+      );
+    });
+    return () => onRegisterExport3D(null);
+  }, [onRegisterExport3D]);
 
   // Incremental canonical model -> Three.js synchronization
   useEffect(() => {
@@ -1228,18 +1396,32 @@ export const ThreeBIMViewport: React.FC<ThreeBIMViewportProps> = ({
     eng.requestRender();
   }, [effectiveSelectedIds, xformTool, walkthrough, readOnly, model]);
 
-  // Sync Section Clipping Plane
+  // Sync Section Clipping Plane & Section Frame Visualizer
   useEffect(() => {
     const eng = engineRef.current;
     if (!eng) return;
     eng.renderer.localClippingEnabled = sectionConfig.enabled;
+    eng.sectionFrameGroup.visible = sectionConfig.enabled;
     if (sectionConfig.axis === 'horizontal') {
       eng.clipPlane.set(new THREE.Vector3(0, -1, 0), sectionConfig.offsetM);
+      eng.sectionFrameGroup.rotation.set(-Math.PI / 2, 0, 0);
+      eng.sectionFrameGroup.position.set(0, sectionConfig.offsetM, 0);
     } else {
       eng.clipPlane.set(new THREE.Vector3(-1, 0, 0), sectionConfig.offsetM);
+      eng.sectionFrameGroup.rotation.set(0, Math.PI / 2, 0);
+      eng.sectionFrameGroup.position.set(sectionConfig.offsetM, 3.2, 0);
     }
     eng.requestRender();
   }, [sectionConfig]);
+
+  // Clear 3D Measurement Line & Markers on Reset or Tool Switch
+  useEffect(() => {
+    const eng = engineRef.current;
+    if (!eng) return;
+    if (xformTool !== 'Measure' || measureResetSeq > 0) {
+      eng.clearMeasure();
+    }
+  }, [xformTool, measureResetSeq]);
 
   // Sync Exploded View
   useEffect(() => {
@@ -1249,25 +1431,52 @@ export const ThreeBIMViewport: React.FC<ThreeBIMViewportProps> = ({
     eng.requestRender();
   }, [exploded]);
 
-  // Sync 5 Lighting Presets
+  // Sync 5 Lighting Presets & Custom Sun-Path Solar Shadow Trajectory
   useEffect(() => {
     const eng = engineRef.current;
     if (!eng) return;
     const cfg = LIGHTING_PRESETS[lightingPreset];
     eng.scene.background = new THREE.Color(cfg.backgroundHex);
     eng.scene.fog = new THREE.Fog(cfg.fogHex, 42, 110);
-    eng.sunLight.position.set(...cfg.sunPos);
-    eng.sunLight.color.set(cfg.sunColor);
-    eng.sunLight.intensity = cfg.sunIntensity;
-    eng.hemiLight.color.set(cfg.hemiSky);
-    eng.hemiLight.groundColor.set(cfg.hemiGround);
-    eng.hemiLight.intensity = cfg.hemiIntensity;
-    eng.scene.environmentIntensity = cfg.envIntensity;
-    eng.interiorLights.forEach((l) => {
-      l.intensity = cfg.interiorIntensity;
-    });
+
+    if (sunPathConfig?.enabled) {
+      // Map solar hour (6.0 to 19.5) onto solar elevation arc (peaks around 12:45)
+      const clampedHour = THREE.MathUtils.clamp(sunPathConfig.timeHour, 6, 19.5);
+      const dayFraction = (clampedHour - 6) / 13.5; // 0..1
+      const elevRad = Math.sin(dayFraction * Math.PI) * (Math.PI * 0.42) + 0.12;
+      const azRad = THREE.MathUtils.degToRad(sunPathConfig.azimuthDeg + (dayFraction - 0.5) * 145);
+      const radius = 28;
+      const sx = Math.cos(elevRad) * Math.sin(azRad) * radius;
+      const sy = Math.max(2.5, Math.sin(elevRad) * radius);
+      const sz = Math.cos(elevRad) * Math.cos(azRad) * radius;
+
+      eng.sunLight.position.set(sx, sy, sz);
+      const isLowSun = clampedHour < 8 || clampedHour > 17;
+      eng.sunLight.color.set(isLowSun ? '#FFC58F' : '#FFF9F0');
+      eng.sunLight.intensity = isLowSun ? 2.0 : 2.65;
+      eng.scene.background = new THREE.Color(isLowSun ? '#EFE6DC' : '#F7F6F2');
+      eng.scene.fog = new THREE.Fog(isLowSun ? '#EFE6DC' : '#F7F6F2', 42, 110);
+      eng.hemiLight.color.set('#E6F0FA');
+      eng.hemiLight.groundColor.set('#CABFA9');
+      eng.hemiLight.intensity = isLowSun ? 0.66 : 0.78;
+      eng.scene.environmentIntensity = 0.72;
+      eng.interiorLights.forEach((l) => {
+        l.intensity = isLowSun ? 1.4 : 0.25;
+      });
+    } else {
+      eng.sunLight.position.set(...cfg.sunPos);
+      eng.sunLight.color.set(cfg.sunColor);
+      eng.sunLight.intensity = cfg.sunIntensity;
+      eng.hemiLight.color.set(cfg.hemiSky);
+      eng.hemiLight.groundColor.set(cfg.hemiGround);
+      eng.hemiLight.intensity = cfg.hemiIntensity;
+      eng.scene.environmentIntensity = cfg.envIntensity;
+      eng.interiorLights.forEach((l) => {
+        l.intensity = cfg.interiorIntensity;
+      });
+    }
     eng.requestRender();
-  }, [lightingPreset]);
+  }, [lightingPreset, sunPathConfig]);
 
   // Sync Perspective vs Orthographic Camera
   useEffect(() => {

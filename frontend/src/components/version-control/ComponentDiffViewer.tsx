@@ -72,9 +72,9 @@ export const ComponentDiffViewer: React.FC<ComponentDiffViewerProps> = ({
   }
 
   return (
-    <div className="bg-white border border-light-outline-variant rounded-sm overflow-hidden flex flex-col">
+    <div className="bg-white border border-light-outline-variant rounded-xs overflow-hidden flex flex-col">
       {/* Header & Filter Bar */}
-      <div className="px-3 py-2 bg-soft-stone border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-2">
+      <div className="px-3 py-2.5 bg-ivory-95/50 border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-1">
           {(
             [
@@ -90,10 +90,10 @@ export const ComponentDiffViewer: React.FC<ComponentDiffViewerProps> = ({
               key={f.id}
               type="button"
               onClick={() => setKindFilter(f.id)}
-              className={`px-2 py-0.5 rounded-xs font-mono text-[10px] uppercase cursor-pointer ${
+              className={`px-2 py-0.5 rounded-xs font-mono text-[10px] uppercase cursor-pointer transition-colors ${
                 kindFilter === f.id
-                  ? 'bg-deep-navy text-white'
-                  : 'bg-white border border-light-outline-variant text-charcoal hover:bg-ivory-95'
+                  ? 'bg-deep-navy text-warm-ivory'
+                  : 'bg-white border border-light-outline-variant text-charcoal hover:border-muted-bronze'
               }`}
             >
               {f.label}
@@ -111,7 +111,7 @@ export const ComponentDiffViewer: React.FC<ComponentDiffViewerProps> = ({
       </div>
 
       {/* List */}
-      <div className="divide-y divide-light-outline-variant max-h-[260px] overflow-y-auto">
+      <div className="divide-y divide-light-outline-variant max-h-[280px] overflow-y-auto arch-scroll">
         {filteredComponents.length === 0 && filteredRelationships.length === 0 ? (
           <div className="p-4 text-center font-body text-body-sm text-charcoal/75">
             No component or relationship changes detected between {diff.baseLabel} and {diff.targetLabel} under the current filters.

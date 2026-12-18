@@ -108,6 +108,13 @@ type DragMode =
       vertexIdx: number;
       origPoly: Point2D[];
       currPoly: Point2D[];
+    }
+  | {
+      kind: 'route-vertex';
+      routeId: string;
+      vertexIdx: number;
+      origPoints: Point3D[];
+      currPoints: Point3D[];
     };
 
 export const CadCanvas2D: React.FC<CadCanvas2DProps> = ({
@@ -132,11 +139,13 @@ export const CadCanvas2D: React.FC<CadCanvas2DProps> = ({
     activeRouteSystemType,
     activeRouteElevationMm,
     snapEnabled,
+    setSnapEnabled,
     gridSnapEnabled,
     gridVisible,
     orthoLock,
     isolatedIds,
     materialOverrides,
+    underlaysByProject,
     addWall,
     moveWallNodes,
     splitWall,
@@ -148,6 +157,7 @@ export const CadCanvas2D: React.FC<CadCanvas2DProps> = ({
     addObject,
     updateObject,
     addRoute,
+    updateRoute,
     addManualRoom,
     updateRoom,
     addAnnotation,
@@ -181,6 +191,9 @@ export const CadCanvas2D: React.FC<CadCanvas2DProps> = ({
     snapType: 'none',
   });
   const [wallDraftStart, setWallDraftStart] = useState<Point2D | null>(null);
+  const [wallChainOrigin, setWallChainOrigin] = useState<Point2D | null>(null);
+  const [wallChainCount, setWallChainCount] = useState(0);
+  const [alignGuides, setAlignGuides] = useState<[Point2D, Point2D][]>([]);
   const [rectDraftStart, setRectDraftStart] = useState<Point2D | null>(null);
   const [polyPoints, setPolyPoints] = useState<Point2D[]>([]);
   const [joinFirstWallId, setJoinFirstWallId] = useState<string | null>(null);
@@ -246,17 +259,59 @@ export const CadCanvas2D: React.FC<CadCanvas2DProps> = ({
 
   const zoomPercent = Math.round((DEFAULT_VIEWBOX.w / viewBox.w) * 100);
 
+  const snapExtraPoints = useMemo(() => {
+    const pts: { pointMm: Point2D; label: string; snapType?: SnapResult['snapType'] }[] = [];
+    const axes = model.gridAxes || [];
+    const xAxes = axes.filter((a) => a.orientation === 'X');
+    const yAxes = axes.filter((a) => a.orientation === 'Y');
+    for (const ax of xAxes) {
+      for (const ay of yAxes) {
+        pts.push({
+          pointMm: { x: ax.coordMm, y: ay.coordMm },
+          label: `Grid ${ax.label}·${ay.label}`,
+          snapType: 'intersection',
+        });
+      }
+    }
+    for (const obj of floorObjects) {
+      if (obj.kind === 'slab' || obj.kind === 'roof') continue;
+      pts.push({
+        pointMm: { x: obj.xMm, y: obj.yMm },
+        label: `${obj.code} Center`,
+        snapType: 'component-port',
+      });
+    }
+    return pts;
+  }, [model.gridAxes, floorObjects]);
+
   const clientToWorldMm = useCallback(
     (clientX: number, clientY: number): Point2D => {
       const svg = svgRef.current;
       if (!svg) return { x: 0, y: 0 };
+      const ctm = svg.getScreenCTM();
+      if (ctm) {
+        try {
+          const pt = svg.createSVGPoint();
+          pt.x = clientX;
+          pt.y = clientY;
+          const world = pt.matrixTransform(ctm.inverse());
+          if (Number.isFinite(world.x) && Number.isFinite(world.y)) {
+            return { x: Math.round(world.x), y: Math.round(world.y) };
+          }
+        } catch {
+          // Fall back to aspect-aware viewport projection below
+        }
+      }
       const rect = svg.getBoundingClientRect();
       if (rect.width === 0 || rect.height === 0) return { x: 0, y: 0 };
-      const nx = (clientX - rect.left) / rect.width;
-      const ny = (clientY - rect.top) / rect.height;
+      const scale = Math.min(rect.width / viewBox.w, rect.height / viewBox.h);
+      const renderedW = viewBox.w * scale;
+      const renderedH = viewBox.h * scale;
+      const offsetX = rect.left + (rect.width - renderedW) / 2;
+      const offsetY = rect.top + (rect.height - renderedH) / 2;
       return {
-        x: Math.round(viewBox.x + nx * viewBox.w),
-        y: Math.round(viewBox.y + ny * viewBox.h),
+        x: Math.round(viewBox.x + ((clientX - offsetX) / renderedW) * viewBox.w),
+        y: Math.round(viewBox.y + ((clientY - offsetY) / renderedH) * viewBox.h),
       };
     },
     [viewBox]
@@ -393,6 +448,9 @@ export const CadCanvas2D: React.FC<CadCanvas2DProps> = ({
 
       if (e.key === 'Escape') {
         setWallDraftStart(null);
+        setWallChainOrigin(null);
+        setWallChainCount(0);
+        setAlignGuides([]);
         setRectDraftStart(null);
         setPolyPoints([]);
         setJoinFirstWallId(null);
@@ -430,6 +488,7 @@ export const CadCanvas2D: React.FC<CadCanvas2DProps> = ({
             };
             addWall(wallDraftStart, endPt);
             setWallDraftStart(endPt);
+            setWallChainCount((c) => c + 1);
             setNumericLengthInput('');
             setNumericAngleInput('');
           }
@@ -489,6 +548,9 @@ export const CadCanvas2D: React.FC<CadCanvas2DProps> = ({
   // Clear pending drafts when switching tools
   useEffect(() => {
     setWallDraftStart(null);
+    setWallChainOrigin(null);
+    setWallChainCount(0);
+    setAlignGuides([]);
     setRectDraftStart(null);
     setPolyPoints([]);
     setJoinFirstWallId(null);
@@ -513,6 +575,20 @@ export const CadCanvas2D: React.FC<CadCanvas2DProps> = ({
     };
     addWall(wallDraftStart, endPt);
     setWallDraftStart(endPt);
+    setWallChainCount((c) => c + 1);
+    setNumericLengthInput('');
+    setNumericAngleInput('');
+  };
+
+  const handleCloseWallLoop = () => {
+    if (!wallDraftStart || !wallChainOrigin) return;
+    if (distanceMm(wallDraftStart, wallChainOrigin) >= 120) {
+      addWall(wallDraftStart, wallChainOrigin);
+    }
+    setWallDraftStart(null);
+    setWallChainOrigin(null);
+    setWallChainCount(0);
+    setAlignGuides([]);
     setNumericLengthInput('');
     setNumericAngleInput('');
   };
@@ -611,15 +687,110 @@ export const CadCanvas2D: React.FC<CadCanvas2DProps> = ({
     [model.floors, activeFloorId, activeRouteElevationMm, activeTool, activeRouteSystemType, addRoute]
   );
 
+  const computeHostedOpeningSnap = useCallback(
+    (rawMm: Point2D, maxDistMm = 550): SnapResult | null => {
+      const w = activeTool === 'door' ? 1100 : 2200;
+      const hosted = findHostWallAtPoint(rawMm, floorWalls, w, maxDistMm);
+      if (!hosted || !hosted.hostWallId || hosted.offsetAlongWallMm === undefined) {
+        return null;
+      }
+      if (!snapEnabled) {
+        return {
+          ...hosted,
+          label: 'Wall Host (Free)',
+        };
+      }
+      const hostWall = floorWalls.find((fw) => fw.id === hosted.hostWallId);
+      if (!hostWall) return hosted;
+      const len = wallLengthMm(hostWall);
+      const centerOffset = Math.max(80, Math.round((len - w) / 2));
+      const snapRadius = Math.max(160, Math.min(300, model.gridSizeMm * 0.6));
+      let snappedOffset = hosted.offsetAlongWallMm;
+      let snapLabel = 'Wall Host';
+
+      if (Math.abs(hosted.offsetAlongWallMm - centerOffset) <= snapRadius) {
+        snappedOffset = centerOffset;
+        snapLabel = 'Wall Host · Center';
+      } else if (gridSnapEnabled) {
+        const step = Math.max(50, Math.min(model.gridSizeMm, 250));
+        snappedOffset = Math.round(hosted.offsetAlongWallMm / step) * step;
+        snappedOffset = Math.max(80, Math.min(Math.max(80, len - w - 80), snappedOffset));
+        snapLabel = `Wall Host · ${step}mm`;
+      }
+
+      const { dir } = wallUnitVectors(hostWall);
+      const centerAlong = snappedOffset + w / 2;
+      return {
+        ...hosted,
+        offsetAlongWallMm: snappedOffset,
+        pointMm: {
+          x: Math.round(hostWall.startMm.x + dir.x * centerAlong),
+          y: Math.round(hostWall.startMm.y + dir.y * centerAlong),
+        },
+        label: snapLabel,
+      };
+    },
+    [activeTool, floorWalls, snapEnabled, gridSnapEnabled, model.gridSizeMm]
+  );
+
+  const computeAlignmentSnap = useCallback(
+    (
+      basePt: Point2D,
+      allowAxisPull: boolean,
+      excludeId?: string
+    ): { pointMm: Point2D; guides: [Point2D, Point2D][] } => {
+      if (!snapEnabled) return { pointMm: basePt, guides: [] };
+      const tol = Math.max(120, Math.min(260, viewBox.w * 0.012));
+      const candidates: Point2D[] = [];
+      for (const w of floorWalls) {
+        if (w.id === excludeId) continue;
+        candidates.push(w.startMm, w.endMm);
+      }
+      for (const o of floorObjects) {
+        if (o.id === excludeId || o.kind === 'slab' || o.kind === 'roof') continue;
+        candidates.push({ x: o.xMm, y: o.yMm });
+      }
+      if (wallChainOrigin) candidates.push(wallChainOrigin);
+
+      let bestX: Point2D | null = null;
+      let bestXDist = tol;
+      let bestY: Point2D | null = null;
+      let bestYDist = tol;
+
+      for (const c of candidates) {
+        const dx = Math.abs(c.x - basePt.x);
+        const dy = Math.abs(c.y - basePt.y);
+        if (dx < bestXDist && dy > 40) {
+          bestXDist = dx;
+          bestX = c;
+        }
+        if (dy < bestYDist && dx > 40) {
+          bestYDist = dy;
+          bestY = c;
+        }
+      }
+
+      const nextPt = {
+        x: allowAxisPull && bestX ? bestX.x : basePt.x,
+        y: allowAxisPull && bestY ? bestY.y : basePt.y,
+      };
+      const guides: [Point2D, Point2D][] = [];
+      if (bestX) guides.push([bestX, nextPt]);
+      if (bestY) guides.push([bestY, nextPt]);
+      return { pointMm: nextPt, guides };
+    },
+    [snapEnabled, viewBox.w, floorWalls, floorObjects, wallChainOrigin]
+  );
+
   const updateSnapForCursor = useCallback(
     (rawMm: Point2D, shiftHeld: boolean) => {
       setCursorMm(rawMm);
       onCursorCoordsChange?.(rawMm);
 
       if (activeTool === 'door' || activeTool === 'window') {
-        const w = activeTool === 'door' ? 1100 : 2200;
-        const hosted = findHostWallAtPoint(rawMm, floorWalls, w, 550);
+        const hosted = computeHostedOpeningSnap(rawMm, 550);
         if (hosted) {
+          setAlignGuides([]);
           setSnapResult(hosted);
           return hosted;
         }
@@ -638,6 +809,7 @@ export const CadCanvas2D: React.FC<CadCanvas2DProps> = ({
           }
         }
         if (nearestObj) {
+          setAlignGuides([]);
           const portSnap: SnapResult = {
             pointMm: { x: nearestObj.xMm, y: nearestObj.yMm },
             snapType: 'component-port',
@@ -653,16 +825,31 @@ export const CadCanvas2D: React.FC<CadCanvas2DProps> = ({
       const snap = findBestSnap(rawMm, floorWalls, model.gridSizeMm, {
         snapEnabled,
         gridSnapEnabled,
-        snapRadiusMm: Math.max(220, viewBox.w * 0.018),
+        snapRadiusMm: Math.max(240, viewBox.w * 0.02),
         anchorMm: anchor,
         orthoLock: orthoLock || shiftHeld,
+        extraPoints: snapExtraPoints,
       });
-      setSnapResult(snap);
-      return snap;
+      const allowPull =
+        snap.snapType === 'none' || snap.snapType === 'grid' || snap.snapType === 'parallel';
+      const aligned = computeAlignmentSnap(snap.pointMm, allowPull);
+      setAlignGuides(aligned.guides);
+      const finalSnap =
+        aligned.guides.length > 0 && allowPull
+          ? {
+              ...snap,
+              pointMm: aligned.pointMm,
+              label: snap.label ? `${snap.label} · Align` : 'Smart Align',
+            }
+          : snap;
+      setSnapResult(finalSnap);
+      return finalSnap;
     },
     [
       activeTool,
       isRouteTool,
+      computeHostedOpeningSnap,
+      computeAlignmentSnap,
       floorWalls,
       floorObjects,
       model.gridSizeMm,
@@ -673,9 +860,16 @@ export const CadCanvas2D: React.FC<CadCanvas2DProps> = ({
       wallDraftStart,
       rectDraftStart,
       polyPoints,
+      snapExtraPoints,
       onCursorCoordsChange,
     ]
   );
+
+  // Immediately re-evaluate snap marker & readout when Snap / Grid / Ortho / Tool toggles change
+  useEffect(() => {
+    updateSnapForCursor(cursorMm, false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [snapEnabled, gridSnapEnabled, orthoLock, model.gridSizeMm, activeTool]);
 
   const handlePointerMove = (e: React.PointerEvent<SVGSVGElement>) => {
     const rawMm = clientToWorldMm(e.clientX, e.clientY);
@@ -702,31 +896,39 @@ export const CadCanvas2D: React.FC<CadCanvas2DProps> = ({
     }
 
     if (dragState.kind === 'wall-handle') {
-      const snap = findBestSnap(
-        rawMm,
-        floorWalls.filter((w) => w.id !== dragState.wallId),
-        model.gridSizeMm,
-        {
+      const otherWalls = floorWalls.filter((w) => w.id !== dragState.wallId);
+      const snapRadius = Math.max(240, viewBox.w * 0.02);
+      if (dragState.handle === 'start' || dragState.handle === 'end') {
+        const snap = findBestSnap(rawMm, otherWalls, model.gridSizeMm, {
           snapEnabled,
           gridSnapEnabled,
-          snapRadiusMm: Math.max(220, viewBox.w * 0.018),
-          anchorMm:
-            dragState.handle === 'end'
-              ? dragState.origStart
-              : dragState.handle === 'start'
-              ? dragState.origEnd
-              : null,
+          snapRadiusMm: snapRadius,
+          anchorMm: dragState.handle === 'end' ? dragState.origStart : dragState.origEnd,
           orthoLock: orthoLock || e.shiftKey,
+          extraPoints: snapExtraPoints,
+        });
+        setSnapResult(snap);
+        if (dragState.handle === 'start') {
+          setDragState({ ...dragState, currStart: snap.pointMm });
+        } else {
+          setDragState({ ...dragState, currEnd: snap.pointMm });
         }
-      );
-      setSnapResult(snap);
-      if (dragState.handle === 'start') {
-        setDragState({ ...dragState, currStart: snap.pointMm });
-      } else if (dragState.handle === 'end') {
-        setDragState({ ...dragState, currEnd: snap.pointMm });
       } else {
-        const dx = snap.pointMm.x - dragState.dragStartMm.x;
-        const dy = snap.pointMm.y - dragState.dragStartMm.y;
+        const rawDx = rawMm.x - dragState.dragStartMm.x;
+        const rawDy = rawMm.y - dragState.dragStartMm.y;
+        const tentativeStart = {
+          x: Math.round(dragState.origStart.x + rawDx),
+          y: Math.round(dragState.origStart.y + rawDy),
+        };
+        const snap = findBestSnap(tentativeStart, otherWalls, model.gridSizeMm, {
+          snapEnabled,
+          gridSnapEnabled,
+          snapRadiusMm: snapRadius,
+          extraPoints: snapExtraPoints,
+        });
+        setSnapResult(snap);
+        const dx = snap.pointMm.x - dragState.origStart.x;
+        const dy = snap.pointMm.y - dragState.origStart.y;
         setDragState({
           ...dragState,
           currStart: { x: dragState.origStart.x + dx, y: dragState.origStart.y + dy },
@@ -742,8 +944,13 @@ export const CadCanvas2D: React.FC<CadCanvas2DProps> = ({
       if (wall && opening) {
         const proj = pointToSegmentProjection(rawMm, wall.startMm, wall.endMm);
         const len = wallLengthMm(wall);
+        let rawOff = proj.distAlongMm - opening.widthMm / 2;
+        if (snapEnabled && gridSnapEnabled) {
+          const step = Math.max(50, Math.min(model.gridSizeMm, 250));
+          rawOff = Math.round(rawOff / step) * step;
+        }
         const nextOff = Math.round(
-          Math.max(40, Math.min(len - opening.widthMm - 40, proj.distAlongMm - opening.widthMm / 2))
+          Math.max(40, Math.min(len - opening.widthMm - 40, rawOff))
         );
         setDragState({ ...dragState, currOffsetMm: nextOff });
       }
@@ -751,17 +958,28 @@ export const CadCanvas2D: React.FC<CadCanvas2DProps> = ({
     }
 
     if (dragState.kind === 'object-move') {
-      const snap = findBestSnap(rawMm, floorWalls, model.gridSizeMm, {
+      const tentativeCenter = {
+        x: Math.round(dragState.origX + (rawMm.x - dragState.dragStartMm.x)),
+        y: Math.round(dragState.origY + (rawMm.y - dragState.dragStartMm.y)),
+      };
+      const snap = findBestSnap(tentativeCenter, floorWalls, model.gridSizeMm, {
         snapEnabled,
         gridSnapEnabled,
-        snapRadiusMm: 220,
+        snapRadiusMm: Math.max(240, viewBox.w * 0.02),
+        extraPoints: snapExtraPoints,
       });
-      const dx = snap.pointMm.x - dragState.dragStartMm.x;
-      const dy = snap.pointMm.y - dragState.dragStartMm.y;
+      const allowPull = snap.snapType === 'none' || snap.snapType === 'grid';
+      const aligned = computeAlignmentSnap(snap.pointMm, allowPull, dragState.objectId);
+      setAlignGuides(aligned.guides);
+      setSnapResult(
+        aligned.guides.length > 0 && allowPull
+          ? { ...snap, pointMm: aligned.pointMm, label: 'Smart Align' }
+          : snap
+      );
       setDragState({
         ...dragState,
-        currX: Math.round(dragState.origX + dx),
-        currY: Math.round(dragState.origY + dy),
+        currX: Math.round(aligned.pointMm.x),
+        currY: Math.round(aligned.pointMm.y),
       });
       return;
     }
@@ -770,12 +988,37 @@ export const CadCanvas2D: React.FC<CadCanvas2DProps> = ({
       const snap = findBestSnap(rawMm, floorWalls, model.gridSizeMm, {
         snapEnabled,
         gridSnapEnabled,
-        snapRadiusMm: 220,
+        snapRadiusMm: Math.max(240, viewBox.w * 0.02),
+        extraPoints: snapExtraPoints,
       });
+      setAlignGuides([]);
+      setSnapResult(snap);
       const nextPoly = dragState.currPoly.map((p, idx) =>
         idx === dragState.vertexIdx ? snap.pointMm : p
       );
       setDragState({ ...dragState, currPoly: nextPoly });
+      return;
+    }
+
+    if (dragState.kind === 'route-vertex') {
+      const anchorPt =
+        dragState.currPoints[dragState.vertexIdx - 1] ||
+        dragState.currPoints[dragState.vertexIdx + 1] ||
+        null;
+      const snap = findBestSnap(rawMm, floorWalls, model.gridSizeMm, {
+        snapEnabled,
+        gridSnapEnabled,
+        snapRadiusMm: Math.max(240, viewBox.w * 0.02),
+        anchorMm: anchorPt ? { x: anchorPt.x, y: anchorPt.y } : null,
+        orthoLock: orthoLock || e.shiftKey,
+        extraPoints: snapExtraPoints,
+      });
+      setAlignGuides([]);
+      setSnapResult(snap);
+      const nextPoints = dragState.currPoints.map((p, idx) =>
+        idx === dragState.vertexIdx ? { ...p, x: snap.pointMm.x, y: snap.pointMm.y } : p
+      );
+      setDragState({ ...dragState, currPoints: nextPoints });
       return;
     }
 
@@ -812,10 +1055,20 @@ export const CadCanvas2D: React.FC<CadCanvas2DProps> = ({
     if (activeTool === 'wall') {
       if (!wallDraftStart) {
         setWallDraftStart(pt);
+        setWallChainOrigin(pt);
+        setWallChainCount(0);
       } else {
         if (distanceMm(wallDraftStart, pt) >= 120) {
           addWall(wallDraftStart, pt);
-          setWallDraftStart(pt);
+          if (wallChainOrigin && wallChainCount >= 1 && distanceMm(pt, wallChainOrigin) < 160) {
+            setWallDraftStart(null);
+            setWallChainOrigin(null);
+            setWallChainCount(0);
+            setAlignGuides([]);
+          } else {
+            setWallDraftStart(pt);
+            setWallChainCount((c) => c + 1);
+          }
           setNumericLengthInput('');
           setNumericAngleInput('');
         }
@@ -824,7 +1077,7 @@ export const CadCanvas2D: React.FC<CadCanvas2DProps> = ({
     }
 
     if (activeTool === 'door' || activeTool === 'window') {
-      const hosted = findHostWallAtPoint(rawMm, floorWalls, activeTool === 'door' ? 1100 : 2200, 550);
+      const hosted = computeHostedOpeningSnap(rawMm, 550);
       if (hosted && hosted.hostWallId && hosted.offsetAlongWallMm !== undefined) {
         addOpening(activeTool, hosted.hostWallId, hosted.offsetAlongWallMm);
       }
@@ -1232,7 +1485,10 @@ export const CadCanvas2D: React.FC<CadCanvas2DProps> = ({
       updateObject(dragState.objectId, { xMm: dragState.currX, yMm: dragState.currY });
     } else if (dragState.kind === 'room-vertex') {
       updateRoom(dragState.roomId, { polygonMm: dragState.currPoly });
+    } else if (dragState.kind === 'route-vertex') {
+      updateRoute(dragState.routeId, { pointsMm: dragState.currPoints });
     }
+    setAlignGuides([]);
     setDragState({ kind: 'none' });
   };
 
@@ -1343,6 +1599,9 @@ export const CadCanvas2D: React.FC<CadCanvas2DProps> = ({
     selectedIds.length === 1 ? floorWalls.find((w) => w.id === selectedIds[0]) : undefined;
   const selectedRoom =
     selectedIds.length === 1 ? floorRooms.find((r) => r.id === selectedIds[0]) : undefined;
+  const selectedOpening =
+    selectedIds.length === 1 ? floorOpenings.find((o) => o.id === selectedIds[0]) : undefined;
+  const activeUnderlay = underlaysByProject[activeProjectId] || null;
 
   return (
     <div ref={containerRef} className="relative flex-1 flex flex-col overflow-hidden bg-light-surface-container-lowest">
@@ -1475,6 +1734,36 @@ export const CadCanvas2D: React.FC<CadCanvas2DProps> = ({
                 fill="url(#cad-grid-major)"
               />
             )}
+
+            {/* 0. Calibrated Blueprint Underlay Layer (for 2D tracing) */}
+            {activeUnderlay?.visible && activeUnderlay.imageDataUrl && (() => {
+              const scaleFactor = Math.max(0.1, (activeUnderlay.scalePct || 100) / 100);
+              const uw = Math.round(14000 * scaleFactor);
+              const uh = Math.round(9800 * scaleFactor);
+              return (
+                <g pointerEvents="none" opacity={Math.max(0.05, Math.min(1, activeUnderlay.opacity ?? 0.65))}>
+                  <image
+                    href={activeUnderlay.imageDataUrl}
+                    x={activeUnderlay.offsetXMm || 0}
+                    y={activeUnderlay.offsetYMm || 0}
+                    width={uw}
+                    height={uh}
+                    preserveAspectRatio="xMidYMid meet"
+                  />
+                  <rect
+                    x={activeUnderlay.offsetXMm || 0}
+                    y={activeUnderlay.offsetYMm || 0}
+                    width={uw}
+                    height={uh}
+                    fill="none"
+                    stroke="#B18B60"
+                    strokeWidth={24}
+                    strokeOpacity={0.45}
+                    strokeDasharray="160 100"
+                  />
+                </g>
+              );
+            })()}
 
             {/* Structural Grid Axes & Datum Bubbles */}
             {gridVisible && (
@@ -2175,6 +2464,11 @@ export const CadCanvas2D: React.FC<CadCanvas2DProps> = ({
             {/* 5B. 3D MEP Routes Projected in 2D Plan */}
             {floorRoutes.map((route: MepRouteNetwork) => {
               const isSel = selectedIds.includes(route.id);
+              const effPoints =
+                dragState.kind === 'route-vertex' && dragState.routeId === route.id
+                  ? dragState.currPoints
+                  : route.pointsMm;
+              const effRoute = { ...route, pointsMm: effPoints };
               const routeColor =
                 route.discipline === 'Electrical'
                   ? '#D99B26'
@@ -2187,8 +2481,8 @@ export const CadCanvas2D: React.FC<CadCanvas2DProps> = ({
                   : route.systemType === 'return-duct'
                   ? '#5B9A7D'
                   : '#2D5A43';
-              const segs = getRouteSegments(route);
-              const ptsStr = route.pointsMm.map((p) => `${p.x},${p.y}`).join(' ');
+              const segs = getRouteSegments(effRoute);
+              const ptsStr = effPoints.map((p) => `${p.x},${p.y}`).join(' ');
               return (
                 <g
                   key={route.id}
@@ -2217,16 +2511,37 @@ export const CadCanvas2D: React.FC<CadCanvas2DProps> = ({
                     strokeLinejoin="round"
                     strokeLinecap="round"
                   />
-                  {/* Elbow vertex nodes */}
-                  {route.pointsMm.map((p, idx) => (
+                  {/* Draggable Elbow / Port Vertex Nodes */}
+                  {effPoints.map((p, idx) => (
                     <circle
                       key={idx}
                       cx={p.x}
                       cy={p.y}
-                      r={idx === 0 || idx === route.pointsMm.length - 1 ? 75 : 52}
+                      r={
+                        isSel
+                          ? idx === 0 || idx === effPoints.length - 1
+                            ? 105
+                            : 85
+                          : idx === 0 || idx === effPoints.length - 1
+                          ? 75
+                          : 52
+                      }
                       fill={isSel ? '#B18B60' : '#FFFFFF'}
-                      stroke={routeColor}
-                      strokeWidth={24}
+                      stroke={isSel ? '#172A35' : routeColor}
+                      strokeWidth={isSel ? 30 : 24}
+                      className={!readOnly && activeTool === 'select' && !route.locked ? 'cursor-move' : 'cursor-pointer'}
+                      onPointerDown={(e) => {
+                        if (readOnly || activeTool !== 'select' || route.locked) return;
+                        e.stopPropagation();
+                        setSelectedIds([route.id]);
+                        setDragState({
+                          kind: 'route-vertex',
+                          routeId: route.id,
+                          vertexIdx: idx,
+                          origPoints: route.pointsMm,
+                          currPoints: route.pointsMm,
+                        });
+                      }}
                     />
                   ))}
                   {/* Flow direction indicator on longest horizontal segment */}
@@ -2596,6 +2911,33 @@ export const CadCanvas2D: React.FC<CadCanvas2DProps> = ({
               </g>
             )}
 
+            {/* Smart Alignment Guides & Chain Origin */}
+            {alignGuides.map(([p1, p2], idx) => (
+              <line
+                key={`align-${idx}`}
+                x1={p1.x}
+                y1={p1.y}
+                x2={p2.x}
+                y2={p2.y}
+                stroke="#3F88B8"
+                strokeWidth={22}
+                strokeDasharray="90 70"
+                pointerEvents="none"
+              />
+            ))}
+            {activeTool === 'wall' && wallChainOrigin && wallChainCount >= 1 && (
+              <circle
+                cx={wallChainOrigin.x}
+                cy={wallChainOrigin.y}
+                r={155}
+                fill="#2D5A43"
+                fillOpacity={0.14}
+                stroke="#2D5A43"
+                strokeWidth={28}
+                pointerEvents="none"
+              />
+            )}
+
             {/* Snap Guide Line & Reticle */}
             {snapResult.guideLine && (
               <line
@@ -2610,45 +2952,137 @@ export const CadCanvas2D: React.FC<CadCanvas2DProps> = ({
               />
             )}
 
-            {snapResult.snapType !== 'none' && activeTool !== 'select' && (
-              <g pointerEvents="none">
-                {snapResult.snapType === 'endpoint' && (
-                  <rect
-                    x={snapResult.pointMm.x - 110}
-                    y={snapResult.pointMm.y - 110}
-                    width={220}
-                    height={220}
-                    fill="none"
-                    stroke="#B18B60"
-                    strokeWidth={35}
-                  />
-                )}
-                {snapResult.snapType === 'midpoint' && (
-                  <polygon
-                    points={`${snapResult.pointMm.x},${snapResult.pointMm.y - 130} ${
-                      snapResult.pointMm.x - 115
-                    },${snapResult.pointMm.y + 95} ${snapResult.pointMm.x + 115},${
-                      snapResult.pointMm.y + 95
-                    }`}
-                    fill="none"
-                    stroke="#2D5A43"
-                    strokeWidth={35}
-                  />
-                )}
-                {(snapResult.snapType === 'intersection' ||
-                  snapResult.snapType === 'perpendicular' ||
-                  snapResult.snapType === 'wall-host') && (
-                  <circle
-                    cx={snapResult.pointMm.x}
-                    cy={snapResult.pointMm.y}
-                    r={120}
-                    fill="none"
-                    stroke="#B18B60"
-                    strokeWidth={35}
-                  />
-                )}
-              </g>
-            )}
+            {snapEnabled &&
+              snapResult.snapType !== 'none' &&
+              (activeTool !== 'select' ||
+                dragState.kind === 'wall-handle' ||
+                dragState.kind === 'object-move' ||
+                dragState.kind === 'room-vertex') &&
+              (() => {
+                const sz = Math.max(70, Math.min(180, viewBox.w * 0.0085));
+                const sw = Math.max(18, Math.min(44, viewBox.w * 0.0022));
+                const { x, y } = snapResult.pointMm;
+                return (
+                  <g pointerEvents="none">
+                    {snapResult.snapType === 'endpoint' && (
+                      <>
+                        <rect
+                          x={x - sz}
+                          y={y - sz}
+                          width={sz * 2}
+                          height={sz * 2}
+                          fill="#B18B60"
+                          fillOpacity={0.14}
+                          stroke="#B18B60"
+                          strokeWidth={sw}
+                        />
+                        <circle cx={x} cy={y} r={sz * 0.25} fill="#B18B60" />
+                      </>
+                    )}
+                    {snapResult.snapType === 'midpoint' && (
+                      <polygon
+                        points={`${x},${y - sz * 1.15} ${x - sz},${y + sz * 0.85} ${x + sz},${
+                          y + sz * 0.85
+                        }`}
+                        fill="#2D5A43"
+                        fillOpacity={0.14}
+                        stroke="#2D5A43"
+                        strokeWidth={sw}
+                      />
+                    )}
+                    {(snapResult.snapType === 'intersection' ||
+                      snapResult.snapType === 'perpendicular' ||
+                      snapResult.snapType === 'wall-host') && (
+                      <>
+                        <circle
+                          cx={x}
+                          cy={y}
+                          r={sz * 1.05}
+                          fill="#B18B60"
+                          fillOpacity={0.12}
+                          stroke="#B18B60"
+                          strokeWidth={sw}
+                        />
+                        <line
+                          x1={x - sz * 0.65}
+                          y1={y - sz * 0.65}
+                          x2={x + sz * 0.65}
+                          y2={y + sz * 0.65}
+                          stroke="#172A35"
+                          strokeWidth={sw * 0.75}
+                        />
+                        <line
+                          x1={x + sz * 0.65}
+                          y1={y - sz * 0.65}
+                          x2={x - sz * 0.65}
+                          y2={y + sz * 0.65}
+                          stroke="#172A35"
+                          strokeWidth={sw * 0.75}
+                        />
+                      </>
+                    )}
+                    {snapResult.snapType === 'parallel' && (
+                      <>
+                        <line
+                          x1={x - sz}
+                          y1={y - sz * 0.45}
+                          x2={x + sz}
+                          y2={y - sz * 0.45}
+                          stroke="#B18B60"
+                          strokeWidth={sw}
+                        />
+                        <line
+                          x1={x - sz}
+                          y1={y + sz * 0.45}
+                          x2={x + sz}
+                          y2={y + sz * 0.45}
+                          stroke="#B18B60"
+                          strokeWidth={sw}
+                        />
+                      </>
+                    )}
+                    {snapResult.snapType === 'component-port' && (
+                      <polygon
+                        points={`${x},${y - sz * 1.15} ${x + sz * 1.15},${y} ${x},${
+                          y + sz * 1.15
+                        } ${x - sz * 1.15},${y}`}
+                        fill="#3F88B8"
+                        fillOpacity={0.16}
+                        stroke="#3F88B8"
+                        strokeWidth={sw}
+                      />
+                    )}
+                    {snapResult.snapType === 'grid' && (
+                      <>
+                        <line
+                          x1={x - sz * 1.15}
+                          y1={y}
+                          x2={x + sz * 1.15}
+                          y2={y}
+                          stroke="#B18B60"
+                          strokeWidth={sw * 0.75}
+                        />
+                        <line
+                          x1={x}
+                          y1={y - sz * 1.15}
+                          x2={x}
+                          y2={y + sz * 1.15}
+                          stroke="#B18B60"
+                          strokeWidth={sw * 0.75}
+                        />
+                        <circle
+                          cx={x}
+                          cy={y}
+                          r={sz * 0.42}
+                          fill="#FFFFFF"
+                          stroke="#B18B60"
+                          strokeWidth={sw * 0.8}
+                        />
+                      </>
+                    )}
+                  </g>
+                );
+              })()}
 
             {/* Marquee Selection Box */}
             {dragState.kind === 'marquee' && (
@@ -2668,14 +3102,96 @@ export const CadCanvas2D: React.FC<CadCanvas2DProps> = ({
           </svg>
 
           {/* Floating Snap & Zoom Telemetry Badge (Top-Left) */}
-          <div className="absolute top-2.5 left-2.5 flex items-center gap-2 bg-light-surface-container-lowest/95 border border-light-outline-variant rounded-xs px-2.5 py-1 pointer-events-none">
-            <span className="font-mono text-[10px] uppercase text-bronze-40">
-              {snapResult.label || `Cursor ${cursorMm.x}, ${cursorMm.y} mm`}
+          <div className="absolute top-2.5 left-2.5 flex items-center gap-2 bg-light-surface-container-lowest/95 border border-light-outline-variant rounded-xs px-2.5 py-1 z-10 shadow-xs">
+            {!readOnly && (
+              <button
+                type="button"
+                onClick={() => setSnapEnabled(!snapEnabled)}
+                title="Toggle 2D Object & Grid Snap"
+                className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-xs font-mono text-[9px] uppercase border cursor-pointer transition-colors ${
+                  snapEnabled
+                    ? 'bg-deep-navy text-bronze-80 border-muted-bronze'
+                    : 'bg-light-surface-container-low text-light-outline border-light-outline-variant'
+                }`}
+              >
+                <span
+                  className={`w-1.5 h-1.5 rounded-full ${
+                    snapEnabled ? 'bg-muted-bronze' : 'bg-light-outline/50'
+                  }`}
+                />
+                <span>{snapEnabled ? 'Snap On' : 'Snap Off'}</span>
+              </button>
+            )}
+            <span className="font-mono text-[10px] uppercase text-bronze-40 pointer-events-none">
+              {snapEnabled && snapResult.label
+                ? `${snapResult.label} (${snapResult.pointMm.x}, ${snapResult.pointMm.y})`
+                : `Free ${cursorMm.x}, ${cursorMm.y} mm`}
             </span>
-            <span className="font-mono text-[10px] text-light-outline tabular-nums">
+            <span className="font-mono text-[10px] text-light-outline tabular-nums pointer-events-none">
               · {zoomPercent}%
             </span>
           </div>
+
+          {/* Inline Door / Window Quick-Action HUD */}
+          {!readOnly && selectedOpening && !selectedOpening.locked && !wallDraftStart && (
+            <div className="absolute bottom-3 left-3 bg-deep-navy text-warm-ivory border border-muted-bronze rounded-xs px-3 py-1.5 flex flex-wrap items-center gap-2 z-20 shadow-lg">
+              <span className="font-mono text-[10px] uppercase text-bronze-80">
+                {selectedOpening.code} · {selectedOpening.kind.toUpperCase()}
+              </span>
+              <span className="font-mono text-[10px] text-white tabular-nums">
+                {selectedOpening.widthMm} mm
+              </span>
+              <div className="inline-flex items-center border border-navy-20 rounded-xs overflow-hidden">
+                <button
+                  type="button"
+                  onClick={() =>
+                    updateOpening(selectedOpening.id, {
+                      widthMm: Math.max(600, selectedOpening.widthMm - 100),
+                    })
+                  }
+                  className="px-2 py-0.5 bg-navy-20 hover:bg-muted-bronze hover:text-deep-navy font-mono text-[10px] cursor-pointer"
+                  title="Decrease opening width by 100 mm"
+                >
+                  −100mm
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    updateOpening(selectedOpening.id, {
+                      widthMm: Math.min(4800, selectedOpening.widthMm + 100),
+                    })
+                  }
+                  className="px-2 py-0.5 bg-navy-20 hover:bg-muted-bronze hover:text-deep-navy font-mono text-[10px] border-l border-deep-navy cursor-pointer"
+                  title="Increase opening width by 100 mm"
+                >
+                  +100mm
+                </button>
+              </div>
+              {selectedOpening.kind === 'door' && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const order: Array<'left-in' | 'right-in' | 'right-out' | 'left-out'> = [
+                      'left-in',
+                      'right-in',
+                      'right-out',
+                      'left-out',
+                    ];
+                    const currIdx = order.indexOf(
+                      (selectedOpening.swingDirection as 'left-in' | 'right-in' | 'right-out' | 'left-out') ||
+                        'left-in'
+                    );
+                    const nextSwing = order[(currIdx + 1) % order.length];
+                    updateOpening(selectedOpening.id, { swingDirection: nextSwing });
+                  }}
+                  className="inline-flex items-center gap-1 px-2.5 py-0.5 bg-muted-bronze text-deep-navy rounded-xs font-label text-[10px] uppercase cursor-pointer hover:bg-bronze-80"
+                >
+                  <span className="material-symbols-outlined text-[13px]">flip</span>
+                  <span>Flip Swing ({selectedOpening.swingDirection || 'left-in'})</span>
+                </button>
+              )}
+            </div>
+          )}
 
           {/* Floating Exact Wall Length / Angle Input HUD while drawing a wall */}
           {activeTool === 'wall' && wallDraftStart && (
@@ -2710,10 +3226,22 @@ export const CadCanvas2D: React.FC<CadCanvas2DProps> = ({
               >
                 Place
               </button>
+              {wallChainOrigin && wallChainCount >= 1 && (
+                <button
+                  type="button"
+                  onClick={handleCloseWallLoop}
+                  className="px-2.5 py-1 bg-emerald-700 text-white rounded-xs font-label text-[10px] uppercase cursor-pointer"
+                >
+                  Close Loop
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => {
                   setWallDraftStart(null);
+                  setWallChainOrigin(null);
+                  setWallChainCount(0);
+                  setAlignGuides([]);
                   setNumericLengthInput('');
                   setNumericAngleInput('');
                 }}

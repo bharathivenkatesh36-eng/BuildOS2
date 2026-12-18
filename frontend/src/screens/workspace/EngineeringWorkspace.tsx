@@ -51,6 +51,13 @@ export const EngineeringWorkspace: React.FC = () => {
     setActiveRouteSystemType,
     activeRouteElevationMm,
     setActiveRouteElevationMm,
+    snapEnabled,
+    setSnapEnabled,
+    setGridSnapEnabled,
+    gridVisible,
+    setGridVisible,
+    orthoLock,
+    setOrthoLock,
     updateStructuralAnalysis,
     updateCeilingCoordination,
     updateRoom,
@@ -329,7 +336,7 @@ export const EngineeringWorkspace: React.FC = () => {
         </header>
 
         {/* Main 3-Pane Multidisciplinary BIM Workbench */}
-        <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 bg-light-surface min-h-0">
+        <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[minmax(0,1fr)] bg-light-surface min-h-0 lg:overflow-hidden">
           {/* Left Panel: Discipline Tools, Modeling Presets, Routing & Load Setup */}
           <aside className="lg:col-span-3 bg-white border-b lg:border-b-0 lg:border-r border-light-outline-variant flex flex-col min-h-0 overflow-y-auto">
             <div className="px-gutter-md py-gutter-sm border-b border-light-outline-variant flex items-center justify-between shrink-0">
@@ -1040,7 +1047,47 @@ export const EngineeringWorkspace: React.FC = () => {
                 ))}
               </div>
 
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const next = !snapEnabled;
+                    setSnapEnabled(next);
+                    if (next) setGridSnapEnabled(true);
+                  }}
+                  aria-pressed={snapEnabled}
+                  className={`px-2 py-1 rounded-xs border font-mono text-[10px] uppercase cursor-pointer transition-colors ${
+                    snapEnabled
+                      ? 'bg-deep-navy border-deep-navy text-bronze-80'
+                      : 'bg-white border-light-outline-variant text-light-outline'
+                  }`}
+                >
+                  Snap {snapEnabled ? 'On' : 'Off'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setGridVisible(!gridVisible)}
+                  aria-pressed={gridVisible}
+                  className={`px-2 py-1 rounded-xs border font-mono text-[10px] uppercase cursor-pointer ${
+                    gridVisible
+                      ? 'bg-ivory-95 border-muted-bronze text-deep-navy'
+                      : 'bg-white border-light-outline-variant text-light-outline'
+                  }`}
+                >
+                  Grid
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setOrthoLock(!orthoLock)}
+                  aria-pressed={orthoLock}
+                  className={`px-2 py-1 rounded-xs border font-mono text-[10px] uppercase cursor-pointer ${
+                    orthoLock
+                      ? 'bg-deep-navy border-deep-navy text-bronze-80'
+                      : 'bg-white border-light-outline-variant text-light-outline'
+                  }`}
+                >
+                  Ortho
+                </button>
                 <button
                   type="button"
                   onClick={() =>

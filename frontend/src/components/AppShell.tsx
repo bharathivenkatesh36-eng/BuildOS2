@@ -12,7 +12,6 @@ interface NavEntry {
   label: string;
   icon: string;
   badge?: string;
-  future?: boolean;
 }
 
 const SIDEBAR_GROUPS: { title: string; items: NavEntry[] }[] = [
@@ -52,14 +51,6 @@ const SIDEBAR_GROUPS: { title: string; items: NavEntry[] }[] = [
       { route: 'org-settings', label: 'Settings', icon: 'settings' },
     ],
   },
-  {
-    title: 'Future Expansion',
-    items: [
-      { route: 'marketplace', label: 'Marketplace', icon: 'inventory_2', future: true },
-      { route: 'campus', label: 'Campus Edition', icon: 'school', future: true },
-      { route: 'enterprise-admin', label: 'Enterprise Admin', icon: 'admin_panel_settings' },
-    ],
-  },
 ];
 
 const ROUTE_TITLES: Record<ScreenRoute, { section: string; title: string }> = {
@@ -88,9 +79,6 @@ const ROUTE_TITLES: Record<ScreenRoute, { section: string; title: string }> = {
   'project-reports': { section: 'Management', title: 'Project Reports' },
   'customer-portal': { section: 'Client Portal', title: 'Customer Portal' },
   'org-settings': { section: 'Administration', title: 'Team & Organization Settings' },
-  marketplace: { section: 'Future Expansion', title: 'Component & Material Marketplace' },
-  campus: { section: 'Future Expansion', title: 'Campus Edition' },
-  'enterprise-admin': { section: 'Administration', title: 'Enterprise Administration' },
 };
 
 export const AppShell: React.FC<{
@@ -120,6 +108,11 @@ export const AppShell: React.FC<{
     notifications,
     markNotificationRead,
     markAllNotificationsRead,
+    firebaseUser,
+    cloudSyncStatus,
+    livePresence,
+    signInWithGoogle,
+    signOutCloud,
   } = useBuildOS();
 
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -316,18 +309,6 @@ export const AppShell: React.FC<{
                             {openClashesCount}
                           </span>
                         )}
-
-                        {!sidebarCollapsed && item.future && (
-                          <span
-                            className={`px-1 py-0.5 rounded-xs font-mono text-[9px] uppercase border shrink-0 ${
-                              active
-                                ? 'border-deep-navy/40 text-deep-navy'
-                                : 'border-bronze-80/40 text-bronze-80'
-                            }`}
-                          >
-                            Future
-                          </span>
-                        )}
                       </button>
                     );
                   })}
@@ -336,18 +317,45 @@ export const AppShell: React.FC<{
           })}
         </nav>
 
-        {/* Bottom Role Summary */}
+        {/* Bottom Role & Cloud Auth Summary */}
         {!sidebarCollapsed && (
-          <div className="p-gutter-sm border-t border-navy-20 bg-navy-10/60">
-            <div className="px-2 py-1.5 flex items-center gap-2">
+          <div className="p-gutter-sm border-t border-navy-20 bg-navy-10/60 flex flex-col gap-2">
+            <div className="px-2 py-1 flex items-center gap-2">
               <div className="w-7 h-7 rounded-full bg-muted-bronze text-deep-navy flex items-center justify-center font-mono text-[11px] font-semibold shrink-0">
                 {user.initials}
               </div>
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1">
                 <p className="font-body text-body-sm text-white truncate">{user.name}</p>
                 <p className="font-mono text-[10px] text-bronze-80 truncate">{activeRole}</p>
               </div>
             </div>
+            {firebaseUser ? (
+              <div className="px-2 flex items-center justify-between gap-2">
+                <span className="font-mono text-[10px] uppercase text-success truncate">
+                  {cloudSyncStatus === 'syncing' ? 'Syncing Cloud' : 'Cloud Synced'}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    void signOutCloud();
+                  }}
+                  className="font-mono text-[10px] uppercase text-warm-ivory/75 hover:text-white cursor-pointer"
+                >
+                  Sign Out
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  void signInWithGoogle().catch(() => {});
+                }}
+                className="mx-2 px-2 py-1 bg-navy-20 hover:bg-muted-bronze hover:text-deep-navy text-warm-ivory border border-navy-30 rounded-xs font-mono text-[10px] uppercase flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+              >
+                <span className="material-symbols-outlined text-[13px]">cloud_sync</span>
+                <span>Google Cloud Sync</span>
+              </button>
+            )}
           </div>
         )}
       </aside>
@@ -593,8 +601,47 @@ export const AppShell: React.FC<{
           </div>
 
           <div className="flex items-center gap-3">
+            {firebaseUser && livePresence.length > 0 && (
+              <div
+                className="hidden md:flex items-center gap-1.5 pr-2 border-r border-light-outline-variant"
+                title="Active studio collaborators in this project"
+              >
+                <span className="font-mono text-[10px] uppercase text-bronze-40">
+                  LIVE ({livePresence.length})
+                </span>
+                <div className="flex items-center -space-x-1">
+                  {livePresence.slice(0, 4).map((member) => {
+                    const parts = member.name.trim().split(/\s+/);
+                    const initials =
+                      parts.length >= 2
+                        ? `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase()
+                        : member.name.slice(0, 2).toUpperCase();
+                    return (
+                      <span
+                        key={member.uid}
+                        title={`${member.name} · ${member.role} · ${member.route}${member.selectedId ? ` (${member.selectedId})` : ''}`}
+                        className="w-5 h-5 rounded-full bg-deep-navy text-warm-ivory border border-white flex items-center justify-center font-mono text-[9px] font-semibold"
+                      >
+                        {initials}
+                      </span>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
             <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-deep-navy">
-              <span className="w-1.5 h-1.5 rounded-full bg-success" />
+              <span
+                className={`w-1.5 h-1.5 rounded-full ${
+                  cloudSyncStatus === 'synced'
+                    ? 'bg-success'
+                    : cloudSyncStatus === 'syncing'
+                      ? 'bg-muted-bronze'
+                      : cloudSyncStatus === 'error'
+                        ? 'bg-error'
+                        : 'bg-light-outline'
+                }`}
+              />
+              {firebaseUser ? `CLOUD · ${cloudSyncStatus.toUpperCase()} · ` : 'LOCAL · '}
               {activeRole === 'Customer'
                 ? `CLIENT EDITION · ${activeProject.name.toUpperCase()} · ${activeProject.revision}`
                 : `SHARED CANONICAL MODEL · ${activeProject.name.toUpperCase()} · ${activeProject.revision}${
@@ -612,7 +659,7 @@ export const AppShell: React.FC<{
         {/* Main View or RBAC Guard */}
         <main
           className={`flex-1 min-w-0 min-h-0 ${
-            fullBleed ? 'flex flex-col lg:overflow-hidden' : ''
+            fullBleed ? 'flex flex-col lg:overflow-y-auto' : ''
           }`}
         >
           {authorized ? (

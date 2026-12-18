@@ -135,30 +135,31 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({ onNavigate
   return (
     <div className="flex flex-col gap-gutter-lg">
       {/* Executive Project Header Banner */}
-      <section className="bg-deep-navy text-warm-ivory border border-navy-20 rounded-xs overflow-hidden">
+      <section className="bg-deep-navy text-warm-ivory border border-navy-20 border-t-2 border-t-muted-bronze rounded-xs overflow-hidden">
         <div className="grid grid-cols-1 xl:grid-cols-12">
-          <div className="xl:col-span-7 p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div className="xl:col-span-7 p-gutter-lg lg:p-gutter-xl flex flex-col justify-between gap-gutter-md">
             <div>
-              <div className="flex flex-wrap items-center gap-gutter-sm mb-2">
-                <span className="font-mono text-[10px] uppercase px-2 py-0.5 bg-navy-20 border border-muted-bronze text-bronze-80 rounded-xs">
+              <div className="flex flex-wrap items-center gap-gutter-sm mb-2.5">
+                <span className="w-4 h-px bg-muted-bronze shrink-0" />
+                <span className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 bg-navy-20 border border-muted-bronze/60 text-bronze-80 rounded-xs">
                   {activeProject.revision} · CLIENT EDITION
                 </span>
-                <span className="font-mono text-[10px] uppercase px-2 py-0.5 bg-navy-20 border border-navy-20 text-warm-ivory rounded-xs">
+                <span className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 bg-navy-20/80 border border-navy-20 text-warm-ivory/85 rounded-xs">
                   {portalState.isDemoMode ? 'DEMO PROJECT RECORD' : 'LIVE PROJECT RECORD'}
                 </span>
               </div>
               <h1 className="font-headline text-headline-lg-mobile md:text-headline-lg text-white text-balance">
                 {activeProject.name}
               </h1>
-              <p className="font-body text-body-md text-warm-ivory/90 mt-1">
+              <p className="font-body text-body-md text-warm-ivory/85 mt-1.5">
                 {portalState.projectAddress} · Active Phase:{' '}
-                <strong className="text-white">{portalState.currentConstructionStage}</strong>
+                <strong className="text-white font-medium">{portalState.currentConstructionStage}</strong>
               </p>
             </div>
 
             {/* Honest Separation: Design vs PM-Verified Physical Construction vs Contractor Claim */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm pt-gutter-sm border-t border-navy-20">
-              <div className="p-gutter-sm bg-navy-20 border border-navy-20 rounded-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm pt-gutter-md border-t border-navy-20">
+              <div className="p-gutter-sm bg-navy-20/75 border border-navy-20 rounded-xs">
                 <span className="font-label text-label-sm uppercase text-bronze-80 block">
                   PM-Verified Construction
                 </span>
@@ -166,28 +167,28 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({ onNavigate
                   <span className="font-mono text-title-lg text-white tabular-nums">
                     {progressMetrics.pmVerifiedConstructionPct}%
                   </span>
-                  <span className="font-mono text-[10px] text-warm-ivory/75 tabular-nums">
+                  <span className="font-mono text-[10px] text-warm-ivory/70 tabular-nums">
                     Claimed: {progressMetrics.contractorSubmittedConstructionPct}%
                   </span>
                 </div>
-                <span className="font-body text-body-sm text-warm-ivory/80 block mt-0.5">
+                <span className="font-body text-[12px] text-warm-ivory/75 block mt-0.5">
                   Verified physical work
                 </span>
               </div>
 
-              <div className="p-gutter-sm bg-navy-20 border border-navy-20 rounded-xs">
+              <div className="p-gutter-sm bg-navy-20/75 border border-navy-20 rounded-xs">
                 <span className="font-label text-label-sm uppercase text-bronze-80 block">
                   Design Readiness
                 </span>
                 <span className="font-mono text-title-lg text-white tabular-nums block mt-0.5">
                   {progressMetrics.designProgressPct}%
                 </span>
-                <span className="font-body text-body-sm text-warm-ivory/80 block mt-0.5">
+                <span className="font-body text-[12px] text-warm-ivory/75 block mt-0.5">
                   Separate from site build
                 </span>
               </div>
 
-              <div className="p-gutter-sm bg-navy-20 border border-muted-bronze rounded-xs">
+              <div className="p-gutter-sm bg-navy-20/75 border border-muted-bronze/60 rounded-xs">
                 <span className="font-label text-label-sm uppercase text-bronze-80 block">
                   Next Target Milestone
                 </span>
@@ -203,15 +204,15 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({ onNavigate
 
           {/* Live Interactive Building Mini-Preview (3D or 2D) */}
           <div className="xl:col-span-5 bg-navy-10 border-t xl:border-t-0 xl:border-l border-navy-20 flex flex-col">
-            <div className="px-gutter-md py-gutter-xs border-b border-navy-20 flex items-center justify-between gap-2">
-              <span className="font-mono text-[10px] uppercase text-bronze-80">
-                LIVE CANONICAL BUILDING PREVIEW · {model.floors.length} FLOORS
+            <div className="px-gutter-md py-2 border-b border-navy-20 flex items-center justify-between gap-2">
+              <span className="font-mono text-[10px] uppercase tracking-wider text-bronze-80">
+                CANONICAL MODEL · {model.floors.length} FLOORS
               </span>
               <div className="flex items-center gap-1">
                 <button
                   type="button"
                   onClick={() => setPreviewMode('3d')}
-                  className={`px-2 py-0.5 rounded-xs font-mono text-[10px] uppercase cursor-pointer ${
+                  className={`px-2 py-0.5 rounded-xs font-mono text-[10px] uppercase cursor-pointer transition-colors ${
                     previewMode === '3d'
                       ? 'bg-muted-bronze text-deep-navy font-semibold'
                       : 'text-warm-ivory hover:bg-navy-20'
@@ -222,7 +223,7 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({ onNavigate
                 <button
                   type="button"
                   onClick={() => setPreviewMode('2d')}
-                  className={`px-2 py-0.5 rounded-xs font-mono text-[10px] uppercase cursor-pointer ${
+                  className={`px-2 py-0.5 rounded-xs font-mono text-[10px] uppercase cursor-pointer transition-colors ${
                     previewMode === '2d'
                       ? 'bg-muted-bronze text-deep-navy font-semibold'
                       : 'text-warm-ivory hover:bg-navy-20'
@@ -233,13 +234,13 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({ onNavigate
                 <button
                   type="button"
                   onClick={() => onNavigateSection('my-building')}
-                  className="ml-1 px-2 py-0.5 border border-bronze-80/50 text-bronze-80 hover:bg-navy-20 rounded-xs font-mono text-[10px] uppercase cursor-pointer"
+                  className="ml-1 px-2 py-0.5 border border-bronze-80/50 text-bronze-80 hover:bg-navy-20 rounded-xs font-mono text-[10px] uppercase cursor-pointer transition-colors"
                 >
                   Expand
                 </button>
               </div>
             </div>
-            <div className="relative h-64 xl:h-full min-h-[240px] bg-soft-stone">
+            <div className="relative h-64 xl:h-full min-h-[250px] bg-soft-stone">
               {previewMode === '3d' ? (
                 <ThreeBIMViewport compact readOnly lightingPreset="afternoon" />
               ) : (
@@ -255,15 +256,15 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({ onNavigate
         <button
           type="button"
           onClick={() => onNavigateSection('approvals')}
-          className="text-left p-gutter-md bg-white border border-light-outline-variant hover:border-light-secondary rounded-xs cursor-pointer transition-colors"
+          className="text-left p-gutter-md bg-white border border-light-outline-variant hover:border-muted-bronze hover:-translate-y-0.5 rounded-xs cursor-pointer transition-all duration-200 group"
         >
           <span className="font-label text-label-sm uppercase text-bronze-40 block">
             Pending Approvals
           </span>
-          <span className="font-mono text-headline-sm text-deep-navy tabular-nums block mt-1">
+          <span className="font-mono text-headline-sm text-deep-navy tabular-nums block mt-1 group-hover:text-bronze-30 transition-colors">
             {pendingApprovalsCount}
           </span>
-          <span className="font-body text-body-sm text-light-outline">
+          <span className="font-body text-body-sm text-charcoal/70 block mt-0.5">
             {pendingApprovalsCount === 0
               ? 'All submitted decisions recorded'
               : 'Items awaiting your explicit confirmation'}
@@ -273,15 +274,15 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({ onNavigate
         <button
           type="button"
           onClick={() => onNavigateSection('messages')}
-          className="text-left p-gutter-md bg-white border border-light-outline-variant hover:border-light-secondary rounded-xs cursor-pointer transition-colors"
+          className="text-left p-gutter-md bg-white border border-light-outline-variant hover:border-muted-bronze hover:-translate-y-0.5 rounded-xs cursor-pointer transition-all duration-200 group"
         >
           <span className="font-label text-label-sm uppercase text-bronze-40 block">
             Unread Messages
           </span>
-          <span className="font-mono text-headline-sm text-deep-navy tabular-nums block mt-1">
+          <span className="font-mono text-headline-sm text-deep-navy tabular-nums block mt-1 group-hover:text-bronze-30 transition-colors">
             {unreadMessagesCount}
           </span>
-          <span className="font-body text-body-sm text-light-outline">
+          <span className="font-body text-body-sm text-charcoal/70 block mt-0.5">
             Direct messages from project team
           </span>
         </button>
@@ -289,24 +290,24 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({ onNavigate
         <button
           type="button"
           onClick={() => onNavigateSection('budget-payments')}
-          className="text-left p-gutter-md bg-white border border-light-outline-variant hover:border-light-secondary rounded-xs cursor-pointer transition-colors"
+          className="text-left p-gutter-md bg-white border border-light-outline-variant hover:border-muted-bronze hover:-translate-y-0.5 rounded-xs cursor-pointer transition-all duration-200 group"
         >
           <span className="font-label text-label-sm uppercase text-bronze-40 block">
             Revised Contract Value
           </span>
-          <span className="font-mono text-headline-sm text-deep-navy tabular-nums block mt-1">
+          <span className="font-mono text-headline-sm text-deep-navy tabular-nums block mt-1 group-hover:text-bronze-30 transition-colors">
             {formatPortalCurrency(safeBudget.revisedContractValue, safeBudget.currency)}
           </span>
-          <span className="font-body text-body-sm text-light-outline tabular-nums">
+          <span className="font-body text-body-sm text-charcoal/70 tabular-nums block mt-0.5">
             Balance remaining: {formatPortalCurrency(safeBudget.remainingBalance, safeBudget.currency)}
           </span>
         </button>
 
-        <div className="p-gutter-md bg-white border border-light-outline-variant rounded-xs flex items-center gap-gutter-sm">
+        <div className="p-gutter-md bg-ivory-95/50 border border-light-outline-variant rounded-xs flex items-center gap-gutter-sm">
           <ImageWithFallback
             src={primaryPm?.avatarUrl || leadArch?.avatarUrl}
             alt={primaryPm?.name || 'Project Manager'}
-            className="w-11 h-11 rounded-full object-cover border border-light-outline-variant shrink-0"
+            className="w-11 h-11 rounded-full object-cover border border-muted-bronze/60 shrink-0"
           />
           <div className="min-w-0">
             <span className="font-label text-[10px] uppercase text-bronze-40 block">
@@ -315,7 +316,7 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({ onNavigate
             <p className="font-body text-body-sm font-medium text-deep-navy truncate">
               {primaryPm?.name}
             </p>
-            <p className="font-body text-body-sm text-light-outline truncate">
+            <p className="font-body text-[12px] text-charcoal/70 truncate">
               {leadArch?.name}
             </p>
           </div>

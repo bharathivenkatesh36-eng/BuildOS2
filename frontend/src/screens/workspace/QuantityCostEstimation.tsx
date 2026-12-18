@@ -4,7 +4,7 @@ import { QuantityCostCenter } from '../../workspaces/quantity-cost/QuantityCostC
 
 export const QuantityCostEstimation: React.FC = () => {
   return (
-    <AppShell fullBleed>
+    <AppShell>
       <QuantityCostCenter />
     </AppShell>
   );

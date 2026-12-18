@@ -283,9 +283,9 @@ export const CustomerBuildingViewer: React.FC<CustomerBuildingViewerProps> = ({
         </div>
 
         {/* Right Side: Rooms on Active Floor + Customer-Safe Inspector */}
-        <div className="xl:col-span-4 flex flex-col gap-gutter-md">
+        <div className="xl:col-span-4 flex flex-col gap-gutter-md xl:sticky xl:top-[116px] xl:self-start">
           {/* Customer-Safe Selected Component Inspector */}
-          <div className="bg-white border border-light-outline-variant rounded-xs p-gutter-md flex flex-col gap-gutter-sm">
+          <div className="bg-white border border-light-outline-variant border-t-2 border-t-muted-bronze rounded-xs p-gutter-md flex flex-col gap-gutter-sm">
             <span className="font-label text-label-sm uppercase text-bronze-40 block">
               SELECTED SPACE / ELEMENT DETAILS
             </span>

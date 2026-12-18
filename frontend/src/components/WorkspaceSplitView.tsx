@@ -28,6 +28,7 @@ export const WorkspaceSplitView: React.FC<WorkspaceSplitViewProps> = ({
     setActiveTool,
     snapEnabled,
     setSnapEnabled,
+    setGridSnapEnabled,
     gridVisible,
     setGridVisible,
     orthoLock,
@@ -143,32 +144,40 @@ export const WorkspaceSplitView: React.FC<WorkspaceSplitViewProps> = ({
           <button
             type="button"
             onClick={() => setGridVisible(!gridVisible)}
-            className={`px-2 py-1 rounded-xs font-mono text-[10px] uppercase border cursor-pointer ${
+            aria-pressed={gridVisible}
+            className={`px-2 py-1 rounded-xs font-mono text-[10px] uppercase border cursor-pointer transition-colors ${
               gridVisible
-                ? 'bg-light-surface-container-low border-muted-bronze text-deep-navy'
-                : 'bg-white border-light-outline-variant text-light-outline'
+                ? 'bg-ivory-95 border-muted-bronze text-deep-navy font-semibold'
+                : 'bg-white border-light-outline-variant text-light-outline/60'
             }`}
           >
             Grid
           </button>
           <button
             type="button"
-            onClick={() => setSnapEnabled(!snapEnabled)}
-            className={`px-2 py-1 rounded-xs font-mono text-[10px] uppercase border cursor-pointer ${
+            onClick={() => {
+              const next = !snapEnabled;
+              setSnapEnabled(next);
+              if (next) setGridSnapEnabled(true);
+            }}
+            aria-pressed={snapEnabled}
+            title="Toggle Object, Intersection & Grid Snap"
+            className={`px-2 py-1 rounded-xs font-mono text-[10px] uppercase border cursor-pointer transition-colors ${
               snapEnabled
-                ? 'bg-light-surface-container-low border-muted-bronze text-deep-navy'
-                : 'bg-white border-light-outline-variant text-light-outline'
+                ? 'bg-deep-navy border-deep-navy text-bronze-80 font-semibold'
+                : 'bg-white border-light-outline-variant text-light-outline/60'
             }`}
           >
-            Snap
+            Snap {snapEnabled ? 'On' : 'Off'}
           </button>
           <button
             type="button"
             onClick={() => setOrthoLock(!orthoLock)}
-            className={`px-2 py-1 rounded-xs font-mono text-[10px] uppercase border cursor-pointer ${
+            aria-pressed={orthoLock}
+            className={`px-2 py-1 rounded-xs font-mono text-[10px] uppercase border cursor-pointer transition-colors ${
               orthoLock
-                ? 'bg-light-surface-container-low border-muted-bronze text-deep-navy'
-                : 'bg-white border-light-outline-variant text-light-outline'
+                ? 'bg-deep-navy border-deep-navy text-bronze-80 font-semibold'
+                : 'bg-white border-light-outline-variant text-light-outline/60'
             }`}
           >
             Ortho

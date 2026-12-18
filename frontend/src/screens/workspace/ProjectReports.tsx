@@ -3,6 +3,11 @@ import { AppShell } from '../../components/AppShell';
 import { useBuildOS } from '../../context/BuildOSContext';
 import { useVersionControlStore } from '../../engines/version-control/vcStore';
 import {
+  buildProjectReportXlsxBlob,
+  exportReportToPdf,
+  type PdfReportSectionTable,
+} from '../../services/documentExportService';
+import {
   compileProjectReport,
   DEFAULT_REPORT_FILTERS,
   localProjectReportService,
@@ -151,6 +156,29 @@ export const ProjectReports: React.FC = () => {
     }
   }
 
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return;
+    const elements = REPORT_SECTIONS.map((s) => document.getElementById(s.id)).filter(
+      (el): el is HTMLElement => Boolean(el)
+    );
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]?.target?.id) {
+          setActiveSection(visible[0].target.id as ReportSectionId);
+        }
+      },
+      { rootMargin: '-96px 0px -55% 0px', threshold: 0.05 }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [includedSections]);
+
   function triggerBlobDownload(blob: Blob, filename: string) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -185,43 +213,117 @@ export const ProjectReports: React.FC = () => {
           text: `CSV export completed (${res.filename}) reflecting active filters.`,
         });
       } else if (format === 'excel') {
-        const res = await localProjectReportService.exportExcel(
-          targetReport,
-          sectionsToExport
-        );
-        if (!res.ok || !res.blob) {
-          throw new Error(res.error || 'Excel export failed.');
-        }
-        triggerBlobDownload(res.blob, res.filename);
+        const blob = buildProjectReportXlsxBlob(targetReport, sectionsToExport);
+        const filename = `${activeProject.id.toLowerCase()}-project-report.xlsx`;
+        triggerBlobDownload(blob, filename);
         setStatusFeedback({
           tone: 'success',
-          text: `Multi-sheet Excel workbook exported (${res.filename}).`,
+          text: `Multi-sheet Excel workbook exported (${filename}).`,
         });
       } else {
-        const snapForPdf =
-          explicitSnapshot ||
-          viewedSnapshot ||
-          generateImmutableSnapshot({
-            projectId: activeProject.id,
-            title: `${activeProject.name} — Formal Report`,
-            packageType: 'Full Executive & Technical Package',
-            reportingPeriodLabel: `Filter: ${filters.dateRange}`,
-            generatedBy: user.name,
-            includedSections: sectionsToExport,
-            compiledReport: targetReport,
+        const inc = new Set(sectionsToExport);
+        const pdfSections: PdfReportSectionTable[] = [];
+        if (inc.has('sec-engineering')) {
+          pdfSections.push({
+            heading: '2. Engineering Progress',
+            headers: ['Discipline', 'Lead', 'Planned %', 'Actual %', 'Variance', 'Status'],
+            rows: targetReport.engineeringRows.map((e) => [
+              e.discipline,
+              e.owner,
+              `${e.plannedPct}%`,
+              `${e.actualPct}%`,
+              `${e.variancePct}%`,
+              e.statusLabel,
+            ]),
           });
-        const res = await localProjectReportService.exportPrintablePackage(snapForPdf);
-        if (!res.ok) {
-          throw new Error(res.error || 'PDF report build failed.');
         }
-        triggerBlobDownload(
-          new Blob([res.html], { type: 'text/html;charset=utf-8;' }),
-          res.filename
-        );
-        window.print();
+        if (inc.has('sec-revisions')) {
+          pdfSections.push({
+            heading: '3. Design Revisions',
+            headers: ['Revision', 'Author', 'Date', 'Lifecycle', 'Approval', 'Summary'],
+            rows: targetReport.revisionRows.map((r) => [
+              r.revisionLabel,
+              r.author,
+              r.createdAt,
+              r.lifecycleState,
+              r.approvalStatus,
+              r.summary,
+            ]),
+          });
+        }
+        if (inc.has('sec-clashes')) {
+          pdfSections.push({
+            heading: '4. Clashes & Coordination Issues',
+            headers: ['Code', 'Title', 'Disciplines', 'Floor', 'Severity', 'Status'],
+            rows: targetReport.clashRows.map((c) => [
+              c.code,
+              c.title,
+              c.disciplines,
+              c.floorName,
+              c.severity,
+              c.status,
+            ]),
+          });
+        }
+        if (inc.has('sec-quantities')) {
+          pdfSections.push({
+            heading: '5. Quantity Takeoff',
+            headers: ['Code', 'Description', 'Discipline', 'Floor', 'Qty', 'Unit'],
+            rows: targetReport.quantityRows.map((q) => [
+              q.boqCode,
+              q.description,
+              q.discipline,
+              q.floorName,
+              q.estimatedQty,
+              q.unit,
+            ]),
+          });
+        }
+        if (inc.has('sec-cost')) {
+          pdfSections.push({
+            heading: '6. Material & Cost Breakdown',
+            headers: ['ID', 'BOQ Item', 'Category', 'Qty', 'Unit', `Total (${targetReport.costLayerSummary.currency})`],
+            rows: targetReport.costRows.map((c) => [
+              c.id,
+              c.boqItem,
+              c.category,
+              c.quantity,
+              c.unit,
+              c.estimatedAmount,
+            ]),
+          });
+        }
+        if (inc.has('sec-customer')) {
+          pdfSections.push({
+            heading: '8. Client Approvals',
+            headers: ['Request', 'Title', 'Category', 'Revision', 'Status', 'Impact'],
+            rows: targetReport.customerApprovalRows.map((a) => [
+              a.requestCode,
+              a.title,
+              a.category,
+              a.relatedRevision,
+              a.status,
+              a.costImpact,
+            ]),
+          });
+        }
+
+        const pdfFilename = `${activeProject.id.toLowerCase()}-executive-report.pdf`;
+        exportReportToPdf({
+          title: explicitSnapshot?.title || 'Executive & Technical Project Report',
+          subtitle: `Approved Rev ${targetReport.activeApprovedRevision} · Filter ${filters.dateRange}`,
+          projectName: activeProject.name,
+          projectCode: activeProject.id,
+          filename: pdfFilename,
+          summaryCards: targetReport.summaryMetrics.slice(0, 4).map((m) => ({
+            label: m.label,
+            value: String(m.value),
+          })),
+          sections: pdfSections,
+        });
         setStatusFeedback({
           tone: 'success',
-          text: `Printable report package ready (${res.filename}) and print dialog launched.`,
+          text: `Formatted PDF report downloaded (${pdfFilename}).`,
         });
       }
     } catch (err) {
@@ -268,7 +370,7 @@ export const ProjectReports: React.FC = () => {
   const isInc = (id: ReportSectionId) => includedSections.includes(id);
 
   return (
-    <AppShell fullBleed>
+    <AppShell>
       <div className="flex-1 flex flex-col bg-light-surface text-light-on-surface">
         {/* Sub-header toolbar */}
         <div className="no-print bg-light-primary text-light-on-primary border-b border-navy-20 px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
@@ -368,10 +470,15 @@ export const ProjectReports: React.FC = () => {
         )}
 
         <div className="flex-1 grid grid-cols-1 lg:grid-cols-12">
-          <aside className="no-print lg:col-span-3 bg-light-surface-container-lowest border-b lg:border-b-0 lg:border-r border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
-            <span className="font-label text-label-md uppercase text-light-outline">
-              Report Sections (8)
-            </span>
+          <aside className="no-print lg:col-span-3 bg-light-surface-container-lowest border-b lg:border-b-0 lg:border-r border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm lg:sticky lg:top-[56px] lg:self-start lg:max-h-[calc(100vh-56px)] lg:overflow-y-auto arch-scroll">
+            <div className="flex items-center justify-between pb-1 border-b border-light-outline-variant/60">
+              <span className="font-label text-label-md uppercase text-bronze-40">
+                Report Sections
+              </span>
+              <span className="font-mono text-[10px] text-light-outline tabular-nums">
+                {includedSections.length} / 8
+              </span>
+            </div>
             <nav aria-label="Report Sections" className="flex flex-col gap-gutter-xs">
               {REPORT_SECTIONS.map((sec) => {
                 const active = activeSection === sec.id;
@@ -381,15 +488,17 @@ export const ProjectReports: React.FC = () => {
                     key={sec.id}
                     type="button"
                     onClick={() => jumpToSection(sec.id)}
-                    className={`w-full text-left px-gutter-sm py-gutter-xs rounded-xs font-body text-body-sm text-light-on-surface border cursor-pointer flex items-center justify-between ${
+                    className={`w-full text-left px-gutter-sm py-2 rounded-xs font-body text-body-sm text-light-on-surface border-l-2 transition-colors cursor-pointer flex items-center justify-between ${
                       active
-                        ? 'bg-ivory-95 border-light-secondary'
-                        : 'bg-light-surface-container-low border-light-outline-variant hover:border-light-secondary'
+                        ? 'bg-ivory-95 border-l-muted-bronze border-y border-r border-y-light-outline-variant/60 border-r-light-outline-variant/60 font-medium text-deep-navy'
+                        : 'bg-light-surface-container-low/60 border-l-transparent border border-light-outline-variant/60 hover:border-light-secondary'
                     } ${!included ? 'opacity-50' : ''}`}
                   >
-                    <span>{sec.label}</span>
+                    <span className="truncate">{sec.label}</span>
                     {!included && (
-                      <span className="font-mono text-[10px] text-light-outline">Hidden</span>
+                      <span className="font-mono text-[10px] text-light-outline shrink-0">
+                        Hidden
+                      </span>
                     )}
                   </button>
                 );

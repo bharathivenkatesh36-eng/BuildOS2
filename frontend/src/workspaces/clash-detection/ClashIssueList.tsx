@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   CheckSquare,
   Filter,
   Search,
+  SlidersHorizontal,
   Square,
   Users,
   X,
@@ -55,20 +56,20 @@ export const COORDINATOR_ASSIGNEES = [
   'Priya Patel (Plumbing)',
 ];
 
-const SEVERITY_BADGE: Record<ClashSeverityTier, string> = {
-  Critical: 'bg-red-50 text-red-700 border-red-300',
-  Major: 'bg-orange-50 text-orange-700 border-orange-300',
-  Moderate: 'bg-amber-50 text-amber-800 border-amber-300',
-  Minor: 'bg-sky-50 text-sky-700 border-sky-300',
+const SEVERITY_STYLE: Record<ClashSeverityTier, { dot: string; text: string }> = {
+  Critical: { dot: 'bg-error', text: 'text-error' },
+  Major: { dot: 'bg-bronze-30', text: 'text-bronze-30' },
+  Moderate: { dot: 'bg-muted-bronze', text: 'text-bronze-40' },
+  Minor: { dot: 'bg-light-outline', text: 'text-charcoal/75' },
 };
 
-const STATUS_BADGE: Record<ClashStatus, string> = {
-  Open: 'bg-red-50/70 text-red-700 border-red-200',
-  Assigned: 'bg-indigo-50 text-indigo-700 border-indigo-200',
-  Review: 'bg-blue-50 text-blue-700 border-blue-200',
-  Approved: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-  Resolved: 'bg-emerald-50 text-emerald-800 border-emerald-300',
-  Reopened: 'bg-amber-50 text-amber-800 border-amber-300',
+const STATUS_STYLE: Record<ClashStatus, string> = {
+  Open: 'border-error/40 text-error bg-error/5',
+  Assigned: 'border-deep-navy/25 text-deep-navy bg-soft-stone',
+  Review: 'border-muted-bronze/60 text-bronze-30 bg-ivory-95',
+  Approved: 'border-success/40 text-success bg-success/10',
+  Resolved: 'border-success/50 text-success bg-success/10',
+  Reopened: 'border-warning/40 text-warning bg-bronze-95',
 };
 
 export const ClashIssueList: React.FC<ClashIssueListProps> = ({
@@ -87,36 +88,42 @@ export const ClashIssueList: React.FC<ClashIssueListProps> = ({
   onBulkStatus,
   onBulkAssign,
 }) => {
+  const [showMoreFilters, setShowMoreFilters] = useState(false);
+
   const allVisibleSelected =
     clashes.length > 0 && clashes.every((c) => selectedBulkIds.includes(c.id));
+
+  const advancedFilterCount =
+    (filters.clashType !== 'All' ? 1 : 0) +
+    (filters.severityTier !== 'All' ? 1 : 0) +
+    (filters.floorId !== 'All' ? 1 : 0) +
+    (filters.componentQuery !== '' ? 1 : 0);
 
   const hasActiveFilter =
     filters.search !== '' ||
     filters.discipline !== 'All' ||
-    filters.clashType !== 'All' ||
-    filters.severityTier !== 'All' ||
     filters.status !== 'All' ||
-    filters.floorId !== 'All' ||
-    filters.componentQuery !== '';
+    advancedFilterCount > 0;
 
   return (
-    <aside className="w-[332px] shrink-0 bg-white border-r border-[#C6BDB0] flex flex-col overflow-hidden">
-      {/* Header & Search */}
-      <div className="p-3 border-b border-[#C6BDB0]/70 space-y-2.5 bg-soft-stone">
+    <aside className="w-full lg:w-[288px] xl:w-[304px] shrink-0 bg-white border-b lg:border-b-0 lg:border-r border-light-outline-variant flex flex-col overflow-hidden">
+      {/* Header & Clean Primary Filters */}
+      <div className="p-3 border-b border-light-outline-variant space-y-2 bg-ivory-95/50">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-[11px] font-bold uppercase tracking-wider text-deep-navy flex items-center gap-1.5">
-              <Filter className="w-3.5 h-3.5 text-muted-bronze" />
+            <h2 className="font-label text-label-sm uppercase tracking-wider text-deep-navy flex items-center gap-1.5">
+              <Filter className="w-3.5 h-3.5 text-bronze-40" />
               Clash Register
             </h2>
-            <p className="text-[10px] font-mono text-charcoal/60">
-              Showing {clashes.length} of {totalClashes} geometric clashes
+            <p className="text-[10px] font-mono text-light-outline tabular-nums">
+              {clashes.length} of {totalClashes} active records
             </p>
           </div>
           {hasActiveFilter && (
             <button
+              type="button"
               onClick={onResetFilters}
-              className="flex items-center gap-1 px-2 py-0.5 border border-[#C6BDB0] bg-white rounded-[2px] text-[10px] text-deep-navy hover:border-muted-bronze"
+              className="flex items-center gap-1 px-2 py-0.5 border border-light-outline-variant bg-white rounded-xs font-mono text-[10px] text-deep-navy hover:border-muted-bronze cursor-pointer"
             >
               <X className="w-3 h-3" /> Reset
             </button>
@@ -124,24 +131,24 @@ export const ClashIssueList: React.FC<ClashIssueListProps> = ({
         </div>
 
         <div className="relative">
-          <Search className="w-3.5 h-3.5 text-charcoal/40 absolute left-2.5 top-2" />
+          <Search className="w-3.5 h-3.5 text-light-outline absolute left-2.5 top-2" />
           <input
             value={filters.search}
             onChange={(e) => onChangeFilters({ search: e.target.value })}
-            placeholder="Search CL-code, element, grid, zone..."
-            className="w-full h-8 pl-8 pr-2 bg-white border border-[#C6BDB0] rounded-[2px] text-[11px] text-deep-navy focus:outline-none focus:border-muted-bronze"
+            placeholder="Search code, element, grid..."
+            className="w-full h-8 pl-8 pr-2 bg-white border border-light-outline-variant rounded-xs font-body text-[11px] text-deep-navy focus:outline-none focus:border-muted-bronze"
           />
         </div>
 
-        {/* Multi-criteria Filters */}
-        <div className="grid grid-cols-2 gap-1.5">
+        {/* Compact Primary Row + Collapsible Advanced Drawer */}
+        <div className="flex items-center gap-1.5">
           <select
             aria-label="Filter by discipline"
             value={filters.discipline}
             onChange={(e) =>
               onChangeFilters({ discipline: e.target.value as DisciplineId | 'All' })
             }
-            className="h-7 px-1.5 bg-white border border-[#C6BDB0] rounded-[2px] text-[10px] font-medium text-deep-navy"
+            className="flex-1 min-w-0 h-7 px-1.5 bg-white border border-light-outline-variant rounded-xs text-[10px] font-body text-deep-navy focus:outline-none cursor-pointer"
           >
             <option value="All">All Disciplines</option>
             {ALL_DISCIPLINES.map((d) => (
@@ -152,44 +159,12 @@ export const ClashIssueList: React.FC<ClashIssueListProps> = ({
           </select>
 
           <select
-            aria-label="Filter by clash type"
-            value={filters.clashType}
-            onChange={(e) =>
-              onChangeFilters({
-                clashType: e.target.value as DetectedClash['severity'] | 'All',
-              })
-            }
-            className="h-7 px-1.5 bg-white border border-[#C6BDB0] rounded-[2px] text-[10px] font-medium text-deep-navy"
-          >
-            <option value="All">All Clash Types</option>
-            <option value="Hard Clash">Hard Clash</option>
-            <option value="Clearance Issue">Clearance Issue</option>
-          </select>
-
-          <select
-            aria-label="Filter by severity tier"
-            value={filters.severityTier}
-            onChange={(e) =>
-              onChangeFilters({
-                severityTier: e.target.value as ClashSeverityTier | 'All',
-              })
-            }
-            className="h-7 px-1.5 bg-white border border-[#C6BDB0] rounded-[2px] text-[10px] font-medium text-deep-navy"
-          >
-            <option value="All">All Severities</option>
-            <option value="Critical">Critical</option>
-            <option value="Major">Major</option>
-            <option value="Moderate">Moderate</option>
-            <option value="Minor">Minor</option>
-          </select>
-
-          <select
             aria-label="Filter by status"
             value={filters.status}
             onChange={(e) =>
               onChangeFilters({ status: e.target.value as ClashStatus | 'All' })
             }
-            className="h-7 px-1.5 bg-white border border-[#C6BDB0] rounded-[2px] text-[10px] font-medium text-deep-navy"
+            className="flex-1 min-w-0 h-7 px-1.5 bg-white border border-light-outline-variant rounded-xs text-[10px] font-body text-deep-navy focus:outline-none cursor-pointer"
           >
             <option value="All">All Statuses</option>
             <option value="Open">Open</option>
@@ -200,56 +175,108 @@ export const ClashIssueList: React.FC<ClashIssueListProps> = ({
             <option value="Reopened">Reopened</option>
           </select>
 
-          <select
-            aria-label="Filter by floor"
-            value={filters.floorId}
-            onChange={(e) => onChangeFilters({ floorId: e.target.value })}
-            className="h-7 px-1.5 bg-white border border-[#C6BDB0] rounded-[2px] text-[10px] font-medium text-deep-navy"
+          <button
+            type="button"
+            onClick={() => setShowMoreFilters((v) => !v)}
+            title="Toggle advanced filters"
+            className={`h-7 px-2 border rounded-xs inline-flex items-center gap-1 font-mono text-[10px] cursor-pointer shrink-0 transition-colors ${
+              showMoreFilters || advancedFilterCount > 0
+                ? 'bg-deep-navy text-white border-deep-navy'
+                : 'bg-white text-deep-navy border-light-outline-variant hover:border-muted-bronze'
+            }`}
           >
-            <option value="All">All Floors</option>
-            {floors.map((f) => (
-              <option key={f.id} value={f.id}>
-                {f.name}
-              </option>
-            ))}
-          </select>
-
-          <select
-            aria-label="Sort clashes"
-            value={filters.sortBy}
-            onChange={(e) => onChangeFilters({ sortBy: e.target.value as ClashSortBy })}
-            className="h-7 px-1.5 bg-white border border-[#C6BDB0] rounded-[2px] text-[10px] font-medium text-deep-navy"
-          >
-            <option value="severity">Sort: Severity</option>
-            <option value="overlap">Sort: Penetration / Deficit</option>
-            <option value="discipline">Sort: Discipline Pair</option>
-            <option value="date">Sort: Date Detected</option>
-          </select>
+            <SlidersHorizontal className="w-3 h-3" />
+            {advancedFilterCount > 0 && <span>{advancedFilterCount}</span>}
+          </button>
         </div>
 
-        {/* Component Investigation Filter */}
-        <input
-          value={filters.componentQuery}
-          onChange={(e) => onChangeFilters({ componentQuery: e.target.value })}
-          placeholder="Isolate by component ID / category (e.g. RT-301, Beam)..."
-          className="w-full h-7 px-2 bg-white border border-[#C6BDB0] rounded-[2px] text-[10px] font-mono text-deep-navy focus:outline-none focus:border-muted-bronze"
-        />
+        {showMoreFilters && (
+          <div className="pt-1.5 border-t border-light-outline-variant/60 space-y-1.5">
+            <div className="grid grid-cols-2 gap-1.5">
+              <select
+                aria-label="Filter by clash type"
+                value={filters.clashType}
+                onChange={(e) =>
+                  onChangeFilters({
+                    clashType: e.target.value as DetectedClash['severity'] | 'All',
+                  })
+                }
+                className="h-7 px-1.5 bg-white border border-light-outline-variant rounded-xs text-[10px] font-body text-deep-navy"
+              >
+                <option value="All">All Types</option>
+                <option value="Hard Clash">Hard Clash</option>
+                <option value="Clearance Issue">Clearance Issue</option>
+              </select>
+
+              <select
+                aria-label="Filter by severity tier"
+                value={filters.severityTier}
+                onChange={(e) =>
+                  onChangeFilters({
+                    severityTier: e.target.value as ClashSeverityTier | 'All',
+                  })
+                }
+                className="h-7 px-1.5 bg-white border border-light-outline-variant rounded-xs text-[10px] font-body text-deep-navy"
+              >
+                <option value="All">All Severities</option>
+                <option value="Critical">Critical</option>
+                <option value="Major">Major</option>
+                <option value="Moderate">Moderate</option>
+                <option value="Minor">Minor</option>
+              </select>
+
+              <select
+                aria-label="Filter by floor"
+                value={filters.floorId}
+                onChange={(e) => onChangeFilters({ floorId: e.target.value })}
+                className="h-7 px-1.5 bg-white border border-light-outline-variant rounded-xs text-[10px] font-body text-deep-navy"
+              >
+                <option value="All">All Floors</option>
+                {floors.map((f) => (
+                  <option key={f.id} value={f.id}>
+                    {f.name}
+                  </option>
+                ))}
+              </select>
+
+              <select
+                aria-label="Sort clashes"
+                value={filters.sortBy}
+                onChange={(e) => onChangeFilters({ sortBy: e.target.value as ClashSortBy })}
+                className="h-7 px-1.5 bg-white border border-light-outline-variant rounded-xs text-[10px] font-body text-deep-navy"
+              >
+                <option value="severity">Sort: Severity</option>
+                <option value="overlap">Sort: Overlap</option>
+                <option value="discipline">Sort: Discipline</option>
+                <option value="date">Sort: Date</option>
+              </select>
+            </div>
+
+            <input
+              value={filters.componentQuery}
+              onChange={(e) => onChangeFilters({ componentQuery: e.target.value })}
+              placeholder="Component ID or category..."
+              className="w-full h-7 px-2 bg-white border border-light-outline-variant rounded-xs text-[10px] font-mono text-deep-navy focus:outline-none focus:border-muted-bronze"
+            />
+          </div>
+        )}
       </div>
 
       {/* Bulk Selection Bar */}
-      <div className="px-3 py-1.5 border-b border-[#C6BDB0]/60 bg-white flex items-center justify-between gap-2 text-[10px]">
+      <div className="px-3 py-1.5 border-b border-light-outline-variant/80 bg-white flex items-center justify-between gap-2 text-[10px]">
         <button
+          type="button"
           onClick={() =>
             allVisibleSelected
               ? onClearBulk()
               : onSelectAllVisible(clashes.map((c) => c.id))
           }
-          className="flex items-center gap-1.5 text-deep-navy hover:text-muted-bronze font-medium"
+          className="flex items-center gap-1.5 text-deep-navy hover:text-bronze-40 font-body cursor-pointer"
         >
           {allVisibleSelected ? (
             <CheckSquare className="w-3.5 h-3.5 text-muted-bronze" />
           ) : (
-            <Square className="w-3.5 h-3.5 text-charcoal/50" />
+            <Square className="w-3.5 h-3.5 text-light-outline" />
           )}
           <span>
             {selectedBulkIds.length > 0
@@ -269,7 +296,7 @@ export const ClashIssueList: React.FC<ClashIssueListProps> = ({
                   e.target.value = '';
                 }
               }}
-              className="h-6 px-1 bg-soft-stone border border-[#C6BDB0] rounded-[2px] text-[10px]"
+              className="h-6 px-1 bg-soft-stone border border-light-outline-variant rounded-xs text-[10px]"
             >
               <option value="" disabled>
                 Assign...
@@ -281,14 +308,16 @@ export const ClashIssueList: React.FC<ClashIssueListProps> = ({
               ))}
             </select>
             <button
+              type="button"
               onClick={() => onBulkStatus('Review')}
-              className="px-1.5 h-6 bg-blue-50 border border-blue-200 text-blue-700 rounded-[2px] hover:bg-blue-100 font-medium"
+              className="px-1.5 h-6 bg-ivory-95 border border-muted-bronze/60 text-bronze-30 rounded-xs hover:bg-warm-ivory font-mono cursor-pointer"
             >
               Review
             </button>
             <button
+              type="button"
               onClick={() => onBulkStatus('Resolved')}
-              className="px-1.5 h-6 bg-emerald-50 border border-emerald-300 text-emerald-800 rounded-[2px] hover:bg-emerald-100 font-medium"
+              className="px-1.5 h-6 bg-success/10 border border-success/40 text-success rounded-xs hover:bg-success/20 font-mono cursor-pointer"
             >
               Resolve
             </button>
@@ -297,23 +326,25 @@ export const ClashIssueList: React.FC<ClashIssueListProps> = ({
       </div>
 
       {/* Clash Cards */}
-      <div className="flex-1 overflow-y-auto divide-y divide-[#C6BDB0]/45">
+      <div className="flex-1 overflow-y-auto divide-y divide-light-outline-variant/60 arch-scroll">
         {clashes.map((cl) => {
           const isActive = cl.id === activeClashId;
           const isChecked = selectedBulkIds.includes(cl.id);
-          const tier = cl.severityTier || (cl.severity === 'Hard Clash' ? 'Critical' : 'Moderate');
+          const tier: ClashSeverityTier =
+            cl.severityTier || (cl.severity === 'Hard Clash' ? 'Critical' : 'Moderate');
+          const sev = SEVERITY_STYLE[tier];
           return (
             <div
               key={cl.id}
               onClick={() => onSelectClash(cl.id)}
-              className={`p-3 cursor-pointer transition-colors border-l-2 ${
+              className={`p-3.5 cursor-pointer transition-colors border-l-2 ${
                 isActive
-                  ? 'bg-soft-stone border-l-muted-bronze'
-                  : 'bg-white border-l-transparent hover:bg-soft-stone/50'
+                  ? 'bg-ivory-95/75 border-l-muted-bronze'
+                  : 'bg-white border-l-transparent hover:bg-soft-stone/60'
               }`}
             >
-              <div className="flex items-start justify-between gap-2 mb-1">
-                <div className="flex items-center gap-1.5 flex-wrap">
+              <div className="flex items-center justify-between gap-2 mb-1.5">
+                <div className="flex items-center gap-1.5 min-w-0">
                   <button
                     type="button"
                     aria-label={`Select ${cl.code} for bulk action`}
@@ -321,7 +352,7 @@ export const ClashIssueList: React.FC<ClashIssueListProps> = ({
                       e.stopPropagation();
                       onToggleBulkId(cl.id);
                     }}
-                    className="text-charcoal/50 hover:text-deep-navy"
+                    className="text-light-outline hover:text-deep-navy cursor-pointer shrink-0"
                   >
                     {isChecked ? (
                       <CheckSquare className="w-3.5 h-3.5 text-muted-bronze" />
@@ -329,46 +360,45 @@ export const ClashIssueList: React.FC<ClashIssueListProps> = ({
                       <Square className="w-3.5 h-3.5" />
                     )}
                   </button>
-                  <span className="text-[11px] font-mono font-bold text-deep-navy">
+                  <span className="text-[11px] font-mono font-semibold text-deep-navy tabular-nums">
                     {cl.code}
                   </span>
-                  <span
-                    className={`px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider border rounded-[2px] ${SEVERITY_BADGE[tier]}`}
-                  >
+                  <span className={`inline-flex items-center gap-1 font-mono text-[9px] uppercase ${sev.text}`}>
+                    <span className={`w-1.5 h-1.5 ${sev.dot} shrink-0`} />
                     {tier}
                   </span>
                 </div>
                 <span
-                  className={`px-1.5 py-0.5 text-[9px] font-bold uppercase border rounded-[2px] shrink-0 ${STATUS_BADGE[cl.status]}`}
+                  className={`px-1.5 py-0.5 text-[9px] font-mono uppercase border rounded-xs shrink-0 ${STATUS_STYLE[cl.status]}`}
                 >
                   {cl.status}
                 </span>
               </div>
 
-              <div className="text-[11px] font-semibold text-deep-navy leading-snug mb-1">
+              <div className="text-[12px] font-body font-medium text-deep-navy leading-snug mb-1.5">
                 {cl.elementAName}
-                <span className="text-muted-bronze font-normal mx-1">×</span>
+                <span className="text-muted-bronze mx-1">×</span>
                 {cl.elementBName}
               </div>
 
-              <div className="text-[10px] font-mono text-charcoal/65 flex items-center justify-between">
+              <div className="text-[10px] font-mono text-charcoal/70 flex items-center justify-between">
                 <span>
                   {cl.disciplineA} ↔ {cl.disciplineB}
                 </span>
-                <span>
+                <span className="tabular-nums text-deep-navy">
                   {cl.severity === 'Hard Clash'
-                    ? `${Math.round(cl.penetrationMm)}mm overlap`
-                    : `${Math.round(cl.clearanceMm)}mm gap`}
+                    ? `${Math.round(cl.penetrationMm)} mm overlap`
+                    : `${Math.round(cl.clearanceMm)} mm gap`}
                 </span>
               </div>
 
-              <div className="mt-1.5 flex items-center justify-between text-[9px] font-mono text-charcoal/55">
+              <div className="mt-1.5 flex items-center justify-between text-[10px] font-mono text-light-outline">
                 <span>
                   Grid {cl.gridRef} · {cl.floorName || cl.floorId}
                 </span>
                 {cl.assignee ? (
-                  <span className="flex items-center gap-1 text-deep-navy/80 truncate max-w-[130px]">
-                    <Users className="w-2.5 h-2.5 shrink-0" />
+                  <span className="flex items-center gap-1 text-deep-navy/80 truncate max-w-[120px]">
+                    <Users className="w-2.5 h-2.5 shrink-0 text-bronze-40" />
                     {cl.assignee.split(' (')[0]}
                   </span>
                 ) : (
@@ -381,13 +411,13 @@ export const ClashIssueList: React.FC<ClashIssueListProps> = ({
 
         {clashes.length === 0 && (
           <div className="p-8 text-center space-y-1.5">
-            <div className="text-sm font-serif text-deep-navy">
+            <div className="font-headline text-title-md text-deep-navy">
               {totalClashes === 0 ? 'Zero Geometric Clashes' : 'No Matching Clashes'}
             </div>
-            <p className="text-[11px] text-charcoal/60">
+            <p className="font-body text-[12px] text-light-outline">
               {totalClashes === 0
                 ? 'All active building disciplines satisfy current collision and clearance rules.'
-                : 'Adjust discipline, floor, severity, or component filters to inspect other issues.'}
+                : 'Adjust discipline, status, or advanced filters to inspect other issues.'}
             </p>
           </div>
         )}

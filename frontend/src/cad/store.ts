@@ -19,6 +19,7 @@ import {
   wallLengthMm,
 } from './geometry';
 import { generateAutoRoutePath } from './routingEngine';
+import type { BlueprintUnderlayConfig } from './importers';
 import {
   createEmptyBuildingModel,
   createSampleBuildingModel,
@@ -55,6 +56,28 @@ import {
 } from './types';
 
 const CAD_STORAGE_KEY = 'buildos_canonical_cad_v2';
+const UNDERLAY_STORAGE_KEY = 'buildos_blueprint_underlays_v1';
+
+function loadPersistedUnderlays(): Record<string, BlueprintUnderlayConfig | null> {
+  if (typeof window === 'undefined' || typeof window.localStorage === 'undefined') {
+    return {};
+  }
+  try {
+    const raw = window.localStorage.getItem(UNDERLAY_STORAGE_KEY);
+    return raw ? (JSON.parse(raw) as Record<string, BlueprintUnderlayConfig | null>) : {};
+  } catch {
+    return {};
+  }
+}
+
+function savePersistedUnderlays(underlays: Record<string, BlueprintUnderlayConfig | null>) {
+  if (typeof window === 'undefined' || typeof window.localStorage === 'undefined') return;
+  try {
+    window.localStorage.setItem(UNDERLAY_STORAGE_KEY, JSON.stringify(underlays));
+  } catch {
+    // Ignore localStorage quota overflow on large raster underlays
+  }
+}
 
 interface ProjectHistory {
   undoStack: CanonicalBuildingModel[];
@@ -221,6 +244,7 @@ export interface BuildingModelStore {
   isolatedIds: string[] | null;
   clipboard: ClipboardPayload | null;
   materialOverrides: Partial<Record<MaterialId, Partial<MaterialDefinition>>>;
+  underlaysByProject: Record<string, BlueprintUnderlayConfig | null>;
   lastSavedAt: string;
 
   ensureProjectModel: (
@@ -230,6 +254,32 @@ export interface BuildingModelStore {
   ) => CanonicalBuildingModel;
   getActiveModel: () => CanonicalBuildingModel;
   replaceActiveModelForBranch: (model: CanonicalBuildingModel, label?: string) => void;
+  hydrateFromCloud: (projectId: string, model: CanonicalBuildingModel) => void;
+  setBlueprintUnderlay: (projectId: string, underlay: BlueprintUnderlayConfig | null) => void;
+  importParsedGeometry: (payload: {
+    walls: Array<{
+      startMm: Point2D;
+      endMm: Point2D;
+      thicknessMm?: number;
+      name?: string;
+    }>;
+    openings?: Array<{
+      kind: 'door' | 'window';
+      xMm: number;
+      yMm: number;
+      widthMm?: number;
+      name?: string;
+    }>;
+    columns?: Array<{
+      centerMm: Point2D;
+      diameterMm?: number;
+    }>;
+    roomHints?: Array<{
+      name: string;
+      centerMm: Point2D;
+    }>;
+    replaceFloorGeometry?: boolean;
+  }) => { wallsCreated: number; openingsCreated: number; columnsCreated: number; roomsDetected: number };
 
   setWorkspaceMode: (mode: WorkspaceViewMode) => void;
   setActiveTool: (tool: ToolId) => void;
@@ -355,6 +405,7 @@ export interface BuildingModelStore {
   // Rooms
   addManualRoom: (polygonMm: Point2D[], name?: string, roomType?: string) => RoomPolygon | null;
   updateRoom: (id: string, patch: Partial<RoomPolygon>) => void;
+  detectRoomsOnActiveFloor: () => number;
 
   // Annotations & Dimensions
   addAnnotation: (
@@ -474,6 +525,7 @@ export const useBuildingStore = create<BuildingModelStore>((set, get) => {
     isolatedIds: null,
     clipboard: null,
     materialOverrides: persisted.materialOverrides || {},
+    underlaysByProject: loadPersistedUnderlays(),
     lastSavedAt: 'Saved',
 
     ensureProjectModel: (projectId, projectName, options) => {
@@ -564,6 +616,190 @@ export const useBuildingStore = create<BuildingModelStore>((set, get) => {
         lastSavedAt: label ? `Branch · ${label}` : 'Branch Switched',
       });
       flushPersistNow(nextModels, state.materialOverrides);
+    },
+
+    hydrateFromCloud: (projectId, incomingModel) => {
+      const state = get();
+      const hydrated = hydrateModel({
+        ...incomingModel,
+        projectId,
+      });
+      const nextModels = { ...state.modelsByProject, [projectId]: hydrated };
+      set({
+        modelsByProject: nextModels,
+        lastSavedAt: 'Cloud Synced',
+      });
+      flushPersistNow(nextModels, state.materialOverrides);
+    },
+
+    setBlueprintUnderlay: (projectId, underlay) => {
+      const nextUnderlays = {
+        ...get().underlaysByProject,
+        [projectId]: underlay,
+      };
+      set({ underlaysByProject: nextUnderlays });
+      savePersistedUnderlays(nextUnderlays);
+    },
+
+    importParsedGeometry: ({ walls, openings = [], columns = [], roomHints = [], replaceFloorGeometry = false }) => {
+      const model = get().getActiveModel();
+      const floor = model.floors.find((f) => f.id === model.activeFloorId) || model.floors[0];
+      const existingWallIds = replaceFloorGeometry
+        ? model.walls.filter((w) => w.floorId !== floor.id).map((w) => w.id)
+        : model.walls.map((w) => w.id);
+      const existingOpeningIds = replaceFloorGeometry
+        ? model.openings.filter((o) => o.floorId !== floor.id).map((o) => o.id)
+        : model.openings.map((o) => o.id);
+      const existingObjIds = model.objects.map((o) => o.id);
+
+      const createdWalls: WallComponent[] = [];
+      for (const w of walls) {
+        if (distanceMm(w.startMm, w.endMm) < 120) continue;
+        const id = nextId('W', [...existingWallIds, ...createdWalls.map((x) => x.id)]);
+        createdWalls.push({
+          id,
+          code: id,
+          name: w.name || `Imported Wall ${id}`,
+          floorId: floor.id,
+          layerId: 'architecture',
+          discipline: 'Architecture',
+          phaseId: 'phase-3-enclosure',
+          startMm: { x: Math.round(w.startMm.x), y: Math.round(w.startMm.y) },
+          endMm: { x: Math.round(w.endMm.x), y: Math.round(w.endMm.y) },
+          thicknessMm: Math.max(90, Math.min(600, Math.round(w.thicknessMm || 220))),
+          heightMm: Math.min(3400, floor.floorToFloorMm),
+          elevationMm: floor.elevationMm,
+          materialId: 'travertine',
+          structuralRole: (w.thicknessMm || 220) >= 200 ? 'Envelope' : 'Partition',
+          lineStyle: 'Solid',
+          capStyle: 'Square',
+          strokeColor: '#172A35',
+          locked: false,
+          visible: true,
+        });
+      }
+
+      const targetWalls = replaceFloorGeometry
+        ? [...model.walls.filter((w) => w.floorId !== floor.id), ...createdWalls]
+        : [...model.walls, ...createdWalls];
+      const floorWalls = targetWalls.filter((w) => w.floorId === floor.id);
+
+      const createdOpenings: OpeningComponent[] = [];
+      for (const op of openings) {
+        if (floorWalls.length === 0) break;
+        let bestWall = floorWalls[0];
+        let bestProj = pointToSegmentProjection({ x: op.xMm, y: op.yMm }, bestWall.startMm, bestWall.endMm);
+        for (let i = 1; i < floorWalls.length; i++) {
+          const w = floorWalls[i];
+          const proj = pointToSegmentProjection({ x: op.xMm, y: op.yMm }, w.startMm, w.endMm);
+          if (proj.perpDistMm < bestProj.perpDistMm) {
+            bestWall = w;
+            bestProj = proj;
+          }
+        }
+        if (bestProj.perpDistMm > 2500) continue;
+        const prefix = op.kind === 'door' ? 'D' : 'WN';
+        const id = nextId(prefix, [...existingOpeningIds, ...createdOpenings.map((o) => o.id)]);
+        const rawOpening: OpeningComponent = {
+          id,
+          code: id,
+          kind: op.kind,
+          name: op.name || (op.kind === 'door' ? `Imported Door ${id}` : `Imported Window ${id}`),
+          floorId: floor.id,
+          layerId: 'architecture',
+          discipline: 'Architecture',
+          phaseId: 'phase-3-enclosure',
+          hostWallId: bestWall.id,
+          offsetAlongWallMm: Math.round(bestProj.t * wallLengthMm(bestWall)),
+          widthMm: Math.max(600, Math.min(4800, Math.round(op.widthMm || (op.kind === 'door' ? 1000 : 1800)))),
+          heightMm: op.kind === 'door' ? 2250 : 1600,
+          sillElevationMm: op.kind === 'door' ? 0 : 850,
+          swingDirection: op.kind === 'door' ? 'left-in' : undefined,
+          windowStyle: op.kind === 'window' ? 'Curtain Glazing' : undefined,
+          mullionCount: op.kind === 'window' ? 2 : undefined,
+          materialId: op.kind === 'door' ? 'oak' : 'glass',
+          frameMaterialId: 'metal',
+          locked: false,
+          visible: true,
+        };
+        const clamped = clampOpeningsForWall(bestWall, [rawOpening])[0];
+        if (clamped) createdOpenings.push(clamped);
+      }
+
+      const createdColumns: BuildingObjectComponent[] = [];
+      for (const col of columns) {
+        const id = nextId('C', [...existingObjIds, ...createdColumns.map((c) => c.id)]);
+        const size = Math.max(250, Math.min(900, Math.round(col.diameterMm || 350)));
+        createdColumns.push({
+          id,
+          code: id,
+          kind: 'column',
+          name: `Imported Column ${id}`,
+          floorId: floor.id,
+          layerId: 'structure',
+          discipline: 'Structural',
+          phaseId: 'phase-2-superstructure',
+          xMm: Math.round(col.centerMm.x),
+          yMm: Math.round(col.centerMm.y),
+          zMm: floor.elevationMm,
+          widthMm: size,
+          depthMm: size,
+          heightMm: floor.floorToFloorMm,
+          rotationDeg: 0,
+          materialId: 'concrete',
+          locked: false,
+          visible: true,
+        });
+      }
+
+      let roomsDetected = 0;
+      commitModel(
+        (m) => {
+          const baseWalls = replaceFloorGeometry
+            ? m.walls.filter((w) => w.floorId !== floor.id)
+            : m.walls;
+          const baseOpenings = replaceFloorGeometry
+            ? m.openings.filter((o) => o.floorId !== floor.id)
+            : m.openings;
+          const nextWalls = [...baseWalls, ...createdWalls];
+          const nextOpenings = [...baseOpenings, ...createdOpenings];
+          const nextObjects = [...m.objects, ...createdColumns];
+          const prelim = { ...m, walls: nextWalls, openings: nextOpenings, objects: nextObjects };
+          let detected = refreshFloorRooms(prelim, floor.id);
+          if (roomHints.length > 0) {
+            detected = detected.map((rm) => {
+              if (rm.floorId !== floor.id || rm.polygonMm.length < 3) return rm;
+              const bounds = computePolygonBoundsMm(rm.polygonMm);
+              const cx = (bounds.minX + bounds.maxX) / 2;
+              const cy = (bounds.minY + bounds.maxY) / 2;
+              let nearest: { name: string; d: number } | null = null;
+              for (const h of roomHints) {
+                const d = Math.hypot(h.centerMm.x - cx, h.centerMm.y - cy);
+                if (d < 4000 && (!nearest || d < nearest.d)) {
+                  nearest = { name: h.name, d };
+                }
+              }
+              return nearest ? { ...rm, name: nearest.name } : rm;
+            });
+          }
+          roomsDetected = detected.filter((r) => r.floorId === floor.id).length;
+          return {
+            ...prelim,
+            rooms: detected,
+          };
+        },
+        { recordHistory: true }
+      );
+
+      if (createdWalls[0]) {
+        set({ selectedIds: [createdWalls[0].id] });
+      }
+      return {
+        wallsCreated: createdWalls.length,
+        openingsCreated: createdOpenings.length,
+        columnsCreated: createdColumns.length,
+        roomsDetected,
+      };
     },
 
     setWorkspaceMode: (mode) => set({ workspaceMode: mode }),
@@ -1487,6 +1723,20 @@ export const useBuildingStore = create<BuildingModelStore>((set, get) => {
           return updated;
         }),
       }));
+    },
+
+    detectRoomsOnActiveFloor: () => {
+      const model = get().getActiveModel();
+      let count = 0;
+      commitModel(
+        (m) => {
+          const updatedRooms = refreshFloorRooms(m, m.activeFloorId);
+          count = updatedRooms.filter((r) => r.floorId === m.activeFloorId && r.visible).length;
+          return { ...m, rooms: updatedRooms };
+        },
+        { recordHistory: true }
+      );
+      return count;
     },
 
     addAnnotation: (partial) => {

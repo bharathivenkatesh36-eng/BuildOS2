@@ -13,7 +13,7 @@ const PORT = Number(process.env.PORT) || 3000;
 
 export async function startServer() {
   const app = express();
-  app.use(express.json({ limit: '1mb' }));
+  app.use(express.json({ limit: '15mb' }));
 
   // Mount backend API routes
   app.use('/api', apiRouter);

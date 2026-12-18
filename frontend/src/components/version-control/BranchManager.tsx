@@ -153,7 +153,7 @@ export const BranchManager: React.FC<BranchManagerProps> = ({
               key={br.id}
               className={`p-2 rounded-xs border transition-colors ${
                 isActive
-                  ? 'bg-ivory-95 border-muted-bronze'
+                  ? 'bg-ivory-95 border-light-outline-variant border-l-2 border-l-muted-bronze'
                   : 'bg-white border-light-outline-variant hover:bg-soft-stone/70'
               }`}
             >

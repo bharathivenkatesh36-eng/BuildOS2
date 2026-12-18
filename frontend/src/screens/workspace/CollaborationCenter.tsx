@@ -8,6 +8,15 @@ import { PART2_IMAGES } from '../../data/part2Data';
 import type { ChangeRequestStatus } from '../../engines/version-control/types';
 import { useVersionControlStore } from '../../engines/version-control/vcStore';
 import { mapUserRoleToReviewRole } from '../../services/versionControlService';
+import {
+  addReplyToThreadCloud,
+  createCollabThreadCloud,
+  subscribeProjectChangeRequests,
+  subscribeProjectThreads,
+  upsertChangeRequestCloud,
+  type CloudChangeRequest,
+  type CloudCollabThread,
+} from '../../services/cloudSyncService';
 
 type ReviewStatus = ChangeRequestStatus;
 
@@ -94,7 +103,16 @@ const WORKFLOW_STAGES: Array<'All' | ReviewStatus> = [
 ];
 
 export const CollaborationCenter: React.FC = () => {
-  const { navigate, activeProject, activeRole, user } = useBuildOS();
+  const {
+    navigate,
+    activeProject,
+    activeRole,
+    user,
+    authReady,
+    firebaseUser,
+    activeCloudProjectId,
+    inviteProjectMember,
+  } = useBuildOS();
 
   const activeBimModel = useBuildingStore(
     (s) => s.modelsByProject[activeProject.id] || s.getActiveModel()
@@ -110,14 +128,75 @@ export const CollaborationCenter: React.FC = () => {
   const [workflowFilter, setWorkflowFilter] = useState<'All' | ReviewStatus>('All');
   const [notifications, setNotifications] = useState<CollabNotification[]>(INITIAL_COLLAB_NOTES);
   const [threads, setThreads] = useState<ThreadItem[]>(INITIAL_COLLAB_THREADS);
+  const [cloudThreads, setCloudThreads] = useState<CloudCollabThread[]>([]);
+  const [cloudChangeRequests, setCloudChangeRequests] = useState<CloudChangeRequest[]>([]);
   const [replyInput, setReplyInput] = useState('');
+  const [inviteUidInput, setInviteUidInput] = useState('');
+  const [inviteStatus, setInviteStatus] = useState<string | null>(null);
 
-  const changeRequests: ChangeRequest[] = (vcState?.changeRequests || []).map((cr) => ({
+  const isCloudLive = Boolean(authReady && firebaseUser && firebaseUser.emailVerified && activeCloudProjectId);
+
+  useEffect(() => {
+    if (!isCloudLive || !activeCloudProjectId) {
+      setCloudThreads([]);
+      setCloudChangeRequests([]);
+      return;
+    }
+    const unsubThreads = subscribeProjectThreads(activeCloudProjectId, (items) => {
+      setCloudThreads(items);
+    });
+    const unsubCrs = subscribeProjectChangeRequests(activeCloudProjectId, (items) => {
+      setCloudChangeRequests(items);
+    });
+    return () => {
+      unsubThreads();
+      unsubCrs();
+    };
+  }, [isCloudLive, activeCloudProjectId]);
+
+  const localChangeRequests: ChangeRequest[] = (vcState?.changeRequests || []).map((cr) => ({
     id: cr.id,
     title: cr.title,
     reviewer: cr.assignedReviewer,
     status: cr.status,
   }));
+
+  const changeRequests: ChangeRequest[] =
+    cloudChangeRequests.length > 0
+      ? [
+          ...cloudChangeRequests.map((cr) => ({
+            id: cr.id,
+            title: cr.title,
+            reviewer: cr.assignedReviewer,
+            status: cr.status,
+          })),
+          ...localChangeRequests.filter(
+            (loc) => !cloudChangeRequests.some((c) => c.id === loc.id)
+          ),
+        ]
+      : localChangeRequests;
+
+  const displayedThreads: ThreadItem[] =
+    cloudThreads.length > 0
+      ? [
+          ...cloudThreads.map((ct) => ({
+            id: ct.id,
+            author: ct.authorName,
+            tag: ct.tag,
+            time: 'Live Cloud',
+            text: ct.text,
+            attachment: ct.attachment,
+            reply:
+              ct.replies && ct.replies.length > 0
+                ? {
+                    author: `${ct.replies[ct.replies.length - 1].author}:`,
+                    text: ct.replies[ct.replies.length - 1].text,
+                  }
+                : undefined,
+          })),
+          ...threads,
+        ]
+      : threads;
 
   const visibleRequests =
     workflowFilter === 'All'
@@ -127,6 +206,7 @@ export const CollaborationCenter: React.FC = () => {
   const unreadCount = notifications.filter((n) => !n.read).length;
 
   function handleApprove(id: string) {
+    const matched = changeRequests.find((c) => c.id === id);
     updateChangeRequestStatus(
       activeProject.id,
       id,
@@ -135,9 +215,20 @@ export const CollaborationCenter: React.FC = () => {
       mapUserRoleToReviewRole(activeRole),
       'Approved via Collaboration Center'
     );
+    if (isCloudLive && activeCloudProjectId && firebaseUser && matched) {
+      void upsertChangeRequestCloud(activeCloudProjectId, firebaseUser.uid, {
+        id: matched.id,
+        authorName: user.name || activeRole,
+        title: matched.title,
+        assignedReviewer: matched.reviewer,
+        status: 'Approved',
+        summary: 'Approved via Collaboration Center',
+      }).catch(() => {});
+    }
   }
 
   function handleSubmitDraft(id: string) {
+    const matched = changeRequests.find((c) => c.id === id);
     updateChangeRequestStatus(
       activeProject.id,
       id,
@@ -146,6 +237,16 @@ export const CollaborationCenter: React.FC = () => {
       mapUserRoleToReviewRole(activeRole),
       'Submitted via Collaboration Center'
     );
+    if (isCloudLive && activeCloudProjectId && firebaseUser && matched) {
+      void upsertChangeRequestCloud(activeCloudProjectId, firebaseUser.uid, {
+        id: matched.id,
+        authorName: user.name || activeRole,
+        title: matched.title,
+        assignedReviewer: matched.reviewer,
+        status: 'Submitted',
+        summary: 'Submitted via Collaboration Center',
+      }).catch(() => {});
+    }
   }
 
   function toggleNotificationRead(id: string) {
@@ -160,17 +261,48 @@ export const CollaborationCenter: React.FC = () => {
     if (!val) return;
     const match = val.match(/@([A-Za-z0-9-]+)/);
     const tag = match ? match[1].toUpperCase() : 'PROJECT';
-    setThreads((prev) => [
-      ...prev,
-      {
-        id: `T-${Date.now()}`,
-        author: user.name || activeRole,
-        tag,
-        time: 'Just now',
-        text: val,
-      },
-    ]);
+    if (isCloudLive && activeCloudProjectId && firebaseUser) {
+      const latestCloudThread = cloudThreads[0];
+      if (latestCloudThread && val.startsWith('reply:')) {
+        void addReplyToThreadCloud(
+          activeCloudProjectId,
+          latestCloudThread.id,
+          latestCloudThread.replies || [],
+          { author: user.name || activeRole, text: val.slice(6).trim() || val }
+        );
+      } else {
+        void createCollabThreadCloud(activeCloudProjectId, firebaseUser.uid, {
+          authorName: user.name || activeRole,
+          tag,
+          text: val,
+        });
+      }
+    } else {
+      setThreads((prev) => [
+        ...prev,
+        {
+          id: `T-${Date.now()}`,
+          author: user.name || activeRole,
+          tag,
+          time: 'Just now',
+          text: val,
+        },
+      ]);
+    }
     setReplyInput('');
+  }
+
+  async function handleInviteTeammate(e: FormEvent) {
+    e.preventDefault();
+    const trimmed = inviteUidInput.trim();
+    if (!trimmed) return;
+    try {
+      await inviteProjectMember(trimmed);
+      setInviteStatus(`Added UID ${trimmed.slice(0, 8)}... to live project sync.`);
+      setInviteUidInput('');
+    } catch (err) {
+      setInviteStatus(err instanceof Error ? err.message : 'Unable to add collaborator.');
+    }
   }
 
   function getStatusBadgeClass(status: ReviewStatus): string {
@@ -191,7 +323,7 @@ export const CollaborationCenter: React.FC = () => {
   }
 
   return (
-    <AppShell fullBleed>
+    <AppShell>
       <div className="flex-1 flex flex-col bg-light-surface text-light-on-surface">
         {/* Sub-header coordination bar */}
         <div className="bg-light-primary text-light-on-primary border-b border-navy-20 px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
@@ -332,12 +464,46 @@ export const CollaborationCenter: React.FC = () => {
                 Active Collaboration
               </span>
               <div className="p-gutter-sm bg-white border border-light-outline-variant rounded-xs flex flex-col gap-gutter-xs">
-                <span className="font-label text-label-sm uppercase text-light-outline">
-                  ACTIVE PROJECT
-                </span>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-label text-label-sm uppercase text-light-outline">
+                    ACTIVE PROJECT
+                  </span>
+                  <span
+                    className={`font-mono text-[10px] uppercase ${
+                      isCloudLive ? 'text-success' : 'text-light-outline'
+                    }`}
+                  >
+                    {isCloudLive ? 'LIVE CLOUD SYNC' : 'LOCAL MODE'}
+                  </span>
+                </div>
                 <span className="font-body text-body-sm text-light-on-surface">
                   {activeProject.name} · Sheet A-101
                 </span>
+                {isCloudLive && firebaseUser && (
+                  <form onSubmit={handleInviteTeammate} className="pt-1 border-t border-light-outline-variant/60 flex flex-col gap-1">
+                    <span className="font-mono text-[10px] text-light-outline truncate">
+                      Your UID: {firebaseUser.uid}
+                    </span>
+                    <div className="flex gap-1">
+                      <input
+                        type="text"
+                        value={inviteUidInput}
+                        onChange={(e) => setInviteUidInput(e.target.value)}
+                        placeholder="Add teammate UID..."
+                        className="flex-1 min-w-0 px-2 py-1 bg-soft-stone border border-light-outline-variant rounded-xs font-mono text-[10px]"
+                      />
+                      <button
+                        type="submit"
+                        className="px-2 py-1 bg-deep-navy text-white rounded-xs font-mono text-[10px] uppercase cursor-pointer"
+                      >
+                        Invite
+                      </button>
+                    </div>
+                    {inviteStatus && (
+                      <span className="font-mono text-[10px] text-bronze-40">{inviteStatus}</span>
+                    )}
+                  </form>
+                )}
               </div>
               <div className="flex flex-col gap-gutter-xs">
                 <span className="font-label text-label-sm uppercase text-light-outline">
@@ -676,7 +842,7 @@ export const CollaborationCenter: React.FC = () => {
                 </div>
 
                 <div className="flex flex-col gap-gutter-sm">
-                  {threads.map((item) => (
+                  {displayedThreads.map((item) => (
                     <div
                       key={item.id}
                       className="p-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded-xs flex flex-col gap-gutter-xs"

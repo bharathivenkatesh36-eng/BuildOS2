@@ -51,9 +51,9 @@ export const ClashStatistics: React.FC<ClashStatisticsProps> = ({
   const resolvedArc = (stats.rate / 100) * circumference;
 
   return (
-    <section className="bg-white border-t border-[#C6BDB0] shrink-0">
+    <section className="bg-white border-t border-light-outline-variant shrink-0">
       {/* Compact Bottom Telemetry Strip (always visible) */}
-      <div className="px-4 py-2 flex flex-wrap items-center justify-between gap-4 bg-soft-stone">
+      <div className="px-4 py-2 flex flex-wrap items-center justify-between gap-4 bg-ivory-95/50">
         <div className="flex flex-wrap items-center gap-5 text-[11px]">
           <div className="flex items-center gap-2">
             <svg width="40" height="40" viewBox="0 0 40 40" className="-rotate-90">
@@ -70,44 +70,44 @@ export const ClashStatistics: React.FC<ClashStatisticsProps> = ({
                 cy="20"
                 r="16"
                 fill="none"
-                stroke="#16A34A"
+                stroke="#2D5A43"
                 strokeWidth="4"
                 strokeDasharray={`${resolvedArc} ${circumference}`}
               />
             </svg>
             <div>
-              <div className="text-[10px] font-mono uppercase text-charcoal/60">
+              <div className="text-[10px] font-mono uppercase text-bronze-40">
                 Resolution Rate
               </div>
-              <div className="text-sm font-mono font-bold text-deep-navy">
+              <div className="text-sm font-mono font-semibold text-deep-navy tabular-nums">
                 {stats.rate}% ({stats.resolved}/{clashes.length})
               </div>
             </div>
           </div>
 
-          <div className="h-6 w-px bg-[#C6BDB0]" />
+          <div className="h-6 w-px bg-light-outline-variant" />
 
-          <div className="flex items-center gap-4 font-mono">
+          <div className="flex items-center gap-5 font-mono">
             <div>
-              <span className="text-[10px] text-charcoal/60 block">OPEN</span>
-              <span className="text-xs font-bold text-red-700">{stats.open}</span>
+              <span className="text-[10px] text-light-outline block">OPEN</span>
+              <span className="text-xs font-semibold text-error tabular-nums">{stats.open}</span>
             </div>
             <div>
-              <span className="text-[10px] text-charcoal/60 block">HARD</span>
-              <span className="text-xs font-bold text-deep-navy">{stats.hard}</span>
+              <span className="text-[10px] text-light-outline block">HARD</span>
+              <span className="text-xs font-semibold text-deep-navy tabular-nums">{stats.hard}</span>
             </div>
             <div>
-              <span className="text-[10px] text-charcoal/60 block">CLEARANCE</span>
-              <span className="text-xs font-bold text-amber-700">{stats.clearance}</span>
+              <span className="text-[10px] text-light-outline block">CLEARANCE</span>
+              <span className="text-xs font-semibold text-bronze-30 tabular-nums">{stats.clearance}</span>
             </div>
             <div>
-              <span className="text-[10px] text-charcoal/60 block">CRITICAL</span>
-              <span className="text-xs font-bold text-red-700">{stats.critical}</span>
+              <span className="text-[10px] text-light-outline block">CRITICAL</span>
+              <span className="text-xs font-semibold text-error tabular-nums">{stats.critical}</span>
             </div>
             {lastRunSummary && (
               <div className="hidden lg:block">
-                <span className="text-[10px] text-charcoal/60 block">LAST ENGINE RUN</span>
-                <span className="text-xs text-deep-navy">
+                <span className="text-[10px] text-light-outline block">LAST ENGINE RUN</span>
+                <span className="text-xs text-deep-navy tabular-nums">
                   {lastRunSummary.durationMs}ms · {lastRunSummary.candidateCount} elems ·{' '}
                   {lastRunSummary.narrowPhaseChecks} checks
                 </span>

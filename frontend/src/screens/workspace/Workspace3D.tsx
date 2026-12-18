@@ -8,6 +8,7 @@ import {
   ViewportRenderMode,
 } from '../../cad/types';
 import { AppShell } from '../../components/AppShell';
+import { GlbPreviewModal } from '../../components/GlbPreviewModal';
 import { InspectorPanel } from '../../components/InspectorPanel';
 import { SectionCutConfig, ThreeBIMViewport } from '../../components/ThreeBIMViewport';
 import { WorkspaceSplitView } from '../../components/WorkspaceSplitView';
@@ -85,18 +86,50 @@ export const Workspace3D: React.FC = () => {
   const [zoomCmd, setZoomCmd] = useState({ seq: 0, delta: 0 });
   const [telemetry, setTelemetry] = useState('CAM: PERSPECTIVE');
   const [measuredDistanceMm, setMeasuredDistanceMm] = useState<number | null>(null);
+  const [measureResetSeq, setMeasureResetSeq] = useState(0);
+  const [isolateAssembly, setIsolateAssembly] = useState(false);
   const [hierarchyCategory, setHierarchyCategory] = useState<
     'all' | 'walls' | 'openings' | 'rooms' | 'structure' | 'interior'
   >('all');
 
   const [renderModalOpen, setRenderModalOpen] = useState(false);
   const [capturedSnapshotUrl, setCapturedSnapshotUrl] = useState<string | null>(null);
+  const [export3dModalOpen, setExport3dModalOpen] = useState(false);
+  const [export3dBlob, setExport3dBlob] = useState<Blob | null>(null);
+  const [export3dLoading, setExport3dLoading] = useState(false);
+  const [export3dError, setExport3dError] = useState<string | null>(null);
   const [exportToast, setExportToast] = useState<string | null>(null);
   const [showClashes, setShowClashes] = useState(true);
   const [hierarchyOpen, setHierarchyOpen] = useState(true);
   const [quickAddOpen, setQuickAddOpen] = useState(true);
   const [inspectorOpen, setInspectorOpen] = useState(true);
+  const [sunPath, setSunPath] = useState<{
+    enabled: boolean;
+    timeHour: number;
+    azimuthDeg: number;
+  }>({
+    enabled: false,
+    timeHour: 14.5,
+    azimuthDeg: 215,
+  });
   const captureFnRef = useRef<(() => string | null) | null>(null);
+  const exportGlbFnRef = useRef<(() => Promise<void>) | null>(null);
+  const export3dFnRef = useRef<
+    | ((format: 'glb' | 'gltf' | 'obj') => Promise<{ blob: Blob; filename: string; byteLength: number }>)
+    | null
+  >(null);
+
+  const highlightPair = useMemo(() => {
+    if (!isolateAssembly) return null;
+    if (selectedIds.length > 0) {
+      return { aId: selectedIds[0], bId: selectedIds[1] || '' };
+    }
+    const firstClash = model.clashes?.[0];
+    if (firstClash) {
+      return { aId: firstClash.elementAId, bId: firstClash.elementBId };
+    }
+    return null;
+  }, [isolateAssembly, selectedIds, model.clashes]);
 
   const activeFloor = useMemo(
     () => model.floors.find((f) => f.id === model.activeFloorId) || model.floors[0],
@@ -192,6 +225,50 @@ export const Workspace3D: React.FC = () => {
     downloadJson(`${model.projectId}-bim-model.json`, model);
     setExportToast(`Exported canonical BIM model (${model.walls.length} walls, ${model.objects.length} objects).`);
     setTimeout(() => setExportToast(null), 3200);
+  };
+
+  const handleExportGlb = async () => {
+    setExport3dModalOpen(true);
+    setExport3dError(null);
+    setExport3dBlob(null);
+    if (!export3dFnRef.current) {
+      setExport3dError('Switch to 3D Building mode to preview and export .GLB / .OBJ files.');
+      return;
+    }
+    setExport3dLoading(true);
+    try {
+      const res = await export3dFnRef.current('glb');
+      setExport3dBlob(res.blob);
+    } catch {
+      setExport3dError('Unable to build .GLB package in this session.');
+    } finally {
+      setExport3dLoading(false);
+    }
+  };
+
+  const handleDownload3dFormat = async (format: 'glb' | 'gltf' | 'obj') => {
+    try {
+      let blob: Blob;
+      let filename: string;
+      if (format === 'glb' && export3dBlob) {
+        blob = export3dBlob;
+        filename = `${model.projectId}-3d-bim.glb`;
+      } else if (export3dFnRef.current) {
+        const res = await export3dFnRef.current(format);
+        blob = res.blob;
+        filename = res.filename;
+      } else {
+        return;
+      }
+      const url = URL.createObjectURL(blob);
+      downloadDataUrl(filename, url);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setExportToast(`Downloaded ${filename} (${Math.max(1, Math.round(blob.size / 1024))} KB).`);
+      setTimeout(() => setExportToast(null), 3500);
+    } catch {
+      setExportToast(`Unable to export .${format.toUpperCase()} in this session.`);
+      setTimeout(() => setExportToast(null), 3200);
+    }
   };
 
   const quickCreateIn3D = (
@@ -429,13 +506,25 @@ export const Workspace3D: React.FC = () => {
 
             <button
               type="button"
+              onClick={() => void handleExportGlb()}
+              title="Download binary glTF 3D model (.glb)"
+              className="inline-flex items-center gap-1 px-2 py-1 bg-bronze-40 border border-bronze-40 text-white hover:bg-bronze-30 rounded-xs font-label text-[10px] uppercase cursor-pointer"
+            >
+              <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
+                view_in_ar
+              </span>
+              <span>.GLB</span>
+            </button>
+
+            <button
+              type="button"
               onClick={handleExport}
               className="inline-flex items-center gap-1 px-2 py-1 bg-navy-20 border border-warm-ivory/30 text-warm-ivory hover:text-white rounded-xs font-label text-[10px] uppercase cursor-pointer"
             >
               <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
                 ios_share
               </span>
-              <span>Export</span>
+              <span>JSON</span>
             </button>
 
             {/* Unified Workspace Mode Switcher: 2D | 3D | Split */}
@@ -822,6 +911,21 @@ export const Workspace3D: React.FC = () => {
                     <span>Clashes</span>
                   </button>
 
+                  <button
+                    type="button"
+                    aria-pressed={isolateAssembly}
+                    onClick={() => setIsolateAssembly((v) => !v)}
+                    title="Ghost non-selected or non-clashing surrounding elements"
+                    className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-xs font-label text-[10px] uppercase cursor-pointer border ${
+                      isolateAssembly
+                        ? 'bg-deep-navy border-muted-bronze text-bronze-80'
+                        : 'bg-white border-light-outline-variant text-light-outline'
+                    }`}
+                  >
+                    <span className="material-symbols-outlined text-[13px]">filter_center_focus</span>
+                    <span>Isolate</span>
+                  </button>
+
                   <label className="inline-flex items-center gap-1 px-1.5 py-0.5 bg-white border border-light-outline-variant rounded-xs font-mono text-[10px] text-deep-navy">
                     <span>4D P{activePhaseOrder}</span>
                     <input
@@ -852,7 +956,10 @@ export const Workspace3D: React.FC = () => {
                       <button
                         key={id}
                         type="button"
-                        onClick={() => setLightingPreset(id)}
+                        onClick={() => {
+                          setSunPath((s) => ({ ...s, enabled: false }));
+                          setLightingPreset(id);
+                        }}
                         className={`px-2 py-0.5 font-mono text-[10px] border-r last:border-r-0 border-light-outline-variant cursor-pointer ${
                           lightingPreset === id
                             ? 'bg-deep-navy text-white'
@@ -867,7 +974,10 @@ export const Workspace3D: React.FC = () => {
                   <select
                     aria-label="Lighting preset"
                     value={lightingPreset}
-                    onChange={(e) => setLightingPreset(e.target.value as LightingPresetId)}
+                    onChange={(e) => {
+                      setSunPath((s) => ({ ...s, enabled: false }));
+                      setLightingPreset(e.target.value as LightingPresetId);
+                    }}
                     className="2xl:hidden px-1.5 py-0.5 bg-white border border-light-outline-variant rounded-xs font-mono text-[10px] text-deep-navy cursor-pointer"
                   >
                     <option value="morning">Sun: Morning</option>
@@ -876,6 +986,59 @@ export const Workspace3D: React.FC = () => {
                     <option value="twilight">Sun: Twilight</option>
                     <option value="night">Sun: Night</option>
                   </select>
+
+                  <button
+                    type="button"
+                    aria-pressed={sunPath.enabled}
+                    onClick={() => setSunPath((s) => ({ ...s, enabled: !s.enabled }))}
+                    title="Interactive Sun-Path Solar Shadow Study"
+                    className={`inline-flex items-center gap-1 px-1.5 py-0.5 border rounded-xs font-label text-[10px] uppercase cursor-pointer ${
+                      sunPath.enabled
+                        ? 'bg-bronze-95 border-muted-bronze text-deep-navy'
+                        : 'bg-white border-light-outline-variant text-deep-navy hover:border-muted-bronze'
+                    }`}
+                  >
+                    <span className="material-symbols-outlined text-[14px]">wb_sunny</span>
+                    <span>Sun Path</span>
+                  </button>
+
+                  {sunPath.enabled && (
+                    <div className="inline-flex items-center gap-2 bg-white border border-light-outline-variant rounded-xs px-2 py-0.5">
+                      <label className="inline-flex items-center gap-1 font-mono text-[10px] text-deep-navy">
+                        <span>
+                          {String(Math.floor(sunPath.timeHour)).padStart(2, '0')}:
+                          {sunPath.timeHour % 1 >= 0.5 ? '30' : '00'}
+                        </span>
+                        <input
+                          type="range"
+                          aria-label="Solar time of day"
+                          min={6}
+                          max={19.5}
+                          step={0.5}
+                          value={sunPath.timeHour}
+                          onChange={(e) =>
+                            setSunPath((s) => ({ ...s, timeHour: parseFloat(e.target.value) }))
+                          }
+                          className="w-16 accent-[#B18B60] cursor-pointer"
+                        />
+                      </label>
+                      <label className="inline-flex items-center gap-1 font-mono text-[10px] text-bronze-40">
+                        <span>{sunPath.azimuthDeg}°</span>
+                        <input
+                          type="range"
+                          aria-label="Solar azimuth"
+                          min={0}
+                          max={360}
+                          step={5}
+                          value={sunPath.azimuthDeg}
+                          onChange={(e) =>
+                            setSunPath((s) => ({ ...s, azimuthDeg: parseInt(e.target.value, 10) }))
+                          }
+                          className="w-14 accent-[#172A35] cursor-pointer"
+                        />
+                      </label>
+                    </div>
+                  )}
 
                   <button
                     type="button"
@@ -907,10 +1070,26 @@ export const Workspace3D: React.FC = () => {
                     </span>
                   </div>
                   {xformTool === 'Measure' && (
-                    <div className="px-2.5 py-1 bg-deep-navy text-white border border-muted-bronze rounded-xs font-mono text-[10px]">
-                      {measuredDistanceMm !== null
-                        ? `MEASURED: ${formatLength(measuredDistanceMm, model.unitMode)}`
-                        : 'CLICK TWO POINTS IN 3D TO MEASURE'}
+                    <div className="px-2.5 py-1 bg-deep-navy text-white border border-muted-bronze rounded-xs font-mono text-[10px] flex items-center gap-2">
+                      <span>
+                        {measuredDistanceMm !== null
+                          ? `MEASURED: ${formatLength(measuredDistanceMm, model.unitMode)} (${(
+                              measuredDistanceMm / 1000
+                            ).toFixed(2)} m)`
+                          : 'CLICK TWO POINTS IN 3D TO MEASURE'}
+                      </span>
+                      {measuredDistanceMm !== null && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setMeasuredDistanceMm(null);
+                            setMeasureResetSeq((s) => s + 1);
+                          }}
+                          className="px-1.5 py-0.5 bg-navy-20 border border-warm-ivory/30 rounded-xs text-[9px] text-bronze-80 hover:text-white cursor-pointer"
+                        >
+                          Clear
+                        </button>
+                      )}
                     </div>
                   )}
                 </div>
@@ -982,11 +1161,21 @@ export const Workspace3D: React.FC = () => {
                   zoomCommand={zoomCmd}
                   showRebar={rebarOverlayVisible}
                   showClashes={showClashes}
+                  highlightPair={highlightPair}
+                  ghostNonHighlighted={isolateAssembly}
                   maxPhaseOrder={activePhaseOrder}
+                  measureResetSeq={measureResetSeq}
+                  sunPathConfig={sunPath}
                   onCameraTelemetry={setTelemetry}
                   onMeasureDistanceMm={setMeasuredDistanceMm}
                   onRegisterCapture={(fn) => {
                     captureFnRef.current = fn;
+                  }}
+                  onRegisterExportGlb={(fn) => {
+                    exportGlbFnRef.current = fn;
+                  }}
+                  onRegisterExport3D={(fn) => {
+                    export3dFnRef.current = fn;
                   }}
                 />
 
@@ -1113,6 +1302,17 @@ export const Workspace3D: React.FC = () => {
             </div>
           </div>
         )}
+
+        {/* Built-In 3D Export (.GLB / .GLTF / .OBJ) & Live GLTF Verification Modal */}
+        <GlbPreviewModal
+          open={export3dModalOpen}
+          onClose={() => setExport3dModalOpen(false)}
+          projectName={activeProject.name}
+          glbBlob={export3dBlob}
+          loading={export3dLoading}
+          error={export3dError}
+          onDownload={handleDownload3dFormat}
+        />
 
         {/* Bottom Technical CAD Status Strip */}
         <footer className="bg-light-primary text-light-on-primary border-t border-navy-20 px-3 py-1 flex flex-wrap items-center justify-between gap-2 shrink-0">

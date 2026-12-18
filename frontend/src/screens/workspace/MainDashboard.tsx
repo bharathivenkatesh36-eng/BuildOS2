@@ -111,7 +111,7 @@ export const MainDashboard: React.FC = () => {
           ].map((kpi) => (
             <article
               key={kpi.label}
-              className="bg-light-surface-container-lowest border border-light-outline-variant/80 hover:border-muted-bronze/70 rounded-xs p-gutter-lg flex flex-col justify-between gap-gutter-sm transition-colors duration-state-change"
+              className="bg-light-surface-container-lowest border border-light-outline-variant/80 hover:border-muted-bronze hover:-translate-y-0.5 rounded-xs p-gutter-lg flex flex-col justify-between gap-gutter-sm transition-all duration-200"
             >
               <div className="flex items-center justify-between">
                 <span className="font-label text-label-md uppercase text-light-outline">

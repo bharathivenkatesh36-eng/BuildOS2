@@ -67,12 +67,30 @@ const AuthSplitLayout: React.FC<{
 };
 
 export const SignInScreen: React.FC = () => {
-  const { navigate, updateUser } = useBuildOS();
+  const { navigate, updateUser, signInWithGoogle } = useBuildOS();
   const [email, setEmail] = useState('m.vance@vancepartners.arch');
   const [password, setPassword] = useState('BuildOS2026!');
   const [showPw, setShowPw] = useState(false);
   const [remember, setRemember] = useState(true);
+  const [googleBusy, setGoogleBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const handleGoogleSignIn = async () => {
+    setError(null);
+    setGoogleBusy(true);
+    try {
+      await signInWithGoogle();
+      navigate('dashboard');
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'Google sign-in was cancelled or blocked by popup settings.'
+      );
+    } finally {
+      setGoogleBusy(false);
+    }
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -95,7 +113,7 @@ export const SignInScreen: React.FC = () => {
         <span className="font-mono text-mono-sm text-bronze-40 uppercase">SIGN IN</span>
         <h1 className="font-headline text-headline-lg text-light-on-surface">Welcome Back</h1>
         <p className="font-body text-body-sm text-light-outline">
-          Enter your studio credentials to open your BUILDOS workspace.
+          Sign in with Google for multi-device Cloud Sync or continue with studio demo credentials.
         </p>
       </div>
 
@@ -104,6 +122,22 @@ export const SignInScreen: React.FC = () => {
           {error}
         </div>
       )}
+
+      <button
+        type="button"
+        onClick={handleGoogleSignIn}
+        disabled={googleBusy}
+        className="w-full py-gutter-sm px-gutter-md bg-white border border-light-outline-variant hover:border-light-primary rounded-sm flex items-center justify-center gap-gutter-sm font-label text-label-md uppercase text-light-on-surface transition-colors cursor-pointer disabled:opacity-60"
+      >
+        <span className="material-symbols-outlined text-[18px] text-bronze-40">cloud_sync</span>
+        <span>{googleBusy ? 'Connecting Google Account...' : 'Continue with Google (Cloud Sync)'}</span>
+      </button>
+
+      <div className="flex items-center gap-gutter-sm">
+        <span className="h-px flex-1 bg-light-outline-variant" />
+        <span className="font-mono text-[10px] uppercase text-light-outline">Or Local Studio Mode</span>
+        <span className="h-px flex-1 bg-light-outline-variant" />
+      </div>
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-gutter-md" noValidate>
         <label className="flex flex-col gap-gutter-xs">
@@ -191,14 +225,32 @@ export const SignInScreen: React.FC = () => {
 };
 
 export const CreateAccountScreen: React.FC = () => {
-  const { navigate, updateUser } = useBuildOS();
+  const { navigate, updateUser, signInWithGoogle } = useBuildOS();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [org, setOrg] = useState('');
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
   const [agreed, setAgreed] = useState(true);
+  const [googleBusy, setGoogleBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const handleGoogleRegister = async () => {
+    setError(null);
+    setGoogleBusy(true);
+    try {
+      await signInWithGoogle();
+      navigate('onboarding');
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : 'Google registration was cancelled or blocked.'
+      );
+    } finally {
+      setGoogleBusy(false);
+    }
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -239,7 +291,7 @@ export const CreateAccountScreen: React.FC = () => {
           Start With BUILDOS
         </h1>
         <p className="font-body text-body-sm text-light-outline">
-          Register your studio credentials to proceed to discipline onboarding.
+          Register with Google Cloud Sync or create a local workstation profile.
         </p>
       </div>
 
@@ -248,6 +300,16 @@ export const CreateAccountScreen: React.FC = () => {
           {error}
         </div>
       )}
+
+      <button
+        type="button"
+        onClick={handleGoogleRegister}
+        disabled={googleBusy}
+        className="w-full py-gutter-sm px-gutter-md bg-white border border-light-outline-variant hover:border-light-primary rounded-sm flex items-center justify-center gap-gutter-sm font-label text-label-md uppercase text-light-on-surface transition-colors cursor-pointer disabled:opacity-60"
+      >
+        <span className="material-symbols-outlined text-[18px] text-bronze-40">cloud_sync</span>
+        <span>{googleBusy ? 'Connecting Google Account...' : 'Sign Up with Google'}</span>
+      </button>
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-gutter-sm" noValidate>
         <label className="flex flex-col gap-gutter-xs">

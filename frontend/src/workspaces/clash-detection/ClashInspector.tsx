@@ -81,26 +81,26 @@ export const ClashInspector: React.FC<ClashInspectorProps> = ({
 
   if (!clash) {
     return (
-      <aside className="w-[370px] shrink-0 bg-white border-l border-[#C6BDB0] flex flex-col items-center justify-center p-6 text-center">
-        <CheckCircle2 className="w-8 h-8 text-emerald-600 mb-2" />
-        <h3 className="font-serif text-base text-deep-navy">No Clash Selected</h3>
-        <p className="text-[11px] text-charcoal/65 mt-1">
-          Select an item in the Clash Register or click a 3D clash bounding box in the viewport to inspect component geometry and generate verified fixes.
+      <aside className="w-full lg:w-[308px] xl:w-[324px] shrink-0 bg-white border-t lg:border-t-0 lg:border-l border-light-outline-variant flex flex-col items-center justify-center p-6 text-center">
+        <CheckCircle2 className="w-8 h-8 text-success mb-2" />
+        <h3 className="font-headline text-title-md text-deep-navy">No Clash Selected</h3>
+        <p className="font-body text-body-sm text-light-outline mt-1">
+          Select an item in the Clash Register or click a 3D clash bounding box in the viewport to inspect geometry and verified fixes.
         </p>
       </aside>
     );
   }
 
   return (
-    <aside className="w-[370px] shrink-0 bg-white border-l border-[#C6BDB0] flex flex-col overflow-hidden">
+    <aside className="w-full lg:w-[308px] xl:w-[324px] shrink-0 bg-white border-t lg:border-t-0 lg:border-l border-light-outline-variant flex flex-col overflow-hidden">
       {/* Header & Tabs */}
-      <div className="p-3 border-b border-[#C6BDB0] bg-soft-stone">
+      <div className="p-3 border-b border-light-outline-variant bg-ivory-95/50">
         <div className="flex items-center justify-between gap-2">
           <div>
-            <div className="text-[11px] font-mono font-bold text-deep-navy">
+            <div className="text-[11px] font-mono font-semibold text-deep-navy">
               {clash.code} · {clash.severity}
             </div>
-            <div className="text-[10px] font-mono text-charcoal/60">
+            <div className="text-[10px] font-mono text-bronze-40">
               {clash.severityTier || 'Major'} · {new Date(clash.detectedAt).toLocaleDateString()}
             </div>
           </div>
@@ -108,7 +108,7 @@ export const ClashInspector: React.FC<ClashInspectorProps> = ({
             aria-label="Clash status"
             value={clash.status}
             onChange={(e) => onUpdateStatus(e.target.value as ClashStatus)}
-            className="h-7 px-2 bg-white border border-[#C6BDB0] rounded-[2px] text-[10px] font-semibold text-deep-navy"
+            className="h-7 px-2 bg-white border border-light-outline-variant rounded-xs text-[10px] font-mono uppercase text-deep-navy cursor-pointer"
           >
             {WORKFLOW_STATUSES.map((s) => (
               <option key={s} value={s}>
@@ -118,7 +118,7 @@ export const ClashInspector: React.FC<ClashInspectorProps> = ({
           </select>
         </div>
 
-        <div className="mt-2.5 grid grid-cols-3 border border-[#C6BDB0] rounded-[2px] overflow-hidden bg-white">
+        <div className="mt-2.5 grid grid-cols-3 border border-light-outline-variant rounded-xs overflow-hidden bg-white">
           {(
             [
               { id: 'inspector', label: 'Inspector', icon: AlertTriangle },
@@ -130,8 +130,9 @@ export const ClashInspector: React.FC<ClashInspectorProps> = ({
             return (
               <button
                 key={t.id}
+                type="button"
                 onClick={() => setActiveTab(t.id)}
-                className={`py-1.5 text-[10px] font-semibold flex items-center justify-center gap-1 transition-colors ${
+                className={`py-1.5 text-[10px] font-mono uppercase flex items-center justify-center gap-1 transition-colors cursor-pointer ${
                   activeTab === t.id
                     ? 'bg-deep-navy text-white'
                     : 'text-deep-navy hover:bg-soft-stone'
@@ -146,36 +147,37 @@ export const ClashInspector: React.FC<ClashInspectorProps> = ({
       </div>
 
       {/* Tab Content */}
-      <div className="flex-1 overflow-y-auto p-3.5 space-y-3.5">
+      <div className="flex-1 overflow-y-auto p-3.5 space-y-3.5 arch-scroll">
         {activeTab === 'inspector' && (
           <>
             {/* Component A Card */}
-            <div className="border border-[#C6BDB0] rounded-[2px] p-2.5 bg-soft-stone/40 space-y-1.5">
+            <div className="border border-light-outline-variant rounded-xs p-2.5 bg-soft-stone/50 space-y-1.5">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 bg-[#DC2626] rounded-[1px]" />
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-deep-navy">
+                  <span className="w-2 h-2 bg-error rounded-xs" />
+                  <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-deep-navy">
                     Component A · {clash.disciplineA}
                   </span>
                 </div>
                 <button
+                  type="button"
                   onClick={() =>
                     onChangeIsolationScope(isolationScope === 'a' ? 'all' : 'a')
                   }
-                  className={`px-1.5 py-0.5 text-[9px] font-mono border rounded-[2px] flex items-center gap-1 ${
+                  className={`px-2 py-0.5 text-[9px] font-mono uppercase border rounded-xs flex items-center gap-1 cursor-pointer transition-colors ${
                     isolationScope === 'a'
-                      ? 'bg-deep-navy text-white border-deep-navy'
-                      : 'bg-white text-deep-navy border-[#C6BDB0]'
+                      ? 'bg-deep-navy text-warm-ivory border-deep-navy'
+                      : 'bg-white text-deep-navy border-light-outline-variant hover:border-muted-bronze'
                   }`}
                 >
                   <Eye className="w-2.5 h-2.5" /> Isolate A
                 </button>
               </div>
               <div className="text-xs font-semibold text-deep-navy">{clash.elementAName}</div>
-              <div className="grid grid-cols-2 gap-x-2 gap-y-1 text-[10px] font-mono text-charcoal/75 pt-1 border-t border-[#C6BDB0]/50">
+              <div className="grid grid-cols-2 gap-x-2 gap-y-1 text-[10px] font-mono text-charcoal/75 pt-1.5 border-t border-light-outline-variant/70">
                 <span>ID: {clash.elementAId}</span>
                 <span>Cat: {clash.elementACategory || 'Element'}</span>
-                <span>
+                <span className="tabular-nums">
                   Dims:{' '}
                   {clash.elementADimsMm
                     ? `${clash.elementADimsMm.width}×${clash.elementADimsMm.depth}×${clash.elementADimsMm.height}mm`
@@ -185,41 +187,43 @@ export const ClashInspector: React.FC<ClashInspectorProps> = ({
               </div>
               {onOpenDisciplineWorkspace && (
                 <button
+                  type="button"
                   onClick={() => onOpenDisciplineWorkspace(clash.disciplineA)}
-                  className="text-[10px] font-medium text-muted-bronze hover:underline"
+                  className="font-mono text-[10px] uppercase text-bronze-40 hover:text-deep-navy hover:underline cursor-pointer"
                 >
-                  Open in {clash.disciplineA} Workspace →
+                  Open in {clash.disciplineA} →
                 </button>
               )}
             </div>
 
             {/* Component B Card */}
-            <div className="border border-[#C6BDB0] rounded-[2px] p-2.5 bg-soft-stone/40 space-y-1.5">
+            <div className="border border-light-outline-variant rounded-xs p-2.5 bg-soft-stone/50 space-y-1.5">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 bg-[#0284C7] rounded-[1px]" />
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-deep-navy">
+                  <span className="w-2 h-2 bg-deep-navy rounded-xs" />
+                  <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-deep-navy">
                     Component B · {clash.disciplineB}
                   </span>
                 </div>
                 <button
+                  type="button"
                   onClick={() =>
                     onChangeIsolationScope(isolationScope === 'b' ? 'all' : 'b')
                   }
-                  className={`px-1.5 py-0.5 text-[9px] font-mono border rounded-[2px] flex items-center gap-1 ${
+                  className={`px-2 py-0.5 text-[9px] font-mono uppercase border rounded-xs flex items-center gap-1 cursor-pointer transition-colors ${
                     isolationScope === 'b'
-                      ? 'bg-deep-navy text-white border-deep-navy'
-                      : 'bg-white text-deep-navy border-[#C6BDB0]'
+                      ? 'bg-deep-navy text-warm-ivory border-deep-navy'
+                      : 'bg-white text-deep-navy border-light-outline-variant hover:border-muted-bronze'
                   }`}
                 >
                   <Eye className="w-2.5 h-2.5" /> Isolate B
                 </button>
               </div>
               <div className="text-xs font-semibold text-deep-navy">{clash.elementBName}</div>
-              <div className="grid grid-cols-2 gap-x-2 gap-y-1 text-[10px] font-mono text-charcoal/75 pt-1 border-t border-[#C6BDB0]/50">
+              <div className="grid grid-cols-2 gap-x-2 gap-y-1 text-[10px] font-mono text-charcoal/75 pt-1.5 border-t border-light-outline-variant/70">
                 <span>ID: {clash.elementBId}</span>
                 <span>Cat: {clash.elementBCategory || 'Element'}</span>
-                <span>
+                <span className="tabular-nums">
                   Dims:{' '}
                   {clash.elementBDimsMm
                     ? `${clash.elementBDimsMm.width}×${clash.elementBDimsMm.depth}×${clash.elementBDimsMm.height}mm`
@@ -229,47 +233,48 @@ export const ClashInspector: React.FC<ClashInspectorProps> = ({
               </div>
               {onOpenDisciplineWorkspace && (
                 <button
+                  type="button"
                   onClick={() => onOpenDisciplineWorkspace(clash.disciplineB)}
-                  className="text-[10px] font-medium text-muted-bronze hover:underline"
+                  className="font-mono text-[10px] uppercase text-bronze-40 hover:text-deep-navy hover:underline cursor-pointer"
                 >
-                  Open in {clash.disciplineB} Workspace →
+                  Open in {clash.disciplineB} →
                 </button>
               )}
             </div>
 
             {/* Geometric Clash Measurements */}
-            <div className="border border-[#C6BDB0] rounded-[2px] p-2.5 space-y-2">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-deep-navy">
+            <div className="border border-light-outline-variant rounded-xs p-2.5 space-y-2 bg-white">
+              <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-deep-navy">
                 Geometric Measurements
               </div>
               <div className="grid grid-cols-2 gap-2 text-[10px] font-mono">
-                <div className="p-1.5 bg-soft-stone rounded-[2px]">
-                  <div className="text-charcoal/55">Penetration Depth</div>
-                  <div className="text-xs font-bold text-deep-navy">
+                <div className="p-2 bg-soft-stone border border-light-outline-variant/60 rounded-xs">
+                  <div className="text-charcoal/60 uppercase text-[9px]">Penetration Depth</div>
+                  <div className="text-xs font-semibold text-deep-navy tabular-nums mt-0.5">
                     {Math.round(clash.penetrationMm)} mm
                   </div>
                 </div>
-                <div className="p-1.5 bg-soft-stone rounded-[2px]">
-                  <div className="text-charcoal/55">Overlap Volume</div>
-                  <div className="text-xs font-bold text-deep-navy">
+                <div className="p-2 bg-soft-stone border border-light-outline-variant/60 rounded-xs">
+                  <div className="text-charcoal/60 uppercase text-[9px]">Overlap Volume</div>
+                  <div className="text-xs font-semibold text-deep-navy tabular-nums mt-0.5">
                     {(clash.overlapVolumeCm3 ?? 0).toLocaleString()} cm³
                   </div>
                 </div>
-                <div className="p-1.5 bg-soft-stone rounded-[2px]">
-                  <div className="text-charcoal/55">Actual vs Req. Gap</div>
-                  <div className="text-xs font-bold text-deep-navy">
+                <div className="p-2 bg-soft-stone border border-light-outline-variant/60 rounded-xs">
+                  <div className="text-charcoal/60 uppercase text-[9px]">Actual vs Req. Gap</div>
+                  <div className="text-xs font-semibold text-deep-navy tabular-nums mt-0.5">
                     {Math.round(clash.clearanceMm)} / {clash.requiredClearanceMm ?? 50} mm
                   </div>
                 </div>
-                <div className="p-1.5 bg-soft-stone rounded-[2px]">
-                  <div className="text-charcoal/55">Clearance Deficit</div>
-                  <div className="text-xs font-bold text-red-700">
+                <div className="p-2 bg-soft-stone border border-light-outline-variant/60 rounded-xs">
+                  <div className="text-charcoal/60 uppercase text-[9px]">Clearance Deficit</div>
+                  <div className="text-xs font-semibold text-error tabular-nums mt-0.5">
                     {Math.round(clash.clearanceDeficitMm ?? 0)} mm
                   </div>
                 </div>
               </div>
 
-              <div className="text-[10px] font-mono text-charcoal/70 space-y-0.5 pt-1 border-t border-[#C6BDB0]/50">
+              <div className="text-[10px] font-mono text-charcoal/70 space-y-0.5 pt-1.5 border-t border-light-outline-variant/60 tabular-nums">
                 <div>
                   Location: {clash.floorName || clash.floorId} · {clash.zoneName || 'Zone'} · Grid{' '}
                   {clash.gridRef}
@@ -287,8 +292,8 @@ export const ClashInspector: React.FC<ClashInspectorProps> = ({
             </div>
 
             {clash.resolutionNote && (
-              <div className="p-2.5 bg-emerald-50 border border-emerald-200 rounded-[2px] text-[10px] text-emerald-900">
-                <div className="font-bold uppercase tracking-wider mb-0.5">
+              <div className="p-2.5 bg-success/10 border border-success/40 rounded-xs text-[10px] text-deep-navy">
+                <div className="font-mono font-semibold uppercase tracking-wider text-success mb-0.5">
                   Resolution Note
                 </div>
                 {clash.resolutionNote}
@@ -299,13 +304,13 @@ export const ClashInspector: React.FC<ClashInspectorProps> = ({
 
         {activeTab === 'resolution' && (
           <>
-            <div className="p-2.5 bg-soft-stone border border-[#C6BDB0] rounded-[2px] space-y-1">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-deep-navy flex items-center gap-1.5">
+            <div className="p-2.5 bg-ivory-95/60 border border-light-outline-variant rounded-xs space-y-1">
+              <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-deep-navy flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5 text-muted-bronze" />
-                Geometry-Verified Resolution Analysis
+                Geometry-Verified Resolution
               </div>
-              <p className="text-[10px] text-charcoal/70 leading-relaxed">
-                Each candidate below is simulated against the live 3D canonical model before modifying any geometry. Preview in 3D before accepting.
+              <p className="text-[11px] text-charcoal/75 leading-relaxed">
+                Simulated against the live 3D canonical model before modifying geometry. Preview in 3D before accepting.
               </p>
             </div>
 
@@ -314,24 +319,24 @@ export const ClashInspector: React.FC<ClashInspectorProps> = ({
               return (
                 <div
                   key={opt.id}
-                  className={`border rounded-[2px] p-2.5 space-y-2 ${
+                  className={`border rounded-xs p-2.5 space-y-2 transition-colors ${
                     isPreviewing
-                      ? 'border-emerald-600 bg-emerald-50/40'
-                      : 'border-[#C6BDB0] bg-white'
+                      ? 'border-success bg-success/5'
+                      : 'border-light-outline-variant bg-white hover:border-muted-bronze/70'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <div className="text-[11px] font-bold text-deep-navy">{opt.title}</div>
+                      <div className="text-[11px] font-semibold text-deep-navy">{opt.title}</div>
                       <div className="text-[10px] text-charcoal/70 mt-0.5">
                         {opt.description}
                       </div>
                     </div>
                     <span
-                      className={`px-1.5 py-0.5 text-[9px] font-mono font-bold rounded-[2px] border shrink-0 ${
+                      className={`px-1.5 py-0.5 text-[9px] font-mono uppercase rounded-xs border shrink-0 tabular-nums ${
                         opt.resultingClashCount === 0
-                          ? 'bg-emerald-50 text-emerald-700 border-emerald-300'
-                          : 'bg-amber-50 text-amber-800 border-amber-300'
+                          ? 'bg-success/10 text-success border-success/40'
+                          : 'bg-warning/10 text-warning border-warning/40'
                       }`}
                     >
                       {opt.resultingClashCount === 0
@@ -341,16 +346,16 @@ export const ClashInspector: React.FC<ClashInspectorProps> = ({
                   </div>
 
                   {/* Original vs Proposed Delta Comparison */}
-                  <div className="grid grid-cols-2 gap-1.5 text-[10px] font-mono bg-soft-stone p-2 rounded-[2px]">
+                  <div className="grid grid-cols-2 gap-1.5 text-[10px] font-mono bg-soft-stone p-2 rounded-xs tabular-nums">
                     <div>
-                      <div className="text-charcoal/55">Original Gap</div>
-                      <div className="font-semibold text-red-700">
+                      <div className="text-charcoal/55 uppercase text-[9px]">Original Gap</div>
+                      <div className="font-semibold text-error">
                         {Math.round(clash.clearanceMm)} mm
                       </div>
                     </div>
                     <div>
-                      <div className="text-charcoal/55">Proposed Gap</div>
-                      <div className="font-semibold text-emerald-700">
+                      <div className="text-charcoal/55 uppercase text-[9px]">Proposed Gap</div>
+                      <div className="font-semibold text-success">
                         {Math.round(opt.resultingMinClearanceMm)} mm
                       </div>
                     </div>
@@ -359,29 +364,31 @@ export const ClashInspector: React.FC<ClashInspectorProps> = ({
                   <div className="flex items-center gap-1.5">
                     {opt.proposedRoute && (
                       <button
+                        type="button"
                         onClick={() =>
                           onPreviewProposedRoute(
                             isPreviewing ? null : opt.id,
                             isPreviewing ? null : opt.proposedRoute || null
                           )
                         }
-                        className={`flex-1 py-1.5 text-[10px] font-medium rounded-[2px] border flex items-center justify-center gap-1 ${
+                        className={`flex-1 py-1.5 text-[10px] font-mono uppercase rounded-xs border flex items-center justify-center gap-1 cursor-pointer transition-colors ${
                           isPreviewing
-                            ? 'bg-emerald-700 text-white border-emerald-700'
-                            : 'bg-white text-deep-navy border-[#C6BDB0] hover:border-emerald-600'
+                            ? 'bg-success text-white border-success'
+                            : 'bg-white text-deep-navy border-light-outline-variant hover:border-deep-navy'
                         }`}
                       >
                         <GitBranch className="w-3 h-3" />
-                        {isPreviewing ? 'Hide 3D Preview' : 'Preview in 3D'}
+                        {isPreviewing ? 'Hide Preview' : 'Preview 3D'}
                       </button>
                     )}
 
                     <button
+                      type="button"
                       onClick={() => onApplyResolution(opt)}
-                      className="flex-1 py-1.5 text-[10px] font-semibold bg-deep-navy text-white rounded-[2px] hover:bg-deep-navy/90 flex items-center justify-center gap-1"
+                      className="flex-1 py-1.5 text-[10px] font-mono uppercase bg-deep-navy text-warm-ivory rounded-xs hover:bg-navy-20 flex items-center justify-center gap-1 cursor-pointer"
                     >
                       <CheckCircle2 className="w-3 h-3 text-muted-bronze" />
-                      Accept & Verify
+                      Accept &amp; Verify
                     </button>
                   </div>
                 </div>
@@ -389,47 +396,50 @@ export const ClashInspector: React.FC<ClashInspectorProps> = ({
             })}
 
             {resolutionOptions.length === 0 && (
-              <div className="p-3 border border-[#C6BDB0] rounded-[2px] text-[11px] text-charcoal/70">
+              <div className="p-3 border border-light-outline-variant rounded-xs text-[11px] text-charcoal/70">
                 No automatic route offset clears this structural geometry without secondary collisions. Use the 2D/3D editor or discipline workspace to adjust structural/architectural members.
               </div>
             )}
 
             {previewOptionId && (
               <button
+                type="button"
                 onClick={() => onPreviewProposedRoute(null, null)}
-                className="w-full py-1.5 border border-[#C6BDB0] rounded-[2px] text-[10px] font-medium text-deep-navy hover:bg-soft-stone flex items-center justify-center gap-1"
+                className="w-full py-1.5 border border-light-outline-variant rounded-xs text-[10px] font-mono uppercase text-deep-navy hover:bg-soft-stone flex items-center justify-center gap-1 cursor-pointer"
               >
                 <RotateCcw className="w-3 h-3" /> Discard Active 3D Preview
               </button>
             )}
 
             {/* Quick Status Actions */}
-            <div className="pt-2 border-t border-[#C6BDB0]/60 space-y-2">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-deep-navy">
+            <div className="pt-2.5 border-t border-light-outline-variant space-y-2">
+              <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-deep-navy">
                 Manual Sign-Off
               </div>
               <input
                 value={noteDraft}
                 onChange={(e) => setNoteDraft(e.target.value)}
                 placeholder="Add field coordination / waiver note..."
-                className="w-full h-8 px-2 border border-[#C6BDB0] rounded-[2px] text-[11px]"
+                className="w-full h-8 px-2.5 bg-soft-stone/50 border border-light-outline-variant rounded-xs text-[11px] text-deep-navy focus:outline-none focus:border-deep-navy"
               />
               <div className="grid grid-cols-2 gap-1.5">
                 <button
+                  type="button"
                   onClick={() => {
                     onUpdateStatus('Approved', noteDraft || 'Approved with field sleeve');
                     setNoteDraft('');
                   }}
-                  className="py-1.5 bg-emerald-50 border border-emerald-300 text-emerald-800 rounded-[2px] text-[10px] font-semibold hover:bg-emerald-100"
+                  className="py-1.5 bg-success/10 border border-success/40 text-success rounded-xs font-mono text-[10px] uppercase hover:bg-success/15 cursor-pointer"
                 >
-                  Approve Exception
+                  Approve Waiver
                 </button>
                 <button
+                  type="button"
                   onClick={() => {
                     onUpdateStatus('Review', noteDraft || 'Escalated for design review');
                     setNoteDraft('');
                   }}
-                  className="py-1.5 bg-blue-50 border border-blue-200 text-blue-700 rounded-[2px] text-[10px] font-semibold hover:bg-blue-100"
+                  className="py-1.5 bg-ivory-95 border border-muted-bronze/60 text-deep-navy rounded-xs font-mono text-[10px] uppercase hover:border-deep-navy cursor-pointer"
                 >
                   Send to Review
                 </button>
@@ -438,11 +448,12 @@ export const ClashInspector: React.FC<ClashInspectorProps> = ({
 
             {onAskAiResolution && (
               <button
+                type="button"
                 onClick={() => onAskAiResolution(clash)}
-                className="w-full py-2 bg-soft-stone border border-[#C6BDB0] hover:border-muted-bronze rounded-[2px] text-[10px] font-semibold text-deep-navy flex items-center justify-center gap-1.5"
+                className="w-full py-2 bg-soft-stone border border-light-outline-variant hover:border-muted-bronze rounded-xs font-mono text-[10px] uppercase text-deep-navy flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <Bot className="w-3.5 h-3.5 text-muted-bronze" />
-                Ask Coordination Assistant About {clash.code}
+                Ask Assistant About {clash.code}
               </button>
             )}
           </>
@@ -451,13 +462,13 @@ export const ClashInspector: React.FC<ClashInspectorProps> = ({
         {activeTab === 'log' && (
           <>
             {/* Local state transparency notice */}
-            <div className="p-2 bg-soft-stone border border-[#C6BDB0] rounded-[2px] text-[10px] text-charcoal/70">
-              Issue workflow state (assignee, comments, attachments, audit log) is stored locally via the client coordination service interface.
+            <div className="p-2.5 bg-soft-stone border border-light-outline-variant rounded-xs text-[10px] text-charcoal/70">
+              Issue workflow state (assignee, comments, attachments, audit log) is persisted locally via the coordination service interface.
             </div>
 
             {/* Assignee */}
             <div className="space-y-1">
-              <label className="text-[10px] font-bold uppercase tracking-wider text-deep-navy">
+              <label className="font-mono text-[10px] font-semibold uppercase tracking-wider text-deep-navy">
                 Assigned Coordinator
               </label>
               <select
@@ -465,7 +476,7 @@ export const ClashInspector: React.FC<ClashInspectorProps> = ({
                 onChange={(e) => {
                   if (e.target.value) onAssign(e.target.value);
                 }}
-                className="w-full h-8 px-2 bg-white border border-[#C6BDB0] rounded-[2px] text-[11px] text-deep-navy"
+                className="w-full h-8 px-2 bg-white border border-light-outline-variant rounded-xs text-[11px] text-deep-navy focus:outline-none focus:border-deep-navy"
               >
                 <option value="">Unassigned</option>
                 {COORDINATOR_ASSIGNEES.map((a) => (
@@ -478,20 +489,22 @@ export const ClashInspector: React.FC<ClashInspectorProps> = ({
 
             {/* Comments Thread */}
             <div className="space-y-2">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-deep-navy">
+              <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-deep-navy">
                 Discussion ({clash.comments?.length || 0})
               </div>
-              <div className="space-y-1.5 max-h-44 overflow-y-auto">
+              <div className="space-y-1.5 max-h-44 overflow-y-auto arch-scroll">
                 {(clash.comments || []).map((c) => (
                   <div
                     key={c.id}
-                    className="p-2 bg-soft-stone border border-[#C6BDB0]/70 rounded-[2px] text-[11px]"
+                    className="p-2 bg-soft-stone border border-light-outline-variant rounded-xs text-[11px]"
                   >
                     <div className="flex items-center justify-between text-[9px] font-mono text-charcoal/60 mb-0.5">
-                      <span className="font-bold text-deep-navy">
+                      <span className="font-semibold text-deep-navy">
                         {c.author} · {c.role}
                       </span>
-                      <span>{new Date(c.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+                      <span className="tabular-nums">
+                        {new Date(c.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                      </span>
                     </div>
                     <p className="text-charcoal/85">{c.text}</p>
                   </div>
@@ -512,15 +525,16 @@ export const ClashInspector: React.FC<ClashInspectorProps> = ({
                     }
                   }}
                   placeholder="Add review comment..."
-                  className="flex-1 h-8 px-2 border border-[#C6BDB0] rounded-[2px] text-[11px]"
+                  className="flex-1 h-8 px-2 bg-soft-stone/40 border border-light-outline-variant rounded-xs text-[11px] focus:outline-none focus:border-deep-navy"
                 />
                 <button
+                  type="button"
                   onClick={() => {
                     if (!commentDraft.trim()) return;
                     onAddComment(commentDraft);
                     setCommentDraft('');
                   }}
-                  className="px-2.5 h-8 bg-deep-navy text-white rounded-[2px] text-[10px] flex items-center gap-1"
+                  className="px-2.5 h-8 bg-deep-navy text-warm-ivory rounded-xs text-[10px] flex items-center gap-1 cursor-pointer hover:bg-navy-20"
                 >
                   <Send className="w-3 h-3" />
                 </button>
@@ -528,8 +542,8 @@ export const ClashInspector: React.FC<ClashInspectorProps> = ({
             </div>
 
             {/* Attachments */}
-            <div className="space-y-1.5 pt-2 border-t border-[#C6BDB0]/60">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-deep-navy flex items-center gap-1">
+            <div className="space-y-1.5 pt-2 border-t border-light-outline-variant">
+              <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-deep-navy flex items-center gap-1">
                 <Paperclip className="w-3 h-3 text-muted-bronze" />
                 Reference Attachments ({clash.attachments?.length || 0})
               </div>
@@ -537,7 +551,7 @@ export const ClashInspector: React.FC<ClashInspectorProps> = ({
                 {(clash.attachments || []).map((att, idx) => (
                   <span
                     key={`${att}-${idx}`}
-                    className="px-1.5 py-0.5 bg-soft-stone border border-[#C6BDB0] rounded-[2px] text-[10px] font-mono text-deep-navy"
+                    className="px-1.5 py-0.5 bg-soft-stone border border-light-outline-variant rounded-xs text-[10px] font-mono text-deep-navy"
                   >
                     {att}
                   </span>
@@ -548,15 +562,16 @@ export const ClashInspector: React.FC<ClashInspectorProps> = ({
                   value={attachmentDraft}
                   onChange={(e) => setAttachmentDraft(e.target.value)}
                   placeholder="e.g. RFI-042_Beam_Sleeve.pdf"
-                  className="flex-1 h-7 px-2 border border-[#C6BDB0] rounded-[2px] text-[10px] font-mono"
+                  className="flex-1 h-7 px-2 bg-soft-stone/40 border border-light-outline-variant rounded-xs text-[10px] font-mono focus:outline-none focus:border-deep-navy"
                 />
                 <button
+                  type="button"
                   onClick={() => {
                     if (!attachmentDraft.trim()) return;
                     onAddAttachment(attachmentDraft);
                     setAttachmentDraft('');
                   }}
-                  className="px-2 h-7 border border-[#C6BDB0] rounded-[2px] text-[10px] font-medium hover:border-muted-bronze"
+                  className="px-2 h-7 border border-light-outline-variant rounded-xs text-[10px] font-mono uppercase hover:border-muted-bronze cursor-pointer"
                 >
                   Attach
                 </button>
@@ -564,15 +579,15 @@ export const ClashInspector: React.FC<ClashInspectorProps> = ({
             </div>
 
             {/* Audit History */}
-            <div className="space-y-1.5 pt-2 border-t border-[#C6BDB0]/60">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-deep-navy flex items-center gap-1">
+            <div className="space-y-1.5 pt-2 border-t border-light-outline-variant">
+              <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-deep-navy flex items-center gap-1">
                 <History className="w-3 h-3 text-muted-bronze" />
                 Audit History
               </div>
-              <div className="space-y-1 max-h-36 overflow-y-auto">
+              <div className="space-y-1 max-h-36 overflow-y-auto arch-scroll">
                 {(clash.history || []).map((h) => (
                   <div key={h.id} className="text-[10px] font-mono text-charcoal/75">
-                    <span className="text-charcoal/50">
+                    <span className="text-charcoal/50 tabular-nums">
                       {new Date(h.timestamp).toLocaleTimeString([], {
                         hour: '2-digit',
                         minute: '2-digit',

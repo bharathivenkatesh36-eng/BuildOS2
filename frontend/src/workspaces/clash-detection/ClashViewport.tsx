@@ -127,100 +127,106 @@ export const ClashViewport: React.FC<ClashViewportProps> = ({
     : [];
 
   return (
-    <main className="flex-1 flex flex-col bg-soft-stone relative overflow-hidden min-w-0">
-      {/* Top 3D Control Ribbon */}
-      <div className="px-3 py-1.5 bg-white border-b border-[#C6BDB0] flex flex-wrap items-center justify-between gap-2 z-20">
-        <div className="flex items-center gap-1 flex-wrap">
-          {CAMERA_PRESETS.map((p) => (
-            <button
-              key={p.id}
-              onClick={() => triggerPreset(p.id)}
-              className={`px-2 py-1 text-[10px] font-medium rounded-[2px] border transition-colors ${
-                cameraPreset === p.id
-                  ? 'bg-deep-navy text-white border-deep-navy'
-                  : 'bg-soft-stone text-deep-navy border-[#C6BDB0] hover:border-muted-bronze'
-              }`}
-            >
-              {p.label}
-            </button>
-          ))}
-
-          <span className="w-px h-4 bg-[#C6BDB0] mx-1" />
+    <main className="flex-1 flex flex-col bg-light-surface relative overflow-hidden min-w-0">
+      {/* Poised Single-Row 3D Control Ribbon */}
+      <div className="px-3 py-1.5 bg-white border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-2 z-20">
+        <div className="flex items-center gap-1.5 flex-wrap">
+          <select
+            aria-label="Camera preset"
+            value={cameraPreset}
+            onChange={(e) => triggerPreset(e.target.value as CameraPresetId)}
+            className="h-7 px-2 text-[10px] font-mono uppercase rounded-xs border border-light-outline-variant bg-soft-stone text-deep-navy focus:outline-none cursor-pointer"
+          >
+            <option value="perspective">View: Perspective</option>
+            {CAMERA_PRESETS.map((p) => (
+              <option key={p.id} value={p.id}>
+                View: {p.label}
+              </option>
+            ))}
+          </select>
 
           <button
+            type="button"
             onClick={() =>
               setCameraProjection((p) => (p === 'perspective' ? 'orthographic' : 'perspective'))
             }
-            className="px-2 py-1 text-[10px] font-mono rounded-[2px] border border-[#C6BDB0] bg-white text-deep-navy hover:border-muted-bronze"
+            className="h-7 px-2 text-[10px] font-mono rounded-xs border border-light-outline-variant bg-white text-deep-navy hover:border-muted-bronze cursor-pointer"
           >
             {cameraProjection === 'perspective' ? 'Persp' : 'Ortho'}
           </button>
 
           <button
+            type="button"
             onClick={() => setNavMode((m) => (m === 'Orbit' ? 'Pan' : 'Orbit'))}
-            className={`px-2 py-1 text-[10px] font-medium rounded-[2px] border flex items-center gap-1 ${
+            className={`h-7 px-2 text-[10px] font-body rounded-xs border flex items-center gap-1 cursor-pointer ${
               navMode === 'Pan'
-                ? 'bg-muted-bronze text-white border-muted-bronze'
-                : 'bg-white text-deep-navy border-[#C6BDB0]'
+                ? 'bg-muted-bronze text-deep-navy border-muted-bronze font-medium'
+                : 'bg-white text-deep-navy border-light-outline-variant hover:border-muted-bronze'
             }`}
           >
             <Move className="w-3 h-3" /> {navMode}
           </button>
 
+          <span className="w-px h-4 bg-light-outline-variant mx-0.5" />
+
           <button
+            type="button"
             onClick={() => setExploded((v) => !v)}
-            className={`px-2 py-1 text-[10px] font-medium rounded-[2px] border flex items-center gap-1 ${
+            className={`h-7 px-2 text-[10px] font-body rounded-xs border flex items-center gap-1 cursor-pointer ${
               exploded
                 ? 'bg-deep-navy text-white border-deep-navy'
-                : 'bg-white text-deep-navy border-[#C6BDB0]'
+                : 'bg-white text-deep-navy border-light-outline-variant hover:border-muted-bronze'
             }`}
           >
             <Layers className="w-3 h-3" /> Explode
           </button>
 
           <button
+            type="button"
             onClick={() => {
               setXformTool((t) => (t === 'Measure' ? 'Select' : 'Measure'));
               setMeasuredMm(null);
             }}
-            className={`px-2 py-1 text-[10px] font-medium rounded-[2px] border flex items-center gap-1 ${
+            className={`h-7 px-2 text-[10px] font-body rounded-xs border flex items-center gap-1 cursor-pointer ${
               xformTool === 'Measure'
-                ? 'bg-muted-bronze text-white border-muted-bronze'
-                : 'bg-white text-deep-navy border-[#C6BDB0]'
+                ? 'bg-muted-bronze text-deep-navy border-muted-bronze font-medium'
+                : 'bg-white text-deep-navy border-light-outline-variant hover:border-muted-bronze'
             }`}
           >
             <Ruler className="w-3 h-3" /> Measure
           </button>
 
           <button
+            type="button"
             onClick={handleSmartSection}
-            className={`px-2 py-1 text-[10px] font-medium rounded-[2px] border flex items-center gap-1 ${
+            className={`h-7 px-2 text-[10px] font-body rounded-xs border flex items-center gap-1 cursor-pointer ${
               sectionConfig.enabled
                 ? 'bg-deep-navy text-white border-deep-navy'
-                : 'bg-white text-deep-navy border-[#C6BDB0]'
+                : 'bg-white text-deep-navy border-light-outline-variant hover:border-muted-bronze'
             }`}
             title="Auto-slice building geometry right at active clash elevation"
           >
-            <Scissors className="w-3 h-3" /> Smart Section
+            <Scissors className="w-3 h-3" /> Section
           </button>
         </div>
 
-        {/* Isolation & Ghost Controls */}
-        <div className="flex items-center gap-1 flex-wrap">
-          <div className="flex items-center border border-[#C6BDB0] rounded-[2px] overflow-hidden bg-soft-stone">
+        {/* Isolation & Display Controls */}
+        <div className="flex items-center gap-1.5 flex-wrap">
+          <div className="flex items-center border border-light-outline-variant rounded-xs overflow-hidden bg-soft-stone">
             {(
               [
-                { id: 'all', label: 'Show All' },
-                { id: 'pair', label: 'Isolate Pair' },
-                { id: 'a', label: 'Only A' },
-                { id: 'b', label: 'Only B' },
+                { id: 'all', label: 'All' },
+                { id: 'pair', label: 'Pair' },
+                { id: 'a', label: 'A' },
+                { id: 'b', label: 'B' },
               ] as const
             ).map((opt) => (
               <button
                 key={opt.id}
+                type="button"
                 disabled={opt.id !== 'all' && !activeClash}
                 onClick={() => onChangeIsolationScope(opt.id)}
-                className={`px-2 py-1 text-[10px] font-medium disabled:opacity-40 ${
+                className={`h-7 px-2 text-[10px] font-mono uppercase disabled:opacity-40 cursor-pointer ${
                   isolationScope === opt.id
                     ? 'bg-deep-navy text-white'
                     : 'text-deep-navy hover:bg-white'
@@ -232,37 +238,39 @@ export const ClashViewport: React.FC<ClashViewportProps> = ({
           </div>
 
           <button
+            type="button"
             onClick={onToggleGhostContext}
-            className={`px-2 py-1 text-[10px] font-medium rounded-[2px] border flex items-center gap-1 ${
+            className={`h-7 px-2 text-[10px] font-body rounded-xs border flex items-center gap-1 cursor-pointer ${
               ghostContext
                 ? 'bg-deep-navy text-white border-deep-navy'
-                : 'bg-white text-deep-navy border-[#C6BDB0]'
+                : 'bg-white text-deep-navy border-light-outline-variant hover:border-muted-bronze'
             }`}
             title="Make non-clashing building elements translucent"
           >
-            <Eye className="w-3 h-3" /> Ghost Context
+            <Eye className="w-3 h-3" /> Ghost
           </button>
 
           <button
+            type="button"
             onClick={() => setShowPins((v) => !v)}
-            className={`px-2 py-1 text-[10px] font-medium rounded-[2px] border ${
+            className={`h-7 px-2 text-[10px] font-mono rounded-xs border cursor-pointer ${
               showPins
-                ? 'bg-muted-bronze text-white border-muted-bronze'
-                : 'bg-white text-deep-navy border-[#C6BDB0]'
+                ? 'bg-ivory-95 text-bronze-30 border-muted-bronze'
+                : 'bg-white text-deep-navy border-light-outline-variant'
             }`}
           >
-            3D Pins
+            Pins
           </button>
 
           <select
             aria-label="3D Render Mode"
             value={renderMode}
             onChange={(e) => setRenderMode(e.target.value as ViewportRenderMode)}
-            className="h-6 px-1.5 bg-white border border-[#C6BDB0] rounded-[2px] text-[10px] text-deep-navy"
+            className="h-7 px-2 bg-white border border-light-outline-variant rounded-xs font-mono text-[10px] text-deep-navy cursor-pointer"
           >
-            <option value="material">PBR Materials</option>
+            <option value="material">PBR</option>
             <option value="shaded">Shaded</option>
-            <option value="xray">X-Ray BIM</option>
+            <option value="xray">X-Ray</option>
             <option value="wireframe">Wireframe</option>
           </select>
         </div>

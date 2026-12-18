@@ -139,10 +139,10 @@ export const ModelComparison: React.FC<ModelComparisonProps> = ({
   const is3D = viewMode === 'overlay-3d' || viewMode === 'side-by-side-3d';
 
   return (
-    <div className="flex flex-col h-full min-h-[420px] bg-white border border-light-outline-variant rounded-sm overflow-hidden">
+    <div className="flex flex-col h-full min-h-[440px] bg-white border border-light-outline-variant rounded-xs overflow-hidden">
       {/* Toolbar */}
-      <div className="px-3 py-2 bg-soft-stone border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-2 shrink-0">
-        <div className="flex flex-wrap items-center gap-1.5">
+      <div className="px-3 py-2.5 bg-ivory-95/50 border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div className="inline-flex border border-light-outline-variant rounded-xs overflow-hidden bg-white">
           {(
             [
               { id: 'overlay-3d', label: 'Overlay 3D', icon: 'view_in_ar' },
@@ -150,15 +150,17 @@ export const ModelComparison: React.FC<ModelComparisonProps> = ({
               { id: 'overlay-2d', label: 'Overlay 2D', icon: 'layers' },
               { id: 'side-by-side-2d', label: 'Split 2D', icon: 'grid_view' },
             ] as Array<{ id: ComparisonViewMode; label: string; icon: string }>
-          ).map((tab) => (
+          ).map((tab, idx) => (
             <button
               key={tab.id}
               type="button"
               onClick={() => setViewMode(tab.id)}
-              className={`px-2 py-1 rounded-xs font-mono text-[10px] uppercase inline-flex items-center gap-1 cursor-pointer transition-colors ${
+              className={`px-2.5 py-1 font-mono text-[10px] uppercase inline-flex items-center gap-1 cursor-pointer transition-colors ${
+                idx > 0 ? 'border-l border-light-outline-variant' : ''
+              } ${
                 viewMode === tab.id
-                  ? 'bg-deep-navy text-white'
-                  : 'bg-white border border-light-outline-variant text-charcoal hover:bg-ivory-95'
+                  ? 'bg-deep-navy text-warm-ivory font-medium'
+                  : 'bg-white text-charcoal hover:bg-soft-stone'
               }`}
             >
               <span className="material-symbols-outlined text-[13px]">{tab.icon}</span>
@@ -211,24 +213,24 @@ export const ModelComparison: React.FC<ModelComparisonProps> = ({
 
           {is3D && (
             <div className="flex items-center gap-1 border-l border-light-outline-variant pl-1.5">
-              {(['perspective', 'iso', 'top'] as CameraPresetId[]).map((preset) => (
-                <button
-                  key={preset}
-                  type="button"
-                  onClick={() => {
-                    setCameraPreset(preset);
-                    setCameraSeq((s) => s + 1);
-                  }}
-                  className="px-1.5 py-1 bg-white border border-light-outline-variant rounded-xs font-mono text-[10px] uppercase text-deep-navy hover:bg-ivory-95 cursor-pointer"
-                >
-                  {preset}
-                </button>
-              ))}
+              <select
+                value={cameraPreset}
+                onChange={(e) => {
+                  setCameraPreset(e.target.value as CameraPresetId);
+                  setCameraSeq((s) => s + 1);
+                }}
+                aria-label="Camera preset"
+                className="px-2 py-1 bg-white border border-light-outline-variant rounded-xs font-mono text-[10px] uppercase text-deep-navy cursor-pointer"
+              >
+                <option value="perspective">View: Persp</option>
+                <option value="iso">View: Iso</option>
+                <option value="top">View: Top</option>
+              </select>
               {selectedComponentId && (
                 <button
                   type="button"
                   onClick={() => onFocusElement(selectedComponentId)}
-                  className="px-1.5 py-1 bg-deep-navy text-warm-ivory rounded-xs font-mono text-[10px] uppercase hover:bg-navy-20 cursor-pointer inline-flex items-center gap-0.5"
+                  className="px-2 py-1 bg-deep-navy text-warm-ivory rounded-xs font-mono text-[10px] uppercase hover:bg-navy-20 cursor-pointer inline-flex items-center gap-0.5"
                 >
                   <span className="material-symbols-outlined text-[12px]">center_focus_strong</span>
                   Focus
@@ -240,7 +242,11 @@ export const ModelComparison: React.FC<ModelComparisonProps> = ({
           <button
             type="button"
             onClick={() => setShowLegendConfig((v) => !v)}
-            className="px-2 py-1 bg-white border border-light-outline-variant rounded-xs font-mono text-[10px] uppercase text-charcoal hover:bg-ivory-95 cursor-pointer"
+            className={`px-2 py-1 border rounded-xs font-mono text-[10px] uppercase cursor-pointer transition-colors ${
+              showLegendConfig
+                ? 'bg-deep-navy text-warm-ivory border-deep-navy'
+                : 'bg-white border-light-outline-variant text-charcoal hover:bg-ivory-95'
+            }`}
             title="Customize comparison colors"
           >
             Colors
@@ -249,7 +255,7 @@ export const ModelComparison: React.FC<ModelComparisonProps> = ({
       </div>
 
       {/* Configurable Color Legend Bar */}
-      <div className="px-3 py-1.5 bg-ivory-95/70 border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-2 shrink-0">
+      <div className="px-3 py-1.5 bg-soft-stone/70 border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-2 shrink-0">
         <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] text-deep-navy">
           <span className="inline-flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 rounded-xs inline-block" style={{ backgroundColor: colors.added }} />

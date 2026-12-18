@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { exportFloorToDXF, exportModelToIFC } from '../../cad/exporters';
 import { exportFloorToSVG, formatLength } from '../../cad/geometry';
 import { useBuildingStore } from '../../cad/store';
 import { BuildingObjectComponent, Point2D, ToolId } from '../../cad/types';
@@ -8,6 +9,7 @@ import { InspectorPanel } from '../../components/InspectorPanel';
 import { ThreeBIMViewport } from '../../components/ThreeBIMViewport';
 import { WorkspaceSplitView } from '../../components/WorkspaceSplitView';
 import { useBuildOS } from '../../context/BuildOSContext';
+import { exportFloorSheetToPdf } from '../../services/documentExportService';
 
 function downloadTextFile(filename: string, content: string, mime: string) {
   const blob = new Blob([content], { type: mime });
@@ -34,6 +36,7 @@ export const DesignStudio2D: React.FC = () => {
     setWorkspaceMode,
     snapEnabled,
     setSnapEnabled,
+    setGridSnapEnabled,
     gridVisible,
     setGridVisible,
     orthoLock,
@@ -53,14 +56,19 @@ export const DesignStudio2D: React.FC = () => {
     groupSelected,
     ungroupSelected,
     toggleLockIds,
+    underlaysByProject,
+    setBlueprintUnderlay,
+    detectRoomsOnActiveFloor,
   } = useBuildingStore();
 
   const model = modelsByProject[activeProjectId] || Object.values(modelsByProject)[0];
+  const activeUnderlay = underlaysByProject[activeProjectId] || null;
 
   const [cursorCoords, setCursorCoords] = useState<Point2D>({ x: 6420, y: 3180 });
   const [preview3dOpen, setPreview3dOpen] = useState(false);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
   const [exportMenuOpen, setExportMenuOpen] = useState(false);
+  const [underlayMenuOpen, setUnderlayMenuOpen] = useState(false);
   const [exportMessage, setExportMessage] = useState<string | null>(null);
   const [furniturePreset, setFurniturePreset] =
     useState<BuildingObjectComponent['furnitureType']>('dining-table');
@@ -97,7 +105,14 @@ export const DesignStudio2D: React.FC = () => {
       ) {
         return;
       }
-      if (e.metaKey || e.ctrlKey) return;
+      if (e.key === 'F3' || (e.shiftKey && e.key.toLowerCase() === 's')) {
+        e.preventDefault();
+        const next = !snapEnabled;
+        setSnapEnabled(next);
+        if (next) setGridSnapEnabled(true);
+        return;
+      }
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
       const k = e.key.toLowerCase();
       if (k === 'v') setActiveTool('select');
       if (k === 'w') setActiveTool('wall');
@@ -120,7 +135,16 @@ export const DesignStudio2D: React.FC = () => {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [gridVisible, orthoLock, setActiveTool, setGridVisible, setOrthoLock]);
+  }, [
+    gridVisible,
+    orthoLock,
+    snapEnabled,
+    setActiveTool,
+    setGridVisible,
+    setOrthoLock,
+    setSnapEnabled,
+    setGridSnapEnabled,
+  ]);
 
   const handleExportSvg = () => {
     const svg = exportFloorToSVG(model, model.activeFloorId);
@@ -142,6 +166,37 @@ export const DesignStudio2D: React.FC = () => {
     );
     setExportMenuOpen(false);
     setExportMessage('Exported canonical BIM model (.JSON)');
+    setTimeout(() => setExportMessage(null), 3200);
+  };
+
+  const handleExportDxf = () => {
+    const dxf = exportFloorToDXF(model, model.activeFloorId);
+    downloadTextFile(
+      `${model.projectId}-${model.activeFloorId}.dxf`,
+      dxf,
+      'application/dxf;charset=utf-8'
+    );
+    setExportMenuOpen(false);
+    setExportMessage(`Exported ${activeFloor.shortLabel} AutoCAD drawing (.DXF)`);
+    setTimeout(() => setExportMessage(null), 3200);
+  };
+
+  const handleExportIfc = () => {
+    const ifc = exportModelToIFC(model);
+    downloadTextFile(
+      `${model.projectId}-building.ifc`,
+      ifc,
+      'application/x-step;charset=utf-8'
+    );
+    setExportMenuOpen(false);
+    setExportMessage('Exported ISO-10303-21 IFC4 BIM model (.IFC)');
+    setTimeout(() => setExportMessage(null), 3200);
+  };
+
+  const handleExportPdf = () => {
+    exportFloorSheetToPdf(model, model.activeFloorId);
+    setExportMenuOpen(false);
+    setExportMessage(`Exported ${activeFloor.shortLabel} architectural floor sheet (.PDF)`);
     setTimeout(() => setExportMessage(null), 3200);
   };
 
@@ -264,10 +319,11 @@ export const DesignStudio2D: React.FC = () => {
                     type="button"
                     onClick={() => setGridVisible(!gridVisible)}
                     aria-pressed={gridVisible}
-                    className={`inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs border font-label text-label-sm uppercase cursor-pointer ${
+                    title="Toggle Drafting Grid (G)"
+                    className={`inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs border font-label text-label-sm uppercase cursor-pointer transition-colors ${
                       gridVisible
-                        ? 'bg-navy-20 border-muted-bronze text-white'
-                        : 'bg-navy-10 border-navy-20 text-warm-ivory/60'
+                        ? 'bg-muted-bronze/20 border-muted-bronze text-bronze-80'
+                        : 'bg-navy-10 border-navy-20 text-warm-ivory/45 hover:text-warm-ivory'
                     }`}
                   >
                     <span className="material-symbols-outlined text-[16px]">grid_on</span>
@@ -275,28 +331,38 @@ export const DesignStudio2D: React.FC = () => {
                   </button>
                   <button
                     type="button"
-                    onClick={() => setSnapEnabled(!snapEnabled)}
+                    onClick={() => {
+                      const next = !snapEnabled;
+                      setSnapEnabled(next);
+                      if (next) setGridSnapEnabled(true);
+                    }}
                     aria-pressed={snapEnabled}
-                    className={`inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs border font-label text-label-sm uppercase cursor-pointer ${
+                    title="Toggle Object, Intersection & Grid Snap (F3 or Shift+S)"
+                    className={`inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs border font-label text-label-sm uppercase cursor-pointer transition-colors ${
                       snapEnabled
-                        ? 'bg-navy-20 border-muted-bronze text-white'
-                        : 'bg-navy-10 border-navy-20 text-warm-ivory/60'
+                        ? 'bg-light-secondary text-light-on-secondary border-light-secondary shadow-xs'
+                        : 'bg-navy-10 border-navy-20 text-warm-ivory/45 hover:text-warm-ivory'
                     }`}
                   >
                     <span className="material-symbols-outlined text-[16px]">
                       center_focus_strong
                     </span>
                     <span className="hidden sm:inline">Snap</span>
+                    <span
+                      className={`w-1.5 h-1.5 rounded-full ${
+                        snapEnabled ? 'bg-deep-navy' : 'bg-warm-ivory/30'
+                      }`}
+                    />
                   </button>
                   <button
                     type="button"
                     onClick={() => setOrthoLock(!orthoLock)}
                     aria-pressed={orthoLock}
                     title="45°/90° Orthogonal Angle Lock (O)"
-                    className={`inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs border font-label text-label-sm uppercase cursor-pointer ${
+                    className={`inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs border font-label text-label-sm uppercase cursor-pointer transition-colors ${
                       orthoLock
-                        ? 'bg-navy-20 border-muted-bronze text-white'
-                        : 'bg-navy-10 border-navy-20 text-warm-ivory/60'
+                        ? 'bg-light-secondary text-light-on-secondary border-light-secondary shadow-xs'
+                        : 'bg-navy-10 border-navy-20 text-warm-ivory/45 hover:text-warm-ivory'
                     }`}
                   >
                     <span className="material-symbols-outlined text-[16px]">straighten</span>
@@ -329,6 +395,160 @@ export const DesignStudio2D: React.FC = () => {
                       <span className="material-symbols-outlined text-[16px]">zoom_in</span>
                     </button>
                   </div>
+
+                  {/* Underlay Trace Control */}
+                  <div className="relative">
+                    <button
+                      type="button"
+                      onClick={() => setUnderlayMenuOpen((v) => !v)}
+                      title="Calibrate & toggle blueprint tracing underlay"
+                      className={`inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs border font-label text-label-sm uppercase cursor-pointer transition-colors ${
+                        activeUnderlay?.visible
+                          ? 'bg-muted-bronze/25 border-muted-bronze text-bronze-80'
+                          : 'bg-navy-10 border-navy-20 text-warm-ivory/75 hover:text-warm-ivory'
+                      }`}
+                    >
+                      <span className="material-symbols-outlined text-[16px]">layers</span>
+                      <span className="hidden md:inline">Underlay</span>
+                    </button>
+                    {underlayMenuOpen && (
+                      <div className="absolute right-0 mt-1.5 w-72 bg-white text-deep-navy border border-light-outline-variant rounded-xs shadow-xl z-40 p-3 flex flex-col gap-2.5">
+                        <div className="flex items-center justify-between border-b border-light-outline-variant pb-1.5">
+                          <span className="font-label text-label-sm uppercase text-deep-navy">
+                            Blueprint Tracing Underlay
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => setUnderlayMenuOpen(false)}
+                            className="text-light-outline hover:text-deep-navy cursor-pointer"
+                          >
+                            <span className="material-symbols-outlined text-[16px]">close</span>
+                          </button>
+                        </div>
+                        {activeUnderlay ? (
+                          <>
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="font-mono text-[10px] text-charcoal truncate">
+                                {activeUnderlay.filename}
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setBlueprintUnderlay(activeProjectId, {
+                                    ...activeUnderlay,
+                                    visible: !activeUnderlay.visible,
+                                  })
+                                }
+                                className={`px-2 py-0.5 rounded-xs font-mono text-[10px] uppercase cursor-pointer ${
+                                  activeUnderlay.visible
+                                    ? 'bg-deep-navy text-white'
+                                    : 'bg-light-surface-container text-charcoal'
+                                }`}
+                              >
+                                {activeUnderlay.visible ? 'Visible' : 'Hidden'}
+                              </button>
+                            </div>
+                            <label className="flex flex-col gap-1">
+                              <div className="flex justify-between font-mono text-[10px] text-light-outline">
+                                <span>Opacity</span>
+                                <span>{Math.round((activeUnderlay.opacity ?? 0.65) * 100)}%</span>
+                              </div>
+                              <input
+                                type="range"
+                                min={10}
+                                max={100}
+                                value={Math.round((activeUnderlay.opacity ?? 0.65) * 100)}
+                                onChange={(e) =>
+                                  setBlueprintUnderlay(activeProjectId, {
+                                    ...activeUnderlay,
+                                    opacity: Number(e.target.value) / 100,
+                                  })
+                                }
+                                className="accent-muted-bronze cursor-pointer"
+                              />
+                            </label>
+                            <label className="flex flex-col gap-1">
+                              <div className="flex justify-between font-mono text-[10px] text-light-outline">
+                                <span>Calibration Scale</span>
+                                <span>{activeUnderlay.scalePct}%</span>
+                              </div>
+                              <input
+                                type="range"
+                                min={40}
+                                max={220}
+                                value={activeUnderlay.scalePct}
+                                onChange={(e) =>
+                                  setBlueprintUnderlay(activeProjectId, {
+                                    ...activeUnderlay,
+                                    scalePct: Number(e.target.value),
+                                  })
+                                }
+                                className="accent-muted-bronze cursor-pointer"
+                              />
+                            </label>
+                            <div className="grid grid-cols-2 gap-2">
+                              <label className="flex flex-col gap-0.5 font-mono text-[10px] text-light-outline">
+                                Offset X (mm)
+                                <input
+                                  type="number"
+                                  step={250}
+                                  value={activeUnderlay.offsetXMm}
+                                  onChange={(e) =>
+                                    setBlueprintUnderlay(activeProjectId, {
+                                      ...activeUnderlay,
+                                      offsetXMm: Number(e.target.value) || 0,
+                                    })
+                                  }
+                                  className="px-2 py-1 border border-light-outline-variant rounded-xs text-deep-navy bg-white"
+                                />
+                              </label>
+                              <label className="flex flex-col gap-0.5 font-mono text-[10px] text-light-outline">
+                                Offset Y (mm)
+                                <input
+                                  type="number"
+                                  step={250}
+                                  value={activeUnderlay.offsetYMm}
+                                  onChange={(e) =>
+                                    setBlueprintUnderlay(activeProjectId, {
+                                      ...activeUnderlay,
+                                      offsetYMm: Number(e.target.value) || 0,
+                                    })
+                                  }
+                                  className="px-2 py-1 border border-light-outline-variant rounded-xs text-deep-navy bg-white"
+                                />
+                              </label>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setBlueprintUnderlay(activeProjectId, null);
+                                setUnderlayMenuOpen(false);
+                              }}
+                              className="px-2.5 py-1 border border-error/40 text-error hover:bg-error/10 rounded-xs font-label text-[10px] uppercase cursor-pointer"
+                            >
+                              Clear Underlay
+                            </button>
+                          </>
+                        ) : (
+                          <div className="flex flex-col gap-2">
+                            <p className="font-body text-[12px] text-charcoal/80">
+                              No raster floor plan loaded on this project yet. Upload a PNG/JPG blueprint to trace walls in 2D.
+                            </p>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setUnderlayMenuOpen(false);
+                                navigate('drawing-import');
+                              }}
+                              className="px-2.5 py-1.5 bg-deep-navy text-white hover:bg-navy-20 rounded-xs font-label text-[10px] uppercase cursor-pointer"
+                            >
+                              Open Drawing Import →
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
                 </div>
               </>
             )}
@@ -345,13 +565,34 @@ export const DesignStudio2D: React.FC = () => {
                   <span>Export</span>
                 </button>
                 {exportMenuOpen && (
-                  <div className="absolute right-0 mt-1 w-48 bg-white text-deep-navy border border-light-outline-variant rounded-xs shadow-xl z-30 py-1">
+                  <div className="absolute right-0 mt-1 w-56 bg-white text-deep-navy border border-light-outline-variant rounded-xs shadow-xl z-30 py-1">
+                    <button
+                      type="button"
+                      onClick={handleExportPdf}
+                      className="w-full text-left px-3 py-1.5 font-body text-body-sm hover:bg-light-surface-container-low cursor-pointer font-medium text-deep-navy"
+                    >
+                      Download Floor Sheet (.PDF)
+                    </button>
                     <button
                       type="button"
                       onClick={handleExportSvg}
                       className="w-full text-left px-3 py-1.5 font-body text-body-sm hover:bg-light-surface-container-low cursor-pointer"
                     >
                       Download Floor Plan (.SVG)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleExportDxf}
+                      className="w-full text-left px-3 py-1.5 font-body text-body-sm hover:bg-light-surface-container-low cursor-pointer"
+                    >
+                      Export CAD Drawing (.DXF)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleExportIfc}
+                      className="w-full text-left px-3 py-1.5 font-body text-body-sm hover:bg-light-surface-container-low cursor-pointer"
+                    >
+                      Export OpenBIM Model (.IFC)
                     </button>
                     <button
                       type="button"
@@ -678,6 +919,20 @@ export const DesignStudio2D: React.FC = () => {
                   </span>
                   <button
                     type="button"
+                    onClick={() => {
+                      const found = detectRoomsOnActiveFloor();
+                      setExportMessage(`Auto-detected ${found} enclosed room zone(s) on ${activeFloor.shortLabel}`);
+                      setTimeout(() => setExportMessage(null), 2800);
+                    }}
+                    className="inline-flex items-center gap-1 px-2 py-0.5 bg-white border border-light-outline-variant hover:border-muted-bronze rounded-xs font-mono text-[10px] uppercase text-deep-navy cursor-pointer"
+                  >
+                    <span className="material-symbols-outlined text-[13px] text-bronze-40">
+                      auto_awesome_mosaic
+                    </span>
+                    <span>Detect Rooms</span>
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => setWorkspaceMode('split')}
                     className="font-mono text-mono-sm text-light-primary hover:text-bronze-40 underline cursor-pointer"
                   >
@@ -843,6 +1098,7 @@ export const DesignStudio2D: React.FC = () => {
                   ['Stair / Furniture / Text', 'S / F / T'],
                   ['Linear Dimension', 'M'],
                   ['Toggle Grid / Ortho', 'G / O'],
+                  ['Toggle Snap', 'F3 / Shift+S'],
                   ['Live 3D Preview', '3'],
                   ['Pan Canvas', 'Space + Drag'],
                   ['Undo / Redo', 'Ctrl+Z / Y'],

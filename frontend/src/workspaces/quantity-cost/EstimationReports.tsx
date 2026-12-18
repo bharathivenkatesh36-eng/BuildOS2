@@ -1,10 +1,9 @@
 import React, { useMemo } from 'react';
 import { localBoqService } from '../../services/boqService';
+import { exportBoqToXlsx, exportReportToPdf } from '../../services/documentExportService';
 import {
-  exportEstimationExcelXls,
   exportEstimationJson,
   exportProcurementScheduleCsv,
-  printEstimationReportPdf,
   type EstimationReportDocument,
 } from '../../services/estimationReportService';
 import { useProjectEstimationData } from './estimationWorkspaceHooks';
@@ -65,6 +64,57 @@ export const EstimationReports: React.FC = () => {
     URL.revokeObjectURL(url);
   }
 
+  function handleDownloadPdf() {
+    exportReportToPdf({
+      title: 'Quantity Surveying & Cost Estimation Report',
+      subtitle: `Revision ${activeProject.revision} · ${regionalProfile.scheduleEdition}`,
+      projectName: estState.setup.projectName,
+      projectCode: activeProject.id,
+      filename: `${activeProject.id.toLowerCase()}-cost-estimation-report.pdf`,
+      summaryCards: [
+        { label: 'Direct Construction', value: formatMoney(costPlan.directConstructionCost, true) },
+        { label: 'Contract Cost', value: formatMoney(costPlan.constructionContractCost, true) },
+        { label: 'Total Development', value: formatMoney(costPlan.totalDevelopmentCost, true) },
+        { label: 'Rate Coverage', value: `${quality.rateCoveragePct}% (${quality.confidenceClass})` },
+      ],
+      sections: [
+        {
+          heading: '1. Discipline Cost Allocation',
+          headers: ['Discipline', 'Allocated Cost', 'Share (%)'],
+          rows: costPlan.byDiscipline.map((d) => {
+            const pct =
+              costPlan.directConstructionCost > 0
+                ? ((d.totalAllocatedCost / costPlan.directConstructionCost) * 100).toFixed(1)
+                : '0.0';
+            return [d.discipline, formatMoney(d.totalAllocatedCost), `${pct}%`];
+          }),
+        },
+        {
+          heading: '2. Bill of Quantities (Measured & Priced)',
+          headers: ['Code', 'Description', 'Floor', 'Qty', 'Unit', `Amount (${estState.setup.currency})`],
+          rows: boqItems.map((it) => [
+            it.itemCode,
+            it.description,
+            it.floorName || 'All',
+            Math.round(it.quantity * 100) / 100,
+            it.unit,
+            it.rate === null ? 'Pending' : Math.round((it.amount || 0) * 100) / 100,
+          ]),
+        },
+        {
+          heading: '3. Material Procurement Forecast',
+          headers: ['Material / Package', 'Gross Qty', 'Unit', 'Required Delivery'],
+          rows: procurementRows.map((p) => [
+            p.materialName,
+            Math.round(p.grossProcurementQty * 100) / 100,
+            p.unit,
+            p.requiredDeliveryDate,
+          ]),
+        },
+      ],
+    });
+  }
+
   return (
     <div className="flex flex-col gap-gutter-md">
       {/* Export Actions */}
@@ -81,17 +131,25 @@ export const EstimationReports: React.FC = () => {
         <div className="flex flex-wrap gap-gutter-xs">
           <button
             type="button"
-            onClick={printEstimationReportPdf}
+            onClick={handleDownloadPdf}
             className="px-gutter-sm py-gutter-xs bg-light-primary text-light-on-primary hover:bg-navy-20 rounded-xs font-label text-label-sm uppercase cursor-pointer"
           >
-            Print / Export PDF
+            Download PDF (.PDF)
           </button>
           <button
             type="button"
-            onClick={() => exportEstimationExcelXls(reportDoc)}
+            onClick={() =>
+              exportBoqToXlsx({
+                projectId: activeProject.id,
+                projectName: estState.setup.projectName,
+                currency: estState.setup.currency,
+                boqItems,
+                costPlan,
+              })
+            }
             className="px-gutter-sm py-gutter-xs bg-light-secondary text-light-on-secondary hover:bg-bronze-80 rounded-xs font-label text-label-sm uppercase cursor-pointer"
           >
-            Export Excel (.xls)
+            Export Excel (.XLSX)
           </button>
           <button
             type="button"

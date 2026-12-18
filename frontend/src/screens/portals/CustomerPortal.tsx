@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { AppShell } from '../../components/AppShell';
+import { useBuildOS } from '../../context/BuildOSContext';
 import type { CustomerNavSection } from '../../types/customerPortal';
 import { ApprovalCenter } from '../../workspaces/customer-portal/ApprovalCenter';
 import { ChangeRequestCenter } from '../../workspaces/customer-portal/ChangeRequestCenter';
@@ -18,6 +19,7 @@ import { ProjectTimeline } from '../../workspaces/customer-portal/ProjectTimelin
 import { SiteUpdates } from '../../workspaces/customer-portal/SiteUpdates';
 
 export const CustomerPortal: React.FC = () => {
+  const { clientReviewLink, clearClientReviewLink } = useBuildOS();
   const [activeSection, setActiveSection] = useState<CustomerNavSection>('dashboard');
 
   const renderSection = () => {
@@ -56,7 +58,30 @@ export const CustomerPortal: React.FC = () => {
   };
 
   return (
-    <AppShell fullBleed>
+    <AppShell>
+      {clientReviewLink && (
+        <div className="bg-deep-navy text-warm-ivory border-b border-muted-bronze px-gutter-md py-2 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="px-2 py-0.5 bg-muted-bronze text-deep-navy rounded-xs font-mono text-[10px] uppercase font-semibold">
+              Shared Client Review Link
+            </span>
+            <span className="font-body text-body-sm font-medium text-white">
+              {clientReviewLink.projectName}
+            </span>
+            <span className="font-mono text-[11px] text-bronze-80">
+              · {clientReviewLink.label} · {clientReviewLink.location} · {clientReviewLink.revision} ·{' '}
+              {clientReviewLink.clashFreePct}% Clash-Free ({clientReviewLink.statusLabel})
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={clearClientReviewLink}
+            className="px-2.5 py-1 border border-warm-ivory/30 hover:border-muted-bronze rounded-xs font-label text-[10px] uppercase text-warm-ivory hover:text-white cursor-pointer"
+          >
+            Exit Shared Preview
+          </button>
+        </div>
+      )}
       <CustomerPortalShell activeSection={activeSection} onSelectSection={setActiveSection}>
         {renderSection()}
       </CustomerPortalShell>

@@ -18,13 +18,26 @@ import { analyzeChangeImpact } from '../../engines/version-control/impactEngine'
 import type { BimRevisionSnapshot } from '../../engines/version-control/types';
 import { useVersionControlStore } from '../../engines/version-control/vcStore';
 import { mapUserRoleToReviewRole } from '../../services/versionControlService';
+import {
+  subscribeProjectChangeRequests,
+  upsertChangeRequestCloud,
+  type CloudChangeRequest,
+} from '../../services/cloudSyncService';
 import type { ScreenRoute } from '../../types/buildos';
 
 type RightPanelTab = 'impact' | 'approval' | 'comments';
 type BottomPanelTab = 'crs' | 'conflicts' | 'documents' | 'audit';
 
 export const VersionControlCenter: React.FC = () => {
-  const { navigate, activeProject, activeRole, user } = useBuildOS();
+  const {
+    navigate,
+    activeProject,
+    activeRole,
+    user,
+    authReady,
+    firebaseUser,
+    activeCloudProjectId,
+  } = useBuildOS();
 
   const activeBimModel = useBuildingStore(
     (s) => s.modelsByProject[activeProject.id] || s.getActiveModel()
@@ -93,6 +106,20 @@ export const VersionControlCenter: React.FC = () => {
 
   const [restoreCandidate, setRestoreCandidate] = useState<BimRevisionSnapshot | null>(null);
   const [restoreReason, setRestoreReason] = useState('');
+  const [cloudChangeRequests, setCloudChangeRequests] = useState<CloudChangeRequest[]>([]);
+
+  const isCloudLive = Boolean(authReady && firebaseUser && firebaseUser.emailVerified && activeCloudProjectId);
+
+  useEffect(() => {
+    if (!isCloudLive || !activeCloudProjectId) {
+      setCloudChangeRequests([]);
+      return;
+    }
+    const unsub = subscribeProjectChangeRequests(activeCloudProjectId, (items) => {
+      setCloudChangeRequests(items);
+    });
+    return () => unsub();
+  }, [isCloudLive, activeCloudProjectId]);
 
   const activeBranch = useMemo(() => {
     if (!vcState) return null;
@@ -199,20 +226,19 @@ export const VersionControlCenter: React.FC = () => {
     <AppShell>
       <div className="p-gutter-md lg:p-gutter-lg space-y-gutter-md bg-soft-stone min-h-full">
         {/* Top Command Header */}
-        <section className="bg-white border border-light-outline-variant rounded-sm p-gutter-md flex flex-wrap items-center justify-between gap-3">
+        <section className="bg-deep-navy text-warm-ivory border border-navy-20 rounded-xs px-gutter-md py-gutter-sm lg:px-gutter-lg lg:py-gutter-md flex flex-wrap items-center justify-between gap-3">
           <div>
-            <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-bronze-40">
+            <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-bronze-80">
+              <span className="w-3.5 h-px bg-muted-bronze shrink-0" />
               <span>{activeProject.name}</span>
-              <span>·</span>
-              <span>Active Branch: {activeBranch.name}</span>
-              <span>·</span>
-              <span className="text-deep-navy font-semibold">
+              <span className="text-warm-ivory/40">·</span>
+              <span>Branch: {activeBranch.name}</span>
+              <span className="text-warm-ivory/40">·</span>
+              <span className="px-1.5 py-0.5 bg-navy-20 border border-muted-bronze/50 rounded-xs text-warm-ivory">
                 ISO 19650: {activeBranch.isoState}
               </span>
-              <span>·</span>
-              <span>Local Snapshot Store (Backend Ready)</span>
             </div>
-            <h1 className="font-headline text-headline-md text-deep-navy mt-0.5">
+            <h1 className="font-headline text-headline-md text-white mt-1">
               BIM Version Control &amp; Change Management
             </h1>
           </div>
@@ -223,24 +249,24 @@ export const VersionControlCenter: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setNotifPopoverOpen((v) => !v)}
-                className="px-2.5 py-1.5 bg-soft-stone border border-light-outline-variant rounded-xs font-mono text-[10px] uppercase text-deep-navy hover:border-deep-navy cursor-pointer inline-flex items-center gap-1"
+                className="px-2.5 py-1.5 bg-navy-20 border border-navy-20 hover:border-muted-bronze rounded-xs font-mono text-[10px] uppercase text-warm-ivory cursor-pointer inline-flex items-center gap-1.5 transition-colors"
               >
-                <span className="material-symbols-outlined text-[14px]">notifications_active</span>
+                <span className="material-symbols-outlined text-[14px] text-bronze-80">notifications_active</span>
                 Alerts ({unreadVcNotifs.length})
               </button>
               {notifPopoverOpen && (
-                <div className="absolute right-0 top-full mt-1.5 w-80 bg-white border border-light-outline-variant rounded-sm shadow-2xl z-40">
-                  <div className="px-3 py-2 border-b border-light-outline-variant font-mono text-[10px] uppercase text-deep-navy flex justify-between">
+                <div className="absolute right-0 top-full mt-1.5 w-80 bg-white border border-light-outline-variant rounded-xs shadow-2xl z-40 text-deep-navy">
+                  <div className="px-3 py-2 border-b border-light-outline-variant bg-ivory-95/60 font-mono text-[10px] uppercase text-deep-navy flex justify-between">
                     <span>Revision &amp; Governance Alerts</span>
                     <button
                       type="button"
                       onClick={() => setNotifPopoverOpen(false)}
-                      className="text-charcoal/70 cursor-pointer"
+                      className="text-charcoal/70 hover:text-deep-navy cursor-pointer"
                     >
                       Close
                     </button>
                   </div>
-                  <div className="divide-y divide-light-outline-variant max-h-64 overflow-y-auto">
+                  <div className="divide-y divide-light-outline-variant max-h-64 overflow-y-auto arch-scroll">
                     {vcState.notifications.map((n) => (
                       <div
                         key={n.id}
@@ -309,7 +335,7 @@ export const VersionControlCenter: React.FC = () => {
                   });
                   setVcNotice(`Captured ${snap.revisionLabel} on ${activeBranch.name}.`);
                 }}
-                className="px-3 py-1.5 bg-muted-bronze text-deep-navy rounded-xs font-mono text-[10px] uppercase font-medium hover:bg-bronze-80 cursor-pointer"
+                className="px-3 py-1.5 bg-muted-bronze text-deep-navy rounded-xs font-mono text-[10px] uppercase font-semibold hover:bg-bronze-80 cursor-pointer transition-colors"
               >
                 + Capture Snapshot
               </button>
@@ -318,7 +344,7 @@ export const VersionControlCenter: React.FC = () => {
             <button
               type="button"
               onClick={() => setBottomTab('conflicts')}
-              className="px-3 py-1.5 bg-deep-navy text-warm-ivory rounded-xs font-mono text-[10px] uppercase hover:bg-navy-20 cursor-pointer"
+              className="px-3 py-1.5 bg-navy-20 border border-muted-bronze/60 text-warm-ivory rounded-xs font-mono text-[10px] uppercase hover:bg-navy-10 cursor-pointer transition-colors"
             >
               Merge / Conflicts
             </button>
@@ -340,8 +366,8 @@ export const VersionControlCenter: React.FC = () => {
 
         {/* Main 3-Column BIM Version Control Workspace */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-start">
-          {/* LEFT PANEL: Branches & Revision Timeline */}
-          <div className="lg:col-span-3 bg-white border border-light-outline-variant rounded-sm p-3 space-y-4">
+          {/* LEFT PANEL: Branches & Revision Timeline (Sticky) */}
+          <aside className="lg:col-span-3 bg-white border border-light-outline-variant rounded-xs p-3.5 space-y-4 lg:sticky lg:top-[68px] lg:self-start lg:max-h-[calc(100vh-84px)] lg:overflow-y-auto arch-scroll">
             <BranchManager
               branches={vcState.branches}
               revisions={vcState.revisions}
@@ -422,21 +448,21 @@ export const VersionControlCenter: React.FC = () => {
                 }}
               />
             </div>
-          </div>
+          </aside>
 
           {/* CENTER PANEL: Real 2D/3D Geometry Comparison + Component Diff */}
           <div className="lg:col-span-6 space-y-gutter-md min-w-0">
             {/* Quick Baseline / Target Compare Selector Bar */}
-            <div className="bg-white border border-light-outline-variant rounded-sm p-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div className="bg-white border border-light-outline-variant rounded-xs px-3 py-2.5 flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2 font-mono text-[11px]">
-                <label className="text-charcoal/80">
-                  Base A:
+                <label className="text-charcoal/80 inline-flex items-center gap-1.5">
+                  <span className="uppercase text-[10px] text-bronze-40">Base A</span>
                   <select
                     value={baseRevision.id}
                     onChange={(e) =>
                       setComparisonSelection(activeProject.id, e.target.value, targetRevision.id)
                     }
-                    className="ml-1.5 px-2 py-1 bg-soft-stone border border-light-outline-variant rounded-xs text-deep-navy"
+                    className="px-2 py-1 bg-soft-stone border border-light-outline-variant rounded-xs text-deep-navy focus:outline-none focus:border-deep-navy"
                   >
                     {vcState.revisions.map((r) => (
                       <option key={r.id} value={r.id}>
@@ -446,16 +472,16 @@ export const VersionControlCenter: React.FC = () => {
                   </select>
                 </label>
 
-                <span className="text-bronze-40">vs</span>
+                <span className="text-bronze-40 uppercase text-[10px]">vs</span>
 
-                <label className="text-charcoal/80">
-                  Target B:
+                <label className="text-charcoal/80 inline-flex items-center gap-1.5">
+                  <span className="uppercase text-[10px] text-bronze-40">Target B</span>
                   <select
                     value={targetRevision.id}
                     onChange={(e) =>
                       setComparisonSelection(activeProject.id, baseRevision.id, e.target.value)
                     }
-                    className="ml-1.5 px-2 py-1 bg-ivory-95 border border-muted-bronze rounded-xs text-deep-navy font-semibold"
+                    className="px-2 py-1 bg-ivory-95 border border-muted-bronze rounded-xs text-deep-navy font-semibold focus:outline-none"
                   >
                     {vcState.revisions.map((r) => (
                       <option key={r.id} value={r.id}>
@@ -466,7 +492,7 @@ export const VersionControlCenter: React.FC = () => {
                 </label>
               </div>
 
-              <span className="font-mono text-[10px] text-bronze-40 tabular-nums">
+              <span className="font-mono text-[10px] uppercase text-bronze-40 tabular-nums">
                 {diff.summary.totalChanges} Deltas · {diff.summary.disciplinesAffected.length} Disciplines
               </span>
             </div>
@@ -499,8 +525,8 @@ export const VersionControlCenter: React.FC = () => {
           </div>
 
           {/* RIGHT PANEL: Impact Analysis, ISO 19650 Approval Workflow & Review Comments */}
-          <div className="lg:col-span-3 bg-white border border-light-outline-variant rounded-sm overflow-hidden flex flex-col">
-            <div className="grid grid-cols-3 border-b border-light-outline-variant bg-soft-stone">
+          <aside className="lg:col-span-3 bg-white border border-light-outline-variant rounded-xs overflow-hidden flex flex-col lg:sticky lg:top-[68px] lg:self-start lg:max-h-[calc(100vh-84px)]">
+            <div className="grid grid-cols-3 border-b border-light-outline-variant bg-ivory-95/50 shrink-0">
               {(
                 [
                   { id: 'impact', label: 'Impact' },
@@ -512,7 +538,7 @@ export const VersionControlCenter: React.FC = () => {
                   key={tab.id}
                   type="button"
                   onClick={() => setRightTab(tab.id)}
-                  className={`py-2 font-mono text-[10px] uppercase tracking-wider cursor-pointer transition-colors ${
+                  className={`py-2.5 font-mono text-[10px] uppercase tracking-wider cursor-pointer transition-colors ${
                     rightTab === tab.id
                       ? 'bg-white text-deep-navy font-semibold border-b-2 border-muted-bronze'
                       : 'text-charcoal/70 hover:text-deep-navy'
@@ -523,7 +549,7 @@ export const VersionControlCenter: React.FC = () => {
               ))}
             </div>
 
-            <div className="p-3 overflow-y-auto max-h-[760px]">
+            <div className="p-3.5 overflow-y-auto flex-1 arch-scroll">
               {rightTab === 'impact' && (
                 <ChangeImpactPanel
                   impact={impact}
@@ -628,13 +654,13 @@ export const VersionControlCenter: React.FC = () => {
                 </div>
               )}
             </div>
-          </div>
+          </aside>
         </section>
 
         {/* BOTTOM DASHBOARD: Real Telemetry Strip + Governance Workspaces */}
-        <section className="bg-white border border-light-outline-variant rounded-sm overflow-hidden">
+        <section className="bg-white border border-light-outline-variant rounded-xs overflow-hidden">
           {/* Genuine Telemetry Strip (Strictly Derived from Real Revision & Diff Data) */}
-          <div className="grid grid-cols-2 md:grid-cols-6 divide-y md:divide-y-0 md:divide-x divide-light-outline-variant border-b border-light-outline-variant bg-soft-stone">
+          <div className="grid grid-cols-2 md:grid-cols-6 divide-y md:divide-y-0 md:divide-x divide-light-outline-variant border-b border-light-outline-variant bg-ivory-95/40">
             <div className="p-3">
               <span className="font-mono text-[10px] uppercase text-bronze-40 block">
                 Total Revisions
@@ -717,14 +743,30 @@ export const VersionControlCenter: React.FC = () => {
           <div className="p-gutter-md">
             {bottomTab === 'crs' && (
               <ChangeRequestPanel
-                changeRequests={vcState.changeRequests}
+                changeRequests={vcState.changeRequests.map((cr) => {
+                  const cloudMatch = cloudChangeRequests.find((c) => c.id === cr.id);
+                  return cloudMatch ? { ...cr, status: cloudMatch.status } : cr;
+                })}
                 branches={vcState.branches}
                 activeBranchId={vcState.activeBranchId}
                 currentUserName={actorName}
                 currentReviewRole={reviewRole}
                 isReadOnly={isReadOnly}
-                onCreateCR={(payload) => createChangeRequest(activeProject.id, payload)}
-                onUpdateStatus={(crId, st, note) =>
+                onCreateCR={(payload) => {
+                  const created = createChangeRequest(activeProject.id, payload);
+                  if (isCloudLive && activeCloudProjectId && firebaseUser && created) {
+                    void upsertChangeRequestCloud(activeCloudProjectId, firebaseUser.uid, {
+                      id: created.id,
+                      authorName: actorName,
+                      title: created.title,
+                      assignedReviewer: created.assignedReviewer,
+                      status: created.status,
+                      discipline: created.affectedDisciplines?.[0],
+                      summary: created.description,
+                    }).catch(() => {});
+                  }
+                }}
+                onUpdateStatus={(crId, st, note) => {
                   updateChangeRequestStatus(
                     activeProject.id,
                     crId,
@@ -732,8 +774,19 @@ export const VersionControlCenter: React.FC = () => {
                     actorName,
                     reviewRole,
                     note
-                  )
-                }
+                  );
+                  const cr = vcState.changeRequests.find((c) => c.id === crId);
+                  if (isCloudLive && activeCloudProjectId && firebaseUser && cr) {
+                    void upsertChangeRequestCloud(activeCloudProjectId, firebaseUser.uid, {
+                      id: cr.id,
+                      authorName: actorName,
+                      title: cr.title,
+                      assignedReviewer: cr.assignedReviewer,
+                      status: st,
+                      summary: note || cr.description,
+                    }).catch(() => {});
+                  }
+                }}
                 onAddComment={(crId, text) =>
                   addChangeRequestComment(activeProject.id, crId, actorName, reviewRole, text)
                 }

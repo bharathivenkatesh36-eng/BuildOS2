@@ -533,7 +533,7 @@ export const INITIAL_IMPORTS: ImportedDrawingRecord[] = [
 export const SCREEN_CATALOG: {
   route: ScreenRoute;
   label: string;
-  group: 'Public Website' | 'Auth & Onboarding' | 'Design & Engineering' | 'Coordination & Management' | 'Portals & Admin' | 'Future Expansion';
+  group: 'Public Website' | 'Auth & Onboarding' | 'Design & Engineering' | 'Coordination & Management' | 'Portals & Admin';
 }[] = [
   { route: 'landing', label: '01 · Landing Page', group: 'Public Website' },
   { route: 'editorial', label: '02 · About BuildOS', group: 'Public Website' },
@@ -559,8 +559,5 @@ export const SCREEN_CATALOG: {
   { route: 'customer-portal', label: '20 · Customer Portal', group: 'Portals & Admin' },
   { route: 'project-reports', label: '21 · Project Reports', group: 'Portals & Admin' },
   { route: 'org-settings', label: '22 · Team & Org Settings', group: 'Portals & Admin' },
-  { route: 'marketplace', label: '23 · Component Marketplace (Future)', group: 'Future Expansion' },
-  { route: 'enterprise-admin', label: '24 · Enterprise Admin', group: 'Future Expansion' },
-  { route: 'campus', label: '25 · Campus Edition (Future)', group: 'Future Expansion' },
 ];
 

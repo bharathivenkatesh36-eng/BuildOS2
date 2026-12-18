@@ -119,7 +119,7 @@ export const ProjectOverviewScreen: React.FC = () => {
     <AppShell>
       <div className="max-w-[1360px] mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
         {/* Project Hero Header */}
-        <section className="bg-deep-navy text-white border border-navy-20 rounded-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+        <section className="bg-deep-navy text-white border border-navy-20 border-t-2 border-t-muted-bronze rounded-xs overflow-hidden grid grid-cols-1 lg:grid-cols-12">
           <div className="lg:col-span-7 p-gutter-xl flex flex-col justify-between gap-gutter-lg">
             <div className="flex flex-col gap-gutter-sm">
               <div className="flex flex-wrap items-center gap-gutter-sm">
@@ -206,7 +206,7 @@ export const ProjectOverviewScreen: React.FC = () => {
           ].map((kpi) => (
             <div
               key={kpi.label}
-              className="bg-white border border-light-outline-variant rounded-sm p-gutter-md flex flex-col gap-1"
+              className="bg-white border border-light-outline-variant hover:border-muted-bronze/70 rounded-xs p-gutter-md flex flex-col gap-1 transition-colors"
             >
               <span className="font-mono text-mono-sm uppercase text-bronze-40">
                 {kpi.label}
@@ -241,7 +241,7 @@ export const ProjectOverviewScreen: React.FC = () => {
                 key={w.route}
                 type="button"
                 onClick={() => navigate(w.route)}
-                className="text-left bg-white border border-light-outline-variant rounded-sm p-gutter-lg hover:border-muted-bronze transition-colors flex flex-col justify-between gap-gutter-md cursor-pointer group"
+                className="text-left bg-white border border-light-outline-variant rounded-xs p-gutter-lg hover:border-muted-bronze hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between gap-gutter-md cursor-pointer group"
               >
                 <div className="flex items-start justify-between gap-gutter-sm">
                   <div className="w-10 h-10 rounded-xs bg-soft-stone border border-light-outline-variant flex items-center justify-center text-deep-navy group-hover:bg-deep-navy group-hover:text-bronze-80 transition-colors">

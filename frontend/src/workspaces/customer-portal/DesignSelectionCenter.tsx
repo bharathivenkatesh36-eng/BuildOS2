@@ -85,7 +85,7 @@ export const DesignSelectionCenter: React.FC = () => {
   return (
     <div className="flex flex-col gap-gutter-lg">
       {/* Header & Governance Notice */}
-      <section className="bg-white border border-light-outline-variant rounded-xs p-gutter-lg flex flex-col gap-gutter-md">
+      <section className="bg-white border border-light-outline-variant border-t-2 border-t-muted-bronze rounded-xs p-gutter-lg flex flex-col gap-gutter-md">
         <div className="flex flex-wrap items-start justify-between gap-gutter-md">
           <div>
             <span className="font-label text-label-sm uppercase text-bronze-40 block">
@@ -254,7 +254,7 @@ export const DesignSelectionCenter: React.FC = () => {
         {filteredOptions.map((option) => (
           <div
             key={option.id}
-            className="bg-white border border-light-outline-variant rounded-xs overflow-hidden flex flex-col justify-between"
+            className="bg-white border border-light-outline-variant hover:border-muted-bronze hover:-translate-y-0.5 rounded-xs overflow-hidden flex flex-col justify-between transition-all duration-200"
           >
             <div>
               {option.imageUrl ? (

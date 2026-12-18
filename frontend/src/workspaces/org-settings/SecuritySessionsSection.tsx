@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import type { CloudClientShareLink } from '../../services/cloudSyncService';
 import type { ProjectRecord } from '../../types/buildos';
 import type {
   ActiveSessionRecord,
@@ -12,6 +13,9 @@ interface SecuritySessionsSectionProps {
   sharedLinks: SharedAccessLinkRecord[];
   projects: ProjectRecord[];
   canManageSecurity: boolean;
+  cloudShareLinks?: CloudClientShareLink[];
+  activeCloudProjectId?: string | null;
+  onRevokeCloudShareLink?: (tokenId: string) => void;
   onRevokeSession: (sessionId: string) => void;
   onRevokeAllOtherSessions: () => void;
   onCreateSharedLink: (link: Omit<SharedAccessLinkRecord, 'id' | 'createdAt' | 'status' | 'tokenPreview'>) => void;
@@ -24,6 +28,9 @@ export const SecuritySessionsSection: React.FC<SecuritySessionsSectionProps> = (
   sharedLinks,
   projects,
   canManageSecurity,
+  cloudShareLinks = [],
+  activeCloudProjectId = null,
+  onRevokeCloudShareLink,
   onRevokeSession,
   onRevokeAllOtherSessions,
   onCreateSharedLink,
@@ -37,6 +44,7 @@ export const SecuritySessionsSection: React.FC<SecuritySessionsSectionProps> = (
     new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10)
   );
   const [showNewLinkForm, setShowNewLinkForm] = useState(false);
+  const [copiedToken, setCopiedToken] = useState<string | null>(null);
 
   const otherActiveSessions = sessions.filter((s) => !s.isCurrent && s.status === 'Active');
 
@@ -282,6 +290,80 @@ export const SecuritySessionsSection: React.FC<SecuritySessionsSectionProps> = (
             </div>
           ))}
         </div>
+
+        {activeCloudProjectId && cloudShareLinks.length > 0 && (
+          <div className="mt-2 bg-ivory-95/70 border border-muted-bronze/50 rounded-xs p-gutter-sm flex flex-col gap-2">
+            <div className="flex items-center justify-between">
+              <span className="font-label text-[10px] uppercase text-bronze-40">
+                LIVE CLOUD CLIENT REVIEW LINKS ({cloudShareLinks.length})
+              </span>
+              {copiedToken && (
+                <span className="font-mono text-[10px] text-success">
+                  Copied review link ({copiedToken.slice(0, 10)}…)
+                </span>
+              )}
+            </div>
+            <div className="divide-y divide-light-outline-variant bg-white border border-light-outline-variant rounded-xs">
+              {cloudShareLinks.map((cl) => (
+                <div
+                  key={cl.id}
+                  className="px-3 py-2 flex flex-wrap items-center justify-between gap-2"
+                >
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="font-body text-body-sm font-medium text-deep-navy">
+                        {cl.label}
+                      </span>
+                      <span
+                        className={`px-1.5 py-0.5 rounded-xs font-mono text-[10px] uppercase border ${
+                          cl.active
+                            ? 'bg-success/10 border-success/40 text-success'
+                            : 'bg-error/10 border-error/30 text-error'
+                        }`}
+                      >
+                        {cl.active ? 'Active' : 'Revoked'}
+                      </span>
+                    </div>
+                    <span className="font-mono text-[10px] text-light-outline block">
+                      {cl.projectName} · {cl.revision} · {cl.clashFreePct}% Clash-Free
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    {cl.active && (
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          const shareUrl = `${window.location.origin}/?portal=client&project=${encodeURIComponent(
+                            activeCloudProjectId
+                          )}&token=${encodeURIComponent(cl.id)}`;
+                          try {
+                            await navigator.clipboard.writeText(shareUrl);
+                            setCopiedToken(cl.id);
+                            setTimeout(() => setCopiedToken(null), 2500);
+                          } catch {
+                            setCopiedToken(shareUrl);
+                          }
+                        }}
+                        className="px-2.5 py-1 bg-deep-navy text-white hover:bg-navy-20 rounded-xs font-label text-[10px] uppercase cursor-pointer"
+                      >
+                        Copy Client URL
+                      </button>
+                    )}
+                    {canManageSecurity && cl.active && onRevokeCloudShareLink && (
+                      <button
+                        type="button"
+                        onClick={() => onRevokeCloudShareLink(cl.id)}
+                        className="px-2.5 py-1 border border-error/40 text-error hover:bg-error/10 rounded-xs font-label text-[10px] uppercase cursor-pointer"
+                      >
+                        Revoke
+                      </button>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

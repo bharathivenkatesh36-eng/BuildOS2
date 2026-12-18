@@ -187,7 +187,7 @@ export const RevisionHistory: React.FC<RevisionHistoryProps> = ({
       </div>
 
       {/* Revision Cards */}
-      <div className="space-y-1.5 overflow-y-auto pr-0.5 max-h-[380px]">
+      <div className="space-y-1.5 overflow-y-auto pr-0.5 max-h-[380px] arch-scroll">
         {filteredRevisions.map((rev) => {
           const isBase = rev.id === baseRevisionId;
           const isTarget = rev.id === targetRevisionId;
@@ -196,9 +196,9 @@ export const RevisionHistory: React.FC<RevisionHistoryProps> = ({
               key={rev.id}
               className={`p-2.5 rounded-xs border transition-colors ${
                 isTarget
-                  ? 'bg-ivory-95 border-muted-bronze'
+                  ? 'bg-ivory-95 border-light-outline-variant border-l-2 border-l-muted-bronze'
                   : isBase
-                    ? 'bg-soft-stone border-deep-navy'
+                    ? 'bg-soft-stone border-light-outline-variant border-l-2 border-l-deep-navy'
                     : 'bg-white border-light-outline-variant hover:bg-soft-stone/60'
               }`}
             >

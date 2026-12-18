@@ -37,10 +37,16 @@ export const PublicHeader: React.FC<{
 }> = ({ transparentOverHero = false, activeNav }) => {
   const { navigate, route } = useBuildOS();
   const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 40);
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -60,7 +66,10 @@ export const PublicHeader: React.FC<{
     navigate(item.target);
     if (item.scrollToPlatform) {
       setTimeout(() => {
-        const el = document.getElementById('platform-section') || document.querySelector('main section:nth-of-type(2)');
+        const el =
+          document.getElementById('platform') ||
+          document.getElementById('platform-section') ||
+          document.querySelector('main section:nth-of-type(3)');
         el?.scrollIntoView({ behavior: 'smooth' });
       }, 80);
     }
@@ -68,9 +77,9 @@ export const PublicHeader: React.FC<{
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-surface-enter no-print ${
+      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 no-print ${
         isSolid
-          ? 'bg-light-primary/95 text-white border-b border-navy-20'
+          ? 'bg-deep-navy/88 backdrop-blur-md text-white border-b border-navy-20 shadow-sm'
           : 'bg-transparent text-white'
       }`}
     >
@@ -149,6 +158,17 @@ export const PublicHeader: React.FC<{
           >
             Sign In
           </button>
+        </div>
+      )}
+      {transparentOverHero && (
+        <div
+          aria-hidden="true"
+          className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-transparent pointer-events-none"
+        >
+          <div
+            className="h-full bg-muted-bronze origin-left transition-transform duration-75 ease-out"
+            style={{ transform: `scaleX(${scrollProgress})` }}
+          />
         </div>
       )}
     </header>
@@ -252,7 +272,7 @@ export const PublicFooter: React.FC = () => {
 
         <div className="pt-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm text-warm-ivory/75">
           <span className="font-mono text-mono-sm">© 2026 BUILDOS ARCHITECTURAL SYSTEMS INC.</span>
-          <span className="font-mono text-mono-sm text-bronze-80">UNIFIED PLATFORM · 25 MODULES</span>
+          <span className="font-mono text-mono-sm text-bronze-80">UNIFIED PLATFORM · 22 MODULES</span>
         </div>
       </div>
     </footer>
@@ -270,14 +290,12 @@ export const ScreenDirectorySwitcher: React.FC = () => {
     | 'Design & Engineering'
     | 'Coordination & Management'
     | 'Portals & Admin'
-    | 'Future Expansion'
   )[] = [
     'Public Website',
     'Auth & Onboarding',
     'Design & Engineering',
     'Coordination & Management',
     'Portals & Admin',
-    'Future Expansion',
   ];
 
   return (

@@ -1,5 +1,6 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { localBoqService } from '../../services/boqService';
+import { exportBoqToXlsx } from '../../services/documentExportService';
 import { useEstimationStore } from '../../state/estimationStore';
 import { ALL_BOQ_SECTIONS, type BoqLineItem, type BoqWorkSection } from '../../types/estimation';
 import { useProjectEstimationData } from './estimationWorkspaceHooks';
@@ -11,6 +12,7 @@ export const BOQWorkspace: React.FC = () => {
     activeProject,
     estState,
     boqItems,
+    costPlan,
     formatMoney,
     formatRate,
     formatDisplayQty,
@@ -80,6 +82,17 @@ export const BOQWorkspace: React.FC = () => {
     a.click();
     URL.revokeObjectURL(url);
     setStatusMsg(`Exported ${filtered.length} BOQ line items to CSV.`);
+  }
+
+  function handleExportXlsx() {
+    exportBoqToXlsx({
+      projectId: activeProject.id,
+      projectName: activeProject.name,
+      currency: estState.setup.currency,
+      boqItems: filtered,
+      costPlan,
+    });
+    setStatusMsg(`Exported ${filtered.length} BOQ line items to multi-sheet Excel (.XLSX).`);
   }
 
   function handleImportCsv(e: React.ChangeEvent<HTMLInputElement>) {
@@ -184,8 +197,15 @@ export const BOQWorkspace: React.FC = () => {
           </button>
           <button
             type="button"
-            onClick={handleExportCsv}
+            onClick={handleExportXlsx}
             className="px-gutter-sm py-gutter-xs bg-light-secondary text-light-on-secondary hover:bg-bronze-80 rounded-xs font-label text-label-sm uppercase whitespace-nowrap cursor-pointer"
+          >
+            Export BOQ (.XLSX)
+          </button>
+          <button
+            type="button"
+            onClick={handleExportCsv}
+            className="px-gutter-sm py-gutter-xs bg-light-surface-container-low border border-light-outline-variant hover:border-light-secondary rounded-xs font-label text-label-sm uppercase whitespace-nowrap cursor-pointer"
           >
             Export BOQ CSV
           </button>

@@ -10,6 +10,12 @@ import type {
   CustomerApprovalItem,
   CustomerApprovalStatus,
 } from '../../types/customerPortal';
+import { useBuildOS } from '../../context/BuildOSContext';
+import {
+  createPortalUpdateCloud,
+  subscribeProjectPortalUpdates,
+  type CloudPortalUpdate,
+} from '../../services/cloudSyncService';
 import { useCustomerPortalData } from './customerPortalHooks';
 
 const APPROVAL_CATEGORIES: Array<'ALL' | CustomerApprovalCategory> = [
@@ -26,6 +32,7 @@ const APPROVAL_CATEGORIES: Array<'ALL' | CustomerApprovalCategory> = [
 ];
 
 export const ApprovalCenter: React.FC = () => {
+  const { authReady, firebaseUser, activeCloudProjectId } = useBuildOS();
   const { activeProject, portalState, accessCtx, safeBudget } = useCustomerPortalData();
   const recordApprovalDecision = useCustomerPortalStore((s) => s.recordApprovalDecision);
 
@@ -42,6 +49,20 @@ export const ApprovalCenter: React.FC = () => {
   const [confirmChecked, setConfirmChecked] = useState(false);
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [cloudUpdates, setCloudUpdates] = useState<CloudPortalUpdate[]>([]);
+
+  const isCloudLive = Boolean(authReady && firebaseUser && firebaseUser.emailVerified && activeCloudProjectId);
+
+  React.useEffect(() => {
+    if (!isCloudLive || !activeCloudProjectId) {
+      setCloudUpdates([]);
+      return;
+    }
+    const unsub = subscribeProjectPortalUpdates(activeCloudProjectId, (items) => {
+      setCloudUpdates(items.filter((i) => i.kind === 'approval'));
+    });
+    return () => unsub();
+  }, [isCloudLive, activeCloudProjectId]);
 
   const filteredApprovals = useMemo(() => {
     return portalState.approvals.filter((a) => {
@@ -99,6 +120,16 @@ export const ApprovalCenter: React.FC = () => {
       note: decisionNote.trim(),
       verificationRef: res.data.verificationRef,
     });
+
+    if (isCloudLive && activeCloudProjectId && firebaseUser) {
+      void createPortalUpdateCloud(activeCloudProjectId, firebaseUser.uid, {
+        authorName: accessCtx.userName,
+        kind: 'approval',
+        title: `${confirmModal.approval.requestCode} · ${confirmModal.approval.title}`,
+        detail: `${confirmModal.decision}${decisionNote.trim() ? `: ${decisionNote.trim()}` : ''} (Ref ${res.data.verificationRef})`,
+        status: confirmModal.decision === 'Approved' ? 'approved' : 'revision_requested',
+      }).catch(() => {});
+    }
 
     setConfirmModal(null);
     setFeedback({
@@ -189,12 +220,25 @@ export const ApprovalCenter: React.FC = () => {
             </button>
           </div>
         )}
+        {cloudUpdates.length > 0 && (
+          <div className="p-gutter-sm bg-ivory-95 border border-muted-bronze/40 rounded-xs flex flex-col gap-1">
+            <span className="font-mono text-[10px] uppercase text-bronze-40">
+              Live Synced Client Decisions ({cloudUpdates.length})
+            </span>
+            {cloudUpdates.slice(0, 3).map((cu) => (
+              <div key={cu.id} className="font-body text-body-sm text-deep-navy flex items-center justify-between gap-2">
+                <span>{cu.title} — {cu.detail}</span>
+                <span className="font-mono text-[10px] uppercase text-success shrink-0">{cu.status}</span>
+              </div>
+            ))}
+          </div>
+        )}
       </section>
 
       {/* Split Master-Detail Approval Workspace */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
-        {/* Left List */}
-        <div className="lg:col-span-5 bg-white border border-light-outline-variant rounded-xs divide-y divide-light-outline-variant">
+        {/* Left List (Sticky on desktop) */}
+        <div className="lg:col-span-5 bg-white border border-light-outline-variant rounded-xs divide-y divide-light-outline-variant lg:sticky lg:top-[116px] lg:self-start lg:max-h-[calc(100vh-132px)] lg:overflow-y-auto arch-scroll">
           {filteredApprovals.length === 0 ? (
             <div className="p-gutter-lg text-center font-body text-body-sm text-light-outline">
               No approval requests match your filter.
@@ -207,8 +251,10 @@ export const ApprovalCenter: React.FC = () => {
                   key={item.id}
                   type="button"
                   onClick={() => setSelectedId(item.id)}
-                  className={`w-full text-left p-gutter-md cursor-pointer transition-colors ${
-                    isSelected ? 'bg-ivory-95' : 'hover:bg-soft-stone'
+                  className={`w-full text-left p-gutter-md border-l-2 cursor-pointer transition-colors ${
+                    isSelected
+                      ? 'bg-ivory-95/90 border-l-muted-bronze'
+                      : 'border-l-transparent hover:bg-soft-stone'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 mb-1">

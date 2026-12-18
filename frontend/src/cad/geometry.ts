@@ -178,6 +178,7 @@ export function findBestSnap(
     snapRadiusMm?: number;
     anchorMm?: Point2D | null;
     orthoLock?: boolean;
+    extraPoints?: { pointMm: Point2D; label: string; snapType?: SnapResult['snapType'] }[];
   }
 ): SnapResult {
   const radius = options.snapRadiusMm ?? 260;
@@ -241,7 +242,23 @@ export function findBestSnap(
   }
   if (best) return best;
 
-  // 4. Perpendicular onto existing walls from anchor
+  // 4. Extra structural targets (grid axis intersections, column/footing centers)
+  if (options.extraPoints && options.extraPoints.length > 0) {
+    for (const target of options.extraPoints) {
+      const d = distanceMm(candidate, target.pointMm);
+      if (d < bestDist) {
+        bestDist = d;
+        best = {
+          pointMm: { ...target.pointMm },
+          snapType: target.snapType || 'intersection',
+          label: target.label,
+        };
+      }
+    }
+    if (best) return best;
+  }
+
+  // 5. Perpendicular onto existing walls from anchor
   if (options.anchorMm) {
     for (const w of walls) {
       if (!w.visible) continue;
@@ -259,7 +276,7 @@ export function findBestSnap(
     }
     if (best) return best;
 
-    // 5. Parallel / 0-90 alignment with any existing wall
+    // 6. Parallel / 0-90 alignment with any existing wall
     const anchor = options.anchorMm;
     const cursorVec = subMm(candidate, anchor);
     const cursorLen = Math.hypot(cursorVec.x, cursorVec.y);
@@ -285,7 +302,7 @@ export function findBestSnap(
     }
   }
 
-  // 6. Grid snap
+  // 7. Grid snap
   if (options.gridSnapEnabled) {
     return {
       pointMm: snapPointToGrid(candidate, gridSizeMm),

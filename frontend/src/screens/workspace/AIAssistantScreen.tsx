@@ -389,7 +389,7 @@ export const AIAssistantScreen: React.FC = () => {
   const firstRoute = (model.routes || [])[0];
 
   return (
-    <AppShell fullBleed>
+    <AppShell>
       <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 bg-light-surface">
         {/* Left Panel: Conversation History & Capabilities */}
         <aside className="lg:col-span-3 bg-white border-b lg:border-b-0 lg:border-r border-light-outline-variant flex flex-col justify-between">

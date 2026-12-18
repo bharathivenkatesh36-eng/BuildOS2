@@ -23,10 +23,7 @@ export type ScreenRoute =
   | 'cost-estimation'
   | 'project-reports'
   | 'customer-portal'
-  | 'org-settings'
-  | 'marketplace'
-  | 'campus'
-  | 'enterprise-admin';
+  | 'org-settings';
 
 export type UserRole =
   | 'Project Administrator'
@@ -219,20 +216,6 @@ export interface AssistantMessage {
   proposedRoute?: ProposedRoutePayload;
   appliedRouteId?: string;
   isError?: boolean;
-}
-
-export interface MarketplaceProduct {
-  id: string;
-  cat: string;
-  name: string;
-  mfr: string;
-  dim: string;
-  mat: string;
-  spec: string;
-  info: string;
-  img: string;
-  saved: boolean;
-  addedToProject?: boolean;
 }
 
 export interface AppNotification {

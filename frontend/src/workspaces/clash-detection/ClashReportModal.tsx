@@ -11,11 +11,13 @@ import {
 import { CanonicalBuildingModel, ClashRunSummary, DetectedClash } from '../../cad/types';
 import { createClashRulePreset } from '../../engines/clash-detection/clashRules';
 import {
+  exportClashReportToXlsx,
+  exportReportToPdf,
+} from '../../services/documentExportService';
+import {
   buildClashReportDocument,
   exportClashReportCsv,
-  exportClashReportExcelXls,
   exportClashReportJson,
-  printClashReportPdf,
 } from '../../services/reportService';
 
 interface ClashReportModalProps {
@@ -99,22 +101,54 @@ export const ClashReportModal: React.FC<ClashReportModalProps> = ({
               <Download className="w-3.5 h-3.5 text-muted-bronze" /> CSV
             </button>
             <button
-              onClick={() => exportClashReportExcelXls(doc)}
-              className="px-3 py-1.5 bg-white border border-[#C6BDB0] rounded-[2px] text-xs font-medium text-deep-navy hover:border-muted-bronze flex items-center gap-1.5"
+              onClick={() => exportClashReportToXlsx(doc)}
+              className="px-3 py-1.5 bg-white border border-[#C6BDB0] rounded-[2px] text-xs font-medium text-deep-navy hover:border-muted-bronze flex items-center gap-1.5 cursor-pointer"
             >
-              <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-700" /> Excel (.xls)
+              <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-700" /> Excel (.XLSX)
             </button>
             <button
               onClick={() => exportClashReportJson(doc)}
-              className="px-3 py-1.5 bg-white border border-[#C6BDB0] rounded-[2px] text-xs font-medium text-deep-navy hover:border-muted-bronze flex items-center gap-1.5"
+              className="px-3 py-1.5 bg-white border border-[#C6BDB0] rounded-[2px] text-xs font-medium text-deep-navy hover:border-muted-bronze flex items-center gap-1.5 cursor-pointer"
             >
               <FileJson className="w-3.5 h-3.5 text-sky-700" /> JSON
             </button>
             <button
-              onClick={() => printClashReportPdf()}
-              className="px-3.5 py-1.5 bg-deep-navy text-white rounded-[2px] text-xs font-semibold hover:bg-deep-navy/90 flex items-center gap-1.5"
+              onClick={() =>
+                exportReportToPdf({
+                  title: 'BIM Clash Coordination & Resolution Register',
+                  subtitle: `Revision ${doc.revision} · Preset ${doc.presetId} (${doc.toleranceMm}mm clearance)`,
+                  projectName: doc.projectName,
+                  projectCode: doc.projectId,
+                  filename: `${doc.projectId.toLowerCase()}-clash-report-rev${doc.revision}.pdf`,
+                  snapshotDataUrl: screenshotUrl,
+                  summaryCards: [
+                    { label: 'Total Clashes', value: String(doc.totals.total) },
+                    { label: 'Hard Clashes', value: String(doc.totals.hard) },
+                    { label: 'Open Issues', value: String(doc.totals.open) },
+                    { label: 'Resolved', value: String(doc.totals.resolved) },
+                  ],
+                  sections: [
+                    {
+                      heading: '1. Clash & Clearance Register',
+                      headers: ['Code', 'Type', 'Component A', 'Component B', 'Floor / Grid', 'Measure', 'Status'],
+                      rows: doc.clashes.map((c) => [
+                        c.code,
+                        c.severityTier || c.severity,
+                        `${c.elementAName} (${c.disciplineA})`,
+                        `${c.elementBName} (${c.disciplineB})`,
+                        `${c.floorName || c.floorId} · ${c.gridRef}`,
+                        c.severity === 'Hard Clash'
+                          ? `${Math.round(c.penetrationMm)} mm`
+                          : `${Math.round(c.clearanceMm)} mm gap`,
+                        c.status,
+                      ]),
+                    },
+                  ],
+                })
+              }
+              className="px-3.5 py-1.5 bg-deep-navy text-white rounded-[2px] text-xs font-semibold hover:bg-deep-navy/90 flex items-center gap-1.5 cursor-pointer"
             >
-              <Printer className="w-3.5 h-3.5 text-muted-bronze" /> Print / Save PDF
+              <Printer className="w-3.5 h-3.5 text-muted-bronze" /> Download PDF
             </button>
           </div>
         </div>

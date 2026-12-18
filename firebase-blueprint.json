@@ -1,0 +1,336 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile and workspace preferences stored per UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "title": { "type": "string", "maxLength": 120 },
+        "studioName": { "type": "string", "maxLength": 140 },
+        "activeOrg": { "type": "string", "maxLength": 140 },
+        "activeRole": { "type": "string", "maxLength": 64 },
+        "initials": { "type": "string", "maxLength": 8 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "name", "activeRole", "createdAt", "updatedAt"]
+    },
+    "ProjectRecord": {
+      "title": "ProjectRecord",
+      "description": "Master architectural/BIM project record and membership gate.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "memberIds": { "type": "array", "description": "Authorized member UIDs (max 20)" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "location": { "type": "string", "maxLength": 140 },
+        "units": { "type": "string", "maxLength": 48 },
+        "typology": { "type": "string", "maxLength": 80 },
+        "status": {
+          "type": "string",
+          "enum": ["In Progress", "Clash Review", "Client Review", "Completed"]
+        },
+        "revision": { "type": "string", "maxLength": 32 },
+        "isEmptyModel": { "type": "boolean" },
+        "image": { "type": "string", "maxLength": 500 },
+        "lastJoinedInviteId": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "memberIds", "name", "status", "revision", "createdAt", "updatedAt"]
+    },
+    "CanonicalBuildingModelDoc": {
+      "title": "CanonicalBuildingModelDoc",
+      "description": "Synced 2D/3D canonical BIM geometry and engineering document for a project.",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "projectName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "revision": { "type": "number" },
+        "unitMode": { "type": "string", "enum": ["metric", "imperial"] },
+        "gridSizeMm": { "type": "number" },
+        "activeFloorId": { "type": "string", "maxLength": 64 },
+        "activeLayerId": { "type": "string", "maxLength": 64 },
+        "floors": { "type": "array" },
+        "layers": { "type": "array" },
+        "gridAxes": { "type": "array" },
+        "walls": { "type": "array" },
+        "openings": { "type": "array" },
+        "objects": { "type": "array" },
+        "rooms": { "type": "array" },
+        "annotations": { "type": "array" },
+        "routes": { "type": "array" },
+        "connections": { "type": "array" },
+        "structuralAnalysis": { "type": "object" },
+        "ceilingCoordination": { "type": "object" },
+        "clashes": { "type": "array" },
+        "clashClearanceMm": { "type": "number" },
+        "clashRules": { "type": "object" },
+        "updatedByUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["projectId", "projectName", "revision", "unitMode", "updatedByUid", "createdAt", "updatedAt"]
+    },
+    "CollabThread": {
+      "title": "CollabThread",
+      "description": "Real-time team coordination thread scoped to a project.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "projectId": { "type": "string", "maxLength": 64 },
+        "authorUid": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "tag": { "type": "string", "minLength": 1, "maxLength": 48 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "attachment": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "enum": ["open", "resolved"] },
+        "replies": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "projectId", "authorUid", "authorName", "tag", "text", "status", "createdAt", "updatedAt"]
+    },
+    "ChangeRequestDoc": {
+      "title": "ChangeRequestDoc",
+      "description": "Real-time version control & engineering change request.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "projectId": { "type": "string", "maxLength": 64 },
+        "authorUid": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "assignedReviewer": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Draft",
+            "Submitted",
+            "In Review",
+            "Clarification Needed",
+            "Approved",
+            "Implemented",
+            "Rejected"
+          ]
+        },
+        "discipline": { "type": "string", "maxLength": 48 },
+        "summary": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "projectId", "authorUid", "authorName", "title", "assignedReviewer", "status", "createdAt", "updatedAt"]
+    },
+    "PortalUpdateDoc": {
+      "title": "PortalUpdateDoc",
+      "description": "Customer portal milestone approvals, client requests, and messages.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "projectId": { "type": "string", "maxLength": 64 },
+        "authorUid": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "kind": { "type": "string", "enum": ["approval", "message", "request"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "detail": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["pending", "approved", "revision_requested"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "projectId", "authorUid", "authorName", "kind", "title", "status", "createdAt", "updatedAt"]
+    },
+    "ClashNoteDoc": {
+      "title": "ClashNoteDoc",
+      "description": "Live clash coordination status and comment updates per project.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "projectId": { "type": "string", "maxLength": 64 },
+        "clashId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "authorUid": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "status": { "type": "string", "enum": ["Open", "Assigned", "In Review", "Resolved", "Ignored"] },
+        "note": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "projectId", "clashId", "authorUid", "authorName", "status", "note", "createdAt", "updatedAt"]
+    },
+    "EstimationStateDoc": {
+      "title": "EstimationStateDoc",
+      "description": "Cloud-synced BOQ rate overrides, custom line items, and cost plan settings per project.",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string", "maxLength": 64 },
+        "updatedByUid": { "type": "string", "maxLength": 128 },
+        "currency": { "type": "string", "maxLength": 12 },
+        "regionalProfileId": { "type": "string", "maxLength": 48 },
+        "approvedBudgetBase": { "type": "number" },
+        "boqRateOverrides": { "type": "object" },
+        "customBoqItems": { "type": "array" },
+        "deletedBoqIds": { "type": "array" },
+        "costConfig": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["projectId", "updatedByUid", "currency", "regionalProfileId", "approvedBudgetBase", "createdAt", "updatedAt"]
+    },
+    "RevisionMetaDoc": {
+      "title": "RevisionMetaDoc",
+      "description": "Version control snapshot metadata persisted per project.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "projectId": { "type": "string", "maxLength": 64 },
+        "revisionNumber": { "type": "number" },
+        "revisionLabel": { "type": "string", "maxLength": 48 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "branchId": { "type": "string", "maxLength": 64 },
+        "branchName": { "type": "string", "maxLength": 80 },
+        "snapshotKind": { "type": "string", "maxLength": 32 },
+        "authorUid": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "isoState": { "type": "string", "maxLength": 24 },
+        "approvalStatus": { "type": "string", "maxLength": 32 },
+        "changedCount": { "type": "number" },
+        "description": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "projectId", "revisionNumber", "revisionLabel", "name", "authorUid", "authorName", "createdAt", "updatedAt"]
+    },
+    "BlueprintMetaDoc": {
+      "title": "BlueprintMetaDoc",
+      "description": "Uploaded CAD/DXF/blueprint metadata and conversion tracking per project.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "projectId": { "type": "string", "maxLength": 64 },
+        "authorUid": { "type": "string", "maxLength": 128 },
+        "filename": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "format": { "type": "string", "maxLength": 24 },
+        "sheetsCount": { "type": "number" },
+        "status": { "type": "string", "maxLength": 32 },
+        "scalePct": { "type": "number" },
+        "summary": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "projectId", "authorUid", "filename", "format", "status", "createdAt", "updatedAt"]
+    },
+    "PresenceDoc": {
+      "title": "PresenceDoc",
+      "description": "Ephemeral live collaborator presence heartbeat per project member UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "projectId": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "role": { "type": "string", "maxLength": 64 },
+        "route": { "type": "string", "maxLength": 48 },
+        "selectedId": { "type": "string", "maxLength": 64 },
+        "lastSeenMs": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "projectId", "name", "role", "route", "lastSeenMs", "createdAt", "updatedAt"]
+    },
+    "ProjectInviteDoc": {
+      "title": "ProjectInviteDoc",
+      "description": "Email-based project invitation claimable by matching verified Google email.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "projectId": { "type": "string", "maxLength": 64 },
+        "projectName": { "type": "string", "maxLength": 140 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "role": { "type": "string", "maxLength": 64 },
+        "invitedByUid": { "type": "string", "maxLength": 128 },
+        "invitedByName": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["pending", "accepted", "revoked"] },
+        "claimedByUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "projectId", "projectName", "email", "role", "invitedByUid", "invitedByName", "status", "createdAt", "updatedAt"]
+    },
+    "ClientShareLinkDoc": {
+      "title": "ClientShareLinkDoc",
+      "description": "Revocable tokenized external client review snapshot link.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "projectId": { "type": "string", "maxLength": 64 },
+        "projectName": { "type": "string", "maxLength": 140 },
+        "label": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "location": { "type": "string", "maxLength": 140 },
+        "revision": { "type": "string", "maxLength": 32 },
+        "statusLabel": { "type": "string", "maxLength": 48 },
+        "clashFreePct": { "type": "number" },
+        "createdByUid": { "type": "string", "maxLength": 128 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "projectId", "projectName", "label", "revision", "createdByUid", "active", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profile & preferences (owner/admin only)."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/ProjectRecord" },
+      "description": "Master project document controlling team membership and workspace metadata."
+    },
+    "/projects/{projectId}/models/{modelId}": {
+      "schema": { "$ref": "#/entities/CanonicalBuildingModelDoc" },
+      "description": "Canonical 2D/3D BIM geometry model synced for project collaborators."
+    },
+    "/projects/{projectId}/threads/{threadId}": {
+      "schema": { "$ref": "#/entities/CollabThread" },
+      "description": "Real-time team coordination threads and replies."
+    },
+    "/projects/{projectId}/changeRequests/{crId}": {
+      "schema": { "$ref": "#/entities/ChangeRequestDoc" },
+      "description": "Real-time engineering change requests & approval state."
+    },
+    "/projects/{projectId}/portalUpdates/{entryId}": {
+      "schema": { "$ref": "#/entities/PortalUpdateDoc" },
+      "description": "Real-time customer portal milestone approvals & client messages."
+    },
+    "/projects/{projectId}/clashNotes/{noteId}": {
+      "schema": { "$ref": "#/entities/ClashNoteDoc" },
+      "description": "Real-time clash detection status changes and coordination comments."
+    },
+    "/projects/{projectId}/estimation/{docId}": {
+      "schema": { "$ref": "#/entities/EstimationStateDoc" },
+      "description": "Cloud-synced BOQ rate overrides, custom items, and cost config."
+    },
+    "/projects/{projectId}/revisions/{revId}": {
+      "schema": { "$ref": "#/entities/RevisionMetaDoc" },
+      "description": "Version control revision checkpoint metadata per project."
+    },
+    "/projects/{projectId}/blueprints/{bpId}": {
+      "schema": { "$ref": "#/entities/BlueprintMetaDoc" },
+      "description": "Uploaded drawing import metadata & conversion statuses."
+    },
+    "/projects/{projectId}/presence/{presenceUid}": {
+      "schema": { "$ref": "#/entities/PresenceDoc" },
+      "description": "Live collaborator presence & active view heartbeat."
+    },
+    "/projects/{projectId}/invites/{inviteId}": {
+      "schema": { "$ref": "#/entities/ProjectInviteDoc" },
+      "description": "Email-targeted project invitations claimable by verified email match."
+    },
+    "/projects/{projectId}/shareLinks/{tokenId}": {
+      "schema": { "$ref": "#/entities/ClientShareLinkDoc" },
+      "description": "Revocable tokenized external client review links (single-token get only)."
+    }
+  }
+}
